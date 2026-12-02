@@ -64,7 +64,7 @@ footer .in{padding:88px 50px 0}
 .help{margin-top:80px;padding-bottom:70px}.help h3{font-size:30px;line-height:32px;letter-spacing:-1px}.help p{font-size:21px;line-height:25px;margin-top:20px}.explore{font-size:19px}.start{margin-top:50px}
 footer .in{padding:50px 20px 0}.f-top{flex-direction:column;gap:14px}.social{padding:0 14px;gap:10px}.f-h{font-size:25px;line-height:32px}.f-p{font-size:17px;line-height:26px}.f-box{grid-template-columns:1fr 1fr}}
 /* --- additions: full slab, spec table, chips, related cards, cta, stock --- */
-.hero{height:370px}.hero-copy{top:176px}
+.hero{height:410px}.hero-copy{top:205px}
 .stock{display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:calc(100% - 40px);margin:28px auto 0;padding:9px 20px;border:1px solid #cfd8c8;border-radius:999px;background:#eef2ea;color:#3f5a3a}
 .stock i{width:8px;height:8px;border-radius:50%;background:#5e7a55}.stock u{text-underline-offset:3px}
 .row.first{align-items:flex-start}.row.first .head{flex-basis:500px;padding-top:21px}

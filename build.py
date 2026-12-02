@@ -33,7 +33,8 @@ _SOC = [('https://www.instagram.com/marlalondon.co.uk/', 'Marla Stone London on 
         ('https://www.linkedin.com/company/marla-stone-london', 'Marla Stone London on LinkedIn', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.3v.1M11.5 17v-6.5M11.5 13.5c0-1.800 1.200-3 2.700-3s2.300 1 2.300 2.800V17"/></svg>'),
         ('https://www.threads.com/@marlalondon.co.uk', 'Marla Stone London on Threads', '<img src="/assets/icon-threads.svg" alt="" width="40" height="40">'),
         ('https://uk.pinterest.com/marlastonelondon/', 'Marla Stone London on Pinterest', '<img src="/assets/icon-pinterest.png" alt="" width="40" height="40">'),
-        ('https://www.houzz.co.uk/pro/webuser-903397090/marla-stone-london', 'Marla Stone London on Houzz', '<img src="/assets/icon-houzz.svg" alt="" width="40" height="40">')]
+        ('https://www.houzz.co.uk/pro/webuser-903397090/marla-stone-london', 'Marla Stone London on Houzz', '<img class="hz" src="/assets/icon-houzz.svg" alt="" width="40" height="40">'),
+        ('https://archello.com/brand/marla-stone-london', 'Marla Stone London on Archello', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.500 20 12 4l7.500 16M7.300 14.500h9.400"/></svg>'.replace('4.500','4.5').replace('7.500','7.5').replace('7.300','7.3').replace('14.500','14.5'))]
 FOOT = '''<footer><div class="in">
 <div class="f-top"><div class="social">%s</div><a class="f-cta" href="/contact">Start the conversation</a></div>
 <h3 class="f-h">Discuss Your Stone Project</h3>
@@ -57,7 +58,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=7">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=8">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}

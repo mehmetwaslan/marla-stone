@@ -155,7 +155,7 @@ def material(m):
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/materials">Materials</a><span>&gt;</span><a href="{caturl}">{E(catname)}</a><span>&gt;</span><b>{E(name)}</b></nav>
 <p class="catline">Category: <a href="{caturl}">{E(catname)}</a></p>{stock}
 <div class="spec">
-<section class="row first"><div class="head"><h2>Overview</h2><figure class="slab"><button type="button" aria-label="Enlarge the {E(name)} slab photo">{slab}</button><figcaption>{E(name)}, full slab. Click to enlarge.</figcaption></figure></div><div class="body">{clean_rich(m['Overview Link']) or P(m['Overview'])}</div></section>
+<section class="row first"><div class="head"><h2>Overview</h2><figure class="slab"><button type="button" aria-label="Enlarge the {E(name)} reference photo">{slab}</button><figcaption>{E(name)}: reference photo. Colour and veining vary from block to block; slabs are sourced to order.</figcaption></figure></div><div class="body">{clean_rich(m['Overview Link']) or P(m['Overview'])}</div></section>
 <section class="row"><div class="head"><h2>Specification</h2></div><div class="body"><dl class="facts">{spec}</dl></div></section>
 {row('Applications', appl)}
 {row('Design Notes', P(m['Design Notes']))}

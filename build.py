@@ -1,0 +1,186 @@
+# -*- coding: utf-8 -*-
+"""Marla Stone static site generator. Data: data/*.csv (Framer CMS export). Output: clean URLs,
+no trailing slash (GitHub Pages serves material/x.html at /material/x)."""
+import csv, html, json, os, re, sys
+
+csv.field_size_limit(10**9)
+SITE = 'https://www.marlastone.co.uk'
+ROOT = os.path.dirname(os.path.abspath(__file__))
+BASE = os.environ.get('BASE', '')   # e.g. /marla-stone for the GitHub Pages preview; empty on the real domain
+E = html.escape
+
+
+def load(name):
+    return list(csv.DictReader(open(os.path.join(ROOT, 'data', name), encoding='utf-8-sig')))
+
+
+def clean_rich(s):
+    """Framer rich text -> plain semantic HTML."""
+    s = s or ''
+    s = re.sub(r'\s(dir|data-preset-tag|class)="[^"]*"', '', s)
+    s = re.sub(r'<p>(\s|<br[^>]*>)*</p>', '', s)
+    s = re.sub(r'<li><p>(.*?)</p></li>', r'<li>\1</li>', s, flags=re.S)
+    s = s.replace(SITE + '/', '/')
+    return s.strip()
+
+
+NAV = [('/', 'Home'), ('/materials', 'Materials'), ('/projects', 'Projects'), ('/services', 'Services'),
+       ('/guides', 'Guides'), ('/about-us', 'About'), ('/our-quarry', 'Our Quarry'), ('/contact', 'Contact')]
+LOGO = '<img src="/assets/marla-stone-logo-box.png" alt="Marla Stone London logo" width="140" height="140">'
+WA = 'https://wa.me/447423290778'
+_SOC = [('https://www.instagram.com/marlalondon.co.uk/', 'Marla Stone London on Instagram', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="#fff" stroke="none"/></svg>'),
+        ('https://www.facebook.com/marlalondon.co.uk/', 'Marla Stone London on Facebook', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-7.5h2.7l.5-3.3h-3.2V8.3c0-1 .4-1.7 1.8-1.7h1.6V3.7c-.5-.1-1.5-.2-2.5-.2-2.6 0-4.2 1.5-4.2 4.300v2.400H8.3v3.300h2.900V21z"/></svg>'),
+        ('https://www.linkedin.com/company/marla-stone-london', 'Marla Stone London on LinkedIn', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.3v.1M11.5 17v-6.5M11.5 13.5c0-1.800 1.200-3 2.700-3s2.300 1 2.300 2.800V17"/></svg>'),
+        ('https://www.threads.com/@marlalondon.co.uk', 'Marla Stone London on Threads', '<img src="/assets/icon-threads.svg" alt="" width="40" height="40">'),
+        ('https://uk.pinterest.com/marlastonelondon/', 'Marla Stone London on Pinterest', '<img src="/assets/icon-pinterest.png" alt="" width="40" height="40">'),
+        ('https://www.houzz.co.uk/pro/webuser-903397090/marla-stone-london', 'Marla Stone London on Houzz', '<img src="/assets/icon-houzz.svg" alt="" width="40" height="40">')]
+FOOT = '''<footer><div class="in">
+<div class="f-top"><div class="social">%s</div><a class="f-cta" href="/contact">Start the conversation</a></div>
+<h3 class="f-h">Discuss Your Stone Project</h3>
+<p class="f-p">Share your drawings, material direction or project brief with Marla Stone. We can advise on suitable stone, slab selection, fabrication details and specialist installation for your London project.</p>
+<div class="f-box"><div class="f-tagwrap"><a class="f-logo" href="/"><img src="/assets/marla-stone-logo-white.png" alt="Marla Stone London logo" width="130" height="84"></a>
+<p class="f-tag">Natural stone atelier for marble, travertine, limestone, onyx, quartzite, granite and quartz interiors, worktops, bathrooms, gardens and bespoke stonework.</p></div><i class="f-line"></i>
+<div class="f-col f-c1"><h4>Company</h4><a href="/">Home</a><a href="/about-us">About Us</a><a href="/our-quarry">Our Quarry</a><a href="/contact">Contact</a></div>
+<div class="f-col f-c2"><h4>Pages</h4><a href="/materials">Materials</a><a href="/projects">Projects</a><a href="/services">Services</a><a href="/in-stock">In Stock</a><a href="/privacy-policy">Privacy Policy</a></div>
+<div class="f-col f-c3"><h4>Services</h4><a href="/services/marble-stone-installation-london">Marble &amp; Stone Installation</a><a href="/services/natural-stone-worktops-london">Kitchen Worktops</a><a href="/services/bathroom-stone-projects-london">Bathroom Stone Projects</a><a href="/services/bespoke-stone-furniture-london">Bespoke Stone Furniture</a><a href="/services/garden-paving-exterior-stone-london">Garden &amp; Exterior Stone</a><a href="/guides">Natural Stone Guide</a><a href="/all-materials">All Materials</a></div></div>
+<div class="f-bot"><p class="c">© Marla Stone London. All rights reserved.</p><p class="s">Marla Stone London supplies, fabricates and installs marble, quartzite, granite, travertine, limestone and onyx for homes, hotels and commercial interiors across London.</p><p class="k"><a href="mailto:info@marlastone.co.uk">info@marlastone.co.uk</a><a href="tel:+447423290778">+44 7423 290778</a></p></div>
+</div></footer>''' % ''.join('<a href="%s" rel="noopener" aria-label="%s">%s</a>' % x for x in _SOC)
+
+
+def shell(path, title, desc, main, cur='', og_image='', ld=()):
+    nav = ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == cur else '', n) for u, n in NAV)
+    lds = ''.join('<script type="application/ld+json">%s</script>' % (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)) for x in ld if x)
+    canon = SITE + (path if path != '/' else '/')
+    og = '<meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">' % E(og_image) if og_image else ''
+    return f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title><meta name="description" content="{E(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css">{lds}</head><body>
+<header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
+{main}
+{FOOT}
+<script src="/site.js" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
+</body></html>'''
+
+
+def write(path, content):
+    f = os.path.join(ROOT, 'index.html' if path == '/' else path.strip('/') + '.html')
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    if BASE:  # preview build: prefix root-relative URLs and keep it out of Google
+        content = content.replace('="/', '="' + BASE + '/').replace(', /assets/', ', ' + BASE + '/assets/')
+        content = content.replace('content="index, follow, max-image-preview:large"', 'content="noindex, nofollow"')
+    open(f, 'w', encoding='utf-8').write(content)
+
+
+# ---------------------------------------------------------------- materials
+MAT = load('material-list.csv')
+CATS = {c['Slug']: c for c in load('materials.csv')}
+BY = {m['Slug']: m for m in MAT}
+SUPPLY = ('Available for international project supply. Slabs and cut-to-size pieces are fabricated in our Istanbul factory '
+          'and delivered to the UK, Europe and the Gulf. Finishes to order include polished, honed, brushed, leathered, '
+          'sandblasted and bush-hammered.')
+
+
+from PIL import Image
+INSTOCK = {r['Material Page'].rstrip('/').split('/')[-1]: r for r in load('in-stock.csv') if r.get('Material Page')}
+SRC = os.path.join(ROOT, '_src-images')          # original CMS images, by Framer file name (not published)
+OUT = os.path.join(ROOT, 'assets', 'stone')
+os.makedirs(OUT, exist_ok=True)
+
+
+def seo_name(m):
+    n = (m['Needed File Name'] or (m['Slug'] + '-slab.jpg')).rsplit('.', 1)[0]
+    return re.sub(r'[^a-z0-9-]+', '-', n.lower()).strip('-')
+
+
+def pics(m):
+    """Write SEO-named webp sizes for a material's main image; return (name, widths, w, h) or None if source missing."""
+    src = os.path.join(SRC, m['Main Image'].split('/')[-1])
+    if not os.path.exists(src):
+        return None
+    name = seo_name(m)
+    im = Image.open(src).convert('RGB')
+    ws = [w for w in (480, 800) if w < im.width] + [im.width]
+    for w in ws:
+        f = os.path.join(OUT, '%s-%d.webp' % (name, w))
+        if not os.path.exists(f):
+            im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(f, 'WEBP', quality=82, method=6)
+    return name, ws, im.width, im.height
+
+
+def imgtag(m, sizes, cls='', eager=False):
+    p = pics(m)
+    alt = E(m['Main Image:alt'] or m['Alt Text'] or m['Title'] + ' slab')
+    if not p:
+        return '<img src="%s" alt="%s"%s>' % (m['Main Image'], alt, cls and ' class="%s"' % cls)
+    name, ws, w, h = p
+    srcset = ', '.join('/assets/stone/%s-%d.webp %dw' % (name, x, x) for x in ws)
+    return '<img src="/assets/stone/%s-%d.webp" srcset="%s" sizes="%s" alt="%s" width="%d" height="%d"%s%s>' % (
+        name, ws[-1], srcset, sizes, alt, w, h, ' class="%s"' % cls if cls else '',
+        ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"')
+
+
+def row(h, body):
+    if not body.strip():
+        return ''
+    return '<section class="row"><div class="head"><h2>%s</h2></div><div class="body">%s</div></section>' % (h, body)
+
+
+def material(m):
+    slug, name = m['Slug'], m['Title']
+    path = '/material/' + slug
+    cat = CATS.get(m['Material Category'], {})
+    catname = m['Category'] or cat.get('Category', '')
+    caturl = '/materials/' + m['Material Category']
+    wa = '%s?text=%s' % (WA, E('Hello, I would like to ask about ' + name + '.').replace(' ', '%20'))
+    P = lambda t: '<p>%s</p>' % E(t) if t.strip() else ''
+    proj = clean_rich(m['featured_projects_content']) if m['featured_projects_count'] not in ('', '0') else ''
+    rel = [BY[x] for x in m['related_materials'].split(',') if x in BY]
+    cards = ''.join('<a class="card" href="/material/%s">%s<b>%s</b></a>' % (r['Slug'], imgtag(r, '(max-width:820px) 46vw, 320px'), E(r['Title'])) for r in rel)
+    facts = [('Colour', m['Colour']), ('Veining / Movement', m['Veining / Movement']), ('Origin', m['Origin']),
+             ('Finish Options', m['Finish Options']), ('Slab Size', cat.get('Slab Format', '')),
+             ('Supply &amp; Export', None)]
+    spec = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, E(v) if v is not None else '%s <a href="%s" rel="noopener">Ask on WhatsApp</a>' % (E(SUPPLY), wa))
+                   for k, v in facts if v is None or v.strip())
+    st = INSTOCK.get(slug)
+    stock = ('<a class="stock" href="/in-stock/%s"><i></i>In UK stock: %s. <u>View the slabs</u></a>' % (st['Slug'], E(st['Quantity']))) if st else ''
+    apps = [a.strip() for a in m['Applications'].split(',') if a.strip()]
+    appl = '<ul class="chips">%s</ul>' % ''.join('<li>%s</li>' % E(a) for a in apps) if apps else ''
+    hero = imgtag(m, '100vw', eager=True)
+    slab = imgtag(m, '(max-width:820px) 92vw, 500px', cls='zoom')
+    main = f'''<div class="hero">{hero}
+<div class="hero-copy"><h1>{E(name)}</h1><p>{E(m['Stone Description'])}</p></div></div>
+<main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/materials">Materials</a><span>&gt;</span><a href="{caturl}">{E(catname)}</a><span>&gt;</span><b>{E(name)}</b></nav>
+<p class="catline">Category: <a href="{caturl}">{E(catname)}</a></p>{stock}
+<div class="spec">
+<section class="row first"><div class="head"><h2>Overview</h2><figure class="slab"><button type="button" aria-label="Enlarge the {E(name)} slab photo">{slab}</button><figcaption>{E(name)}, full slab. Click to enlarge.</figcaption></figure></div><div class="body">{clean_rich(m['Overview Link']) or P(m['Overview'])}</div></section>
+<section class="row"><div class="head"><h2>Specification</h2></div><div class="body"><dl class="facts">{spec}</dl></div></section>
+{row('Applications', appl)}
+{row('Design Notes', P(m['Design Notes']))}
+{row('Featured Projects', proj)}
+</div>
+<section class="related"><div class="rel-head"><h2>Related Materials</h2><div class="rel-text">{clean_rich(m['related_links_content'])}</div></div><div class="cards">{cards}</div></section>
+<section class="help"><h3>Need help choosing the right material?</h3><p>Share your project details and our team will help you review available slabs, finishes, quantities and pricing options.</p>
+<div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
+<a class="more" href="{caturl}">Explore more {E(catname.lower())} slabs</a></section></main>
+<dialog id="lb"><button type="button" aria-label="Close">×</button><img alt=""></dialog>'''
+    p = pics(m)
+    imgurl = SITE + '/assets/stone/%s-%d.webp' % (p[0], p[1][-1]) if p else m['Main Image']
+    page_ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": SITE + path + "#webpage", "url": SITE + path,
+               "name": m['SEO Title'], "description": m['SEO Description'], "inLanguage": "en-GB",
+               "isPartOf": {"@type": "WebSite", "name": "Marla Stone London", "url": SITE + "/"},
+               "about": {"@type": "Thing", "name": name, "description": m['Stone Description']},
+               "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": imgurl, "url": imgurl, "caption": m['Main Image:alt'] or name,
+                                      "width": p[2] if p else None, "height": p[3] if p else None,
+                                      "creditText": "Marla Stone London", "creator": {"@type": "Organization", "name": "Marla Stone London"}}}
+    ld = [m['MaterialSchemaJSON'], page_ld]
+    write(path, shell(path, m['SEO Title'], m['SEO Description'], main, cur='/materials', og_image=imgurl, ld=ld))
+    return path
+
+
+if __name__ == '__main__':
+    only = sys.argv[1:] or None
+    paths = [material(m) for m in MAT if not only or m['Slug'] in only]
+    print(len(paths), 'material pages')

@@ -30,11 +30,13 @@ if(ef){const files=[],list=document.getElementById('file-list'),note=document.ge
   const text=`Name: ${d.name}\nEmail: ${d.email}\nI am a: ${d.role}\nPhone: ${d.phone||'-'}\nProject location: ${d.location||'-'}\n\n${d.message}`+(done.length?'\n\nFiles:\n'+done.map((f,i)=>`(${i+1}) ${f.name}: ${f.url}`).join('\n'):'');
   const mailto=()=>{location.href=`mailto:${MS_FORM.to}?subject=${encodeURIComponent('Project enquiry from '+d.name)}&body=${encodeURIComponent(text)}`;st.textContent='Your email app has opened with your message. Press send there to reach us.'};
   if(!MS_FORM.endpoint){mailto();return}
-  const btn=ef.querySelector('[type=submit]');ef.dataset.sending='true';btn.disabled=true;st.textContent='Sending your enquiry…';
+  const btn=ef.querySelector('[type=submit]');ef.dataset.sending='true';btn.disabled=true;const lbl=btn.textContent;btn.textContent='Sending…';st.textContent='Sending your enquiry…';
   try{const r=await fetch(MS_FORM.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({site:'marlastone.co.uk',page:location.pathname,Name:d.name,Email:d.email,'I am a':d.role,Phone:d.phone,'Project location':d.location,'Your project':d.message,Files:done.map(f=>({name:f.name,url:f.url}))}),signal:AbortSignal.timeout(30000)});
-   const j=await r.json();if(!r.ok||j.success!==true)throw 0;ef.reset();files.length=0;render();st.textContent='Thank you. Your enquiry has been sent and we will reply within one working day.'}
+   const j=await r.json();if(!r.ok||j.success!==true)throw 0;ef.reset();files.length=0;render();st.textContent='Thank you. Your enquiry has been sent and we will reply within one working day.';
+   let dg=document.getElementById('sent');if(!dg){dg=document.createElement('dialog');dg.id='sent';dg.innerHTML='<span aria-hidden="true">✓</span><h2>Thank you, your enquiry has been sent</h2><p>We have received your message and will reply within one working day.</p><button type="button">Close</button>';document.body.append(dg);dg.querySelector('button').addEventListener('click',()=>dg.close());dg.addEventListener('click',e=>{if(e.target===dg)dg.close()})}
+   dg.showModal()}
   catch{st.className='ct-msg err';st.textContent='Sorry, the form could not be sent. Your email app will open instead.';mailto()}
-  ef.dataset.sending='false';btn.disabled=false})}
+  ef.dataset.sending='false';btn.disabled=false;btn.textContent=lbl})}
 
 // stock page: thumbnails swap the main photo
 const lm=document.querySelector('.lot-main img');

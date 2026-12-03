@@ -60,15 +60,15 @@ WA = 'https://wa.me/447423290778'
 _SOC = [('https://www.instagram.com/marlalondon.co.uk/', 'Marla Stone London on Instagram', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="#fff" stroke="none"/></svg>'),
         ('https://www.facebook.com/marlalondon.co.uk/', 'Marla Stone London on Facebook', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-7.5h2.7l.5-3.3h-3.2V8.3c0-1 .4-1.7 1.8-1.7h1.6V3.7c-.5-.1-1.5-.2-2.5-.2-2.6 0-4.2 1.5-4.2 4.300v2.400H8.3v3.300h2.900V21z"/></svg>'),
         ('https://www.linkedin.com/company/marla-stone-london', 'Marla Stone London on LinkedIn', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.3v.1M11.5 17v-6.5M11.5 13.5c0-1.800 1.200-3 2.700-3s2.300 1 2.300 2.800V17"/></svg>'),
-        ('https://www.threads.com/@marlalondon.co.uk', 'Marla Stone London on Threads', '<img src="/assets/icon-threads.svg" alt="" width="40" height="40">'),
-        ('https://uk.pinterest.com/marlastonelondon/', 'Marla Stone London on Pinterest', '<img src="/assets/icon-pinterest.png" alt="" width="40" height="40">'),
-        ('https://www.houzz.co.uk/pro/webuser-903397090/marla-stone-london', 'Marla Stone London on Houzz', '<img class="hz" src="/assets/icon-houzz.svg" alt="" width="40" height="40">'),
+        ('https://www.threads.com/@marlalondon.co.uk', 'Marla Stone London on Threads', '<img src="/assets/icon-threads.svg" alt="" width="40" height="40" loading="lazy">'),
+        ('https://uk.pinterest.com/marlastonelondon/', 'Marla Stone London on Pinterest', '<img src="/assets/icon-pinterest.png" alt="" width="40" height="40" loading="lazy">'),
+        ('https://www.houzz.co.uk/pro/webuser-903397090/marla-stone-london', 'Marla Stone London on Houzz', '<img class="hz" src="/assets/icon-houzz.svg" alt="" width="40" height="40" loading="lazy">'),
         ('https://archello.com/brand/marla-stone-london', 'Marla Stone London on Archello', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.500 20 12 4l7.500 16M7.300 14.500h9.400"/></svg>'.replace('4.500','4.5').replace('7.500','7.5').replace('7.300','7.3').replace('14.500','14.5'))]
 FOOT = '''<footer><div class="in">
 <div class="f-top"><div class="social">%s</div><a class="f-cta" href="/contact">Start the conversation</a></div>
 <h3 class="f-h">Discuss Your Stone Project</h3>
 <p class="f-p">Share your drawings, material direction or project brief with Marla Stone. We can advise on suitable stone, slab selection, fabrication details and specialist installation for your London project.</p>
-<div class="f-box"><div class="f-tagwrap"><a class="f-logo" href="/"><img src="/assets/marla-stone-logo-white.png" alt="Marla Stone London logo" width="130" height="84"></a>
+<div class="f-box"><div class="f-tagwrap"><a class="f-logo" href="/"><img src="/assets/marla-stone-logo-white.png" alt="Marla Stone London logo" width="130" height="84" loading="lazy"></a>
 <p class="f-tag">Natural stone atelier for marble, travertine, limestone, onyx, quartzite, granite and quartz interiors, worktops, bathrooms, gardens and bespoke stonework.</p></div><i class="f-line"></i>
 <div class="f-col"><h4>Company</h4><a href="/">Home</a><a href="/about-us">About Us</a><a href="/our-quarry">Our Quarry</a><a href="/projects">Projects</a><a href="/guides">Natural Stone Guide</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a></div>
 <div class="f-col"><h4>Materials</h4><a href="/materials">All Categories</a><a href="/materials/marble">Marble</a><a href="/materials/granite">Granite</a><a href="/materials/quartzite">Quartzite</a><a href="/materials/travertine">Travertine</a><a href="/materials/limestone">Limestone</a><a href="/materials/onyx">Onyx</a><a href="/all-materials">All Materials</a><a href="/in-stock">In Stock</a></div>
@@ -93,12 +93,12 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta name="google-site-verification" content="W4JkHV0FDdnaC_WBC4IsAW5QacCBZ6Pbl0Du-Vy7wUA"><meta name="msvalidate.01" content="E43BB87C475EFDAD4AA33E3E35DE82EB"><meta name="p:domain_verify" content="221f6b49d132baffc584d63f01ce99d8">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="stylesheet" href="/site.css?v=49">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="preload" as="style" href="/fonts2.css?v=1" id="f2" fetchpriority="low"><noscript><link rel="stylesheet" href="/fonts2.css?v=1"></noscript><link rel="stylesheet" href="/site.css?v=50">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
 {FOOT}
-<script src="/site.js?v=8" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
+<script src="/site.js?v=9" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
 </body></html>'''
 
 

@@ -511,3 +511,5 @@ dialog#sent button{margin-top:26px;height:48px;padding:0 44px;border:0;backgroun
 .hero:not(.short) .hero-copy{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important;transform:none!important;margin:0 20px;padding:118px 0 44px}}
 /* phone: lighter copy of the green stone texture */
 @media(max-width:820px){footer,.band,.hm-green,.hm-split li:before,.hm-strip,.hm-banner .bar a:before,.facts.band{background-image:url(assets/deep-green-900.webp)}}
+/* the green stone texture on decorative blocks is fetched after the page has loaded, so it never competes with the hero photo */
+html:not(.lz) footer,html:not(.lz) .hm-green,html:not(.lz) .hm-strip,html:not(.lz) .hm-split li:before,html:not(.lz) .hm-banner .bar a:before,html:not(.lz) .hm-tile.band{background-image:none!important}

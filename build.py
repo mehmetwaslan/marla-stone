@@ -63,12 +63,12 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=26">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=29">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
 {FOOT}
-<script src="/site.js?v=3" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
+<script src="/site.js?v=4" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
 </body></html>'''
 
 
@@ -400,7 +400,7 @@ def service(x):
     others = ''.join(scard(o) for o in SERV if o['Slug'] != slug)
     wa = '%s?text=%s' % (WA, E('Hello, I would like to ask about ' + x['Title'] + '.').replace(' ', '%20'))
     side = clean_rich(x['Sidebar'])
-    main = f"""<div class="hero tall">{picture(x['Image'], 'service-' + slug, x['Hero Image Alt Text'] or x['Image:alt'] or x['Title'], '100vw', eager=True)}
+    main = f"""<div class="hero tall svc">{picture(x['Image'], 'service-' + slug, x['Hero Image Alt Text'] or x['Image:alt'] or x['Title'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(x['H1'] or x['Title'])}</h1><p>{E(x['Subtitle'] or x['Short Description'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/services">Services</a><span>&gt;</span><b>{E(x['Title'])}</b></nav>
 {('<section class="intro"><h2>%s</h2><p>%s</p></section>' % (E(x['SEO Intro Title']), E(x['SEO Intro Text']))) if x['SEO Intro Title'].strip() else ''}
@@ -553,7 +553,7 @@ def category(c):
         grid = '<section class="related catgrid"><div class="rel-head"><h2>%s</h2><div class="rel-text"><p>%s</p></div></div><div class="cards">%s</div></section>' % (
             E(c['Stock Section Title'] or label + ' Materials'), E(c['Stock Section Description']), ''.join(mcard(m) for m in ms))
     crumb = '<a href="/materials/%s">%s</a><span>&gt;</span>' % (main_slug, E(label)) if not is_main else ''
-    main = f"""<div class="hero tall">{picture(c['Image'], 'category-' + slug, c['Hero Image Alt Text'] or c['Image:alt'] or c['H1'], '100vw', eager=True)}
+    main = f"""<div class="hero tall cat">{picture(c['Image'], 'category-' + slug, c['Hero Image Alt Text'] or c['Image:alt'] or c['H1'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(c['H1'] or c['Title'].title())}</h1><p>{E(c['Hero Subtitle'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/materials">Materials</a><span>&gt;</span>{crumb}<b>{E(c['Title'].title())}</b></nav>
 {sub_html}

@@ -58,6 +58,11 @@ def faq(title, qa):
     return '<section class="faq"><h2>%s</h2>%s</section>' % (title, items), ld
 
 
+def otile(url, img, title, text='', tag=''):
+    return '<a class="otile" href="%s">%s%s<span><b>%s</b>%s</span></a>' % (url, img, '<small>%s</small>' % E(tag) if tag else '', title, '<i>%s</i>' % E(text) if text else '')
+
+
+
 # ---------------------------------------------------------------- stock
 STOCK = B.load('in-stock.csv')
 LOTS = {
@@ -169,9 +174,8 @@ def stock_index():
 
 # ---------------------------------------------------------------- index pages
 def catcard(c):
-    return '<a class="card pcard" href="/materials/%s">%s<b>%s</b><small>%s</small></a>' % (
-        c['Slug'], picture(c['Image'], 'category-' + c['Slug'], c['Hero Image Alt Text'] or c['Image:alt'] or c['Title'], '(max-width:820px) 92vw, 440px'),
-        E(c['Title'].title().replace('&Amp;', '&amp;')), E(c['Short Desc']))
+    return otile('/materials/' + c['Slug'], picture(c['Image'], 'category-' + c['Slug'], c['Hero Image Alt Text'] or c['Image:alt'] or c['Title'], '(max-width:820px) 92vw, 440px'),
+                 E(c['Title'].title()), c['Short Desc'])
 
 
 def materials_index():
@@ -187,7 +191,7 @@ def materials_index():
     main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'Natural Stone Materials London', 'Marla Stone supplies, selects, fabricates and installs marble, travertine, limestone, onyx, quartzite, granite and quartz for London interiors, kitchens, bathrooms, furniture and exterior stone projects.')}
 <main>{crumbs(('Materials', path))}
 <a class="stock" href="/in-stock"><i></i>Slabs in UK stock now. <u>View the slabs</u></a>
-{section('Natural stone materials for interiors &amp; exteriors', 'Explore marble, travertine, limestone, onyx, quartzite, granite and quartz for London kitchens, bathrooms, furniture, interiors and exterior stone projects. Marla Stone supports material selection from first direction to slab viewing, fabrication and installation.', ''.join(catcard(c) for c in mains), 'pgrid')}
+{section('Natural stone materials for interiors &amp; exteriors', 'Explore marble, travertine, limestone, onyx, quartzite, granite and quartz for London kitchens, bathrooms, furniture, interiors and exterior stone projects. Marla Stone supports material selection from first direction to slab viewing, fabrication and installation.', ''.join(catcard(c) for c in mains), 'pgrid tiles')}
 <section class="browse"><h2>Browse by colour and origin</h2>{groups}</section>
 {help_box('Need help choosing the right material?', 'Share your drawings, reference images or material direction and we can advise on slabs, finishes, book-matching, suitability and fabrication details for your London project.', ('/all-materials', 'Browse all 400+ materials'))}</main>'''
     coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + path,
@@ -225,13 +229,12 @@ def projects_index():
     title = 'Natural Stone Projects London | Homes & Hotels | Marla Stone'
     desc = 'Selected stonework projects across residential, hospitality and commercial interiors — staircases, bathrooms, flooring, cladding and bespoke stone details delivered end to end.'
     cats = sorted(B.PCATS.values(), key=lambda c: int(c['Sort Order'] or 99))
-    ccards = ''.join('<a class="card pcard" href="/projects/%s">%s<b>%s</b><small>%s</small></a>' % (
-        c['Slug'], picture(c['Hero Image'], 'projects-' + c['Slug'], c['Hero Image Alt Text'], '(max-width:820px) 92vw, 440px'), E(c['Title']), E(c['Intro Text'])) for c in cats)
+    ccards = ''.join(otile('/projects/' + c['Slug'], picture(c['Hero Image'], 'projects-' + c['Slug'], c['Hero Image Alt Text'], '(max-width:820px) 92vw, 440px'), E(c['Title']), c['Intro Text']) for c in cats)
     ps = sorted([p for p in B.PROJ.values() if p.get(':draft') != 'true'], key=lambda p: int(p['Sort Order'] or 999))
     main = f'''{hero('0g2AVRc78AIaqwCLLHEyyf5qIS8.jpg', 'chenot-spa-travertine-corridor-portonovi', 'Vein-cut light travertine arched corridor with bronze detailing and dark Emperador marble floor inlays at the Chenot Spa, Portonovi', 'Natural Stone Projects London', 'Selected natural stone projects across residential, hospitality, spa, commercial and public spaces.')}
 <main>{crumbs(('Projects', path))}
 {B.pcat_nav('')}
-{section('Natural stone projects for interiors, hotels and commercial spaces', 'Explore Marla Stone projects across private residences, hotels, restaurants, spas, commercial interiors and public spaces. Each project reflects stone selection, fabrication, delivery, installation and aftercare for high-end interiors and architectural surfaces.', ccards, 'pgrid')}
+{section('Natural stone projects for interiors, hotels and commercial spaces', 'Explore Marla Stone projects across private residences, hotels, restaurants, spas, commercial interiors and public spaces. Each project reflects stone selection, fabrication, delivery, installation and aftercare for high-end interiors and architectural surfaces.', ccards, 'pgrid tiles')}
 {section('All projects', '%d completed projects by Marla Stone and its group. Open any of them for the stones used, the scope of work and the photo gallery.' % len(ps), ''.join(B.pcard(p) for p in ps), 'pgrid')}
 {help_box('Planning a natural stone project?', 'Speak with Marla Stone about stone selection, site measurement, fabrication, delivery and installation for a home, hotel or commercial interior.', ('/services', 'See our services'))}</main>'''
     coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + path,
@@ -249,7 +252,7 @@ def services_index():
              ('3. Specialist installation', 'We coordinate fabrication and installation so the finished stonework feels integrated, considered and suitable for the space.')]
     main = f'''{hero('WnMZyE6v5EpaCaGqJB28qh1xyI.webp', 'arabescato-marble-bathroom-vanity-london', 'Arabescato marble bathroom vanity with integrated stone basin and freestanding bath in a London interior.', 'Natural Stone Services in London', 'Slab sourcing, cut-to-size fabrication in our own workshop and specialist installation.')}
 <main>{crumbs(('Services', path))}
-{section('Stone services for interiors and outdoor spaces', 'Marla Stone supplies, selects, fabricates and installs natural stone for London homes and residential projects. Each service is built around the same approach: specific material knowledge, careful detailing and specialist installation.', ''.join(B.scard(x) for x in B.SERV), 'pgrid')}
+{section('Stone services for interiors and outdoor spaces', 'Marla Stone supplies, selects, fabricates and installs natural stone for London homes and residential projects. Each service is built around the same approach: specific material knowledge, careful detailing and specialist installation.', ''.join(otile('/services/' + x['Slug'], picture(x['Image'], 'service-' + x['Slug'], x['Image:alt'] or x['Title'], '(max-width:820px) 92vw, 440px'), E(x['Title']), x['Short Description']) for x in B.SERV), 'pgrid tiles')}
 <div class="spec"><section class="row first"><div class="head"><h2>How a stone project runs</h2></div><div class="body">{''.join('<h3>%s</h3><p>%s</p>' % s for s in steps)}</div></section>
 {row('Stone services in London projects', '<p>See how material selection, fabrication and installation come together across residential and commercial stonework in our <a href="/projects">project portfolio</a>, from <a href="/projects/residential">private residences</a> to <a href="/projects/hotels-hospitality">hotels</a> and <a href="/projects/spa-wellness">spas</a>. Our <a href="/guides">natural stone guides</a> cover the practical questions that come up along the way.</p>')}</div>
 {help_box('Discuss your stone project', 'Share your drawings, material direction or project brief with Marla Stone. We can advise on suitable stone, slab selection, fabrication details and specialist installation for your London project.', ('/projects', 'View our projects'))}</main>'''
@@ -263,9 +266,9 @@ def guides_index():
     path = '/guides'
     title = 'Natural Stone Guides: Choosing, Installing & Care | Marla Stone'
     desc = 'Practical guides to choosing, installing and caring for natural stone in London interiors, written from workshop and site experience.'
-    main = f'''{hero('H8y2dLqIdGGEfwbrjJ8tS3sto.webp', 'natural-stone-exterior-cladding-london', 'Natural stone exterior cladding on a contemporary London residence with textured limestone panels and architectural detailing.', 'Natural Stone Guides London', 'Practical guidance on selecting, designing and caring for marble, travertine and natural stone in London interiors.')}
+    main = f'''{hero('H8y2dLqIdGGEfwbrjJ8tS3sto.webp', 'natural-stone-exterior-cladding-london', 'Natural stone exterior cladding on a contemporary London residence with textured limestone panels and architectural detailing.', 'Natural Stone Guides London', 'Practical guidance on selecting, designing and caring for marble, travertine and natural stone in London interiors.', cls='tall gd')}
 <main>{crumbs(('Guides', path))}
-{section('Natural Stone Guides', 'Practical guidance on selecting, designing and caring for natural stone in London interiors, from marble bathrooms and quartzite worktops to feature walls, paving and specialist installation.', ''.join(B.gcard(g) for g in B.GUIDES), 'pgrid')}
+{section('Natural Stone Guides', 'Practical guidance on selecting, designing and caring for natural stone in London interiors, from marble bathrooms and quartzite worktops to feature walls, paving and specialist installation.', ''.join(otile('/guides/' + g['Slug'], picture(g['Image'], 'guide-' + g['Slug'], g['Image:alt'] or g['Title'], '(max-width:820px) 92vw, 440px'), E(g['Short Title'] or g['Title']), tag=g['Category etq']) for g in B.GUIDES), 'pgrid tiles')}
 {help_box('Have a question about your own project?', 'Send us your drawings or photos and we will tell you which stone, finish and detail suit the room.', ('/services', 'See our services'))}</main>'''
     coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + path,
             "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g['Title'], "url": SITE + '/guides/' + g['Slug']} for i, g in enumerate(B.GUIDES)]}}
@@ -304,7 +307,7 @@ def quarry():
     compare = ('If you are choosing a green stone, these are the ones <a href="/material/deep-green">Deep Green</a> is most often compared with. <a href="/material/verde-guatemala">Verde Guatemala</a> from India and <a href="/material/verde-alpi">Verde Alpi</a> from Italy’s Aosta Valley are darker serpentine greens with stronger white veining. '
                '<a href="/material/ming-green">Ming Green</a> from China is lighter and more jade-toned. <a href="/material/verde-tinos">Verde Tinos</a> from Greece mixes green with grey and white, and <a href="/material/rain-forest-green">Rain Forest Green</a> from India carries brown, branch-like veins. '
                '<a href="/material/verde-ubatuba">Verde Ubatuba</a> is a Brazilian granite: very hard, but speckled rather than veined. Deep Green sits between them: a calm, mineral green with fine veining, tested for exterior use, and supplied directly from our own quarry with slabs in UK stock. See all <a href="/materials/green-marble">green marble</a>.')
-    main = f'''{hero('gaTJGIYHxqhIeCdJqrWxJRUMVU.jpg', 'oreno-stone-quarry-eflani-safranbolu-aerial', 'Aerial view of the quarry at Eflani, Safranbolu, with cut stone blocks and haul roads', 'Our Own Quarry in Safranbolu', 'Deep Green Diabase and our Turkish marbles come from our own quarry in Safranbolu: selected at the quarry face, cut in our own factories and installed in London by our own team.')}
+    main = f'''{hero('gaTJGIYHxqhIeCdJqrWxJRUMVU.jpg', 'oreno-stone-quarry-eflani-safranbolu-aerial', 'Aerial view of the quarry at Eflani, Safranbolu, with cut stone blocks and haul roads', 'Our Own Quarry in Safranbolu', 'Deep Green Diabase and our Turkish marbles come from our own quarry in Safranbolu: selected at the quarry face, cut in our own factories and installed in London by our own team.', cls='tall svc')}
 <main>{crumbs(('Our quarry', path))}
 <a class="stock" href="/in-stock/deep-green-marble-block-m1439-20mm-polished"><i></i>Deep Green in UK stock: 97 slabs · 442 m². <u>View the slabs</u></a>
 <div class="spec"><section class="row first"><div class="head"><h2>From Safranbolu to London</h2><figure class="slab">{pic('yb9ROwGz9fE6ph2HK53OBVcCU.jpg', 'deep-green-marble-block-quarry-face-safranbolu', 'Freshly cut Deep Green marble block at our own quarry face in Safranbolu, Turkey, with fine white veins across a deep mineral green surface', '(max-width:820px) 92vw, 500px')}<figcaption><b>Deep Green at the quarry face</b>Eflani, Safranbolu, northern Turkey.</figcaption></figure></div>
@@ -381,28 +384,37 @@ BUSINESS = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusin
 
 
 def contact():
+    """Rebuilt to match the live page (centred column, underlined fields, file drop), 3 Dec 2026."""
     path = '/contact'
     title = 'Contact Marla Stone London — Atelier Visits & Project Enquiries'
     desc = 'Get in touch about a natural stone project in London. Call 07423 290778, email info@marlastone.co.uk, or arrange a visit to our atelier to see materials in person.'
-    main = f'''{hero('y3LluqjtZUr0F8sq3knjF1eFonI.webp', 'rosso-levanto-marble-feature-wall-london', 'Rosso Levanto marble feature wall with a classic English sideboard, green velvet armchair, floor lamp and wood flooring for a luxury London natural stone interior', 'Contact Marla Stone London', 'Discuss a natural stone project, arrange slab selection or share drawings for a London interior, kitchen, bathroom, furniture or exterior stone installation.')}
-<main>{crumbs(('Contact', path))}
-<div class="contact"><div class="contact-txt"><h2>Start the Conversation</h2>
-<p>Share drawings, room photos, preferred materials, approximate dimensions and your project location using the form — or email us directly at <a href="mailto:{MAIL}">{MAIL}</a>.</p>
+    soc = ''.join('<a href="%s" rel="noopener" aria-label="%s">%s</a>' % (u, E(l), i) for u, l, i in B._SOC)
+    main = f"""<div class="hero cover ab-hero" style="--pos:49.5% 48.7%">{pic('y3LluqjtZUr0F8sq3knjF1eFonI.webp', 'rosso-levanto-marble-feature-wall-london', 'Rosso Levanto marble feature wall with a classic English sideboard, green velvet armchair, floor lamp and wood flooring for a luxury London natural stone interior', eager=True)}
+<div class="hero-copy"><h1>CONTACT MARLA STONE LONDON</h1><p>Discuss a natural stone project, arrange slab selection or share drawings for a London interior, kitchen, bathroom, furniture or exterior stone installation.</p></div></div>
+<main class="ct">
+<p class="ct-k">Contact us</p><h2>Start the Conversation</h2>
+<div class="ct-intro"><p>Share drawings, room photos, preferred materials, approximate dimensions and your project location using the form below — or email us directly at <a href="mailto:{MAIL}">{MAIL}</a>.</p>
 <p>If you are not sure which material is right, we can advise on marble, travertine, limestone, onyx, quartzite, granite and quartz based on the application, finish and level of use.</p>
-<p>We reply within one working day to discuss your project. Quotes follow once we have your drawings and stone selection.</p>
-<dl class="facts"><div><dt>Phone</dt><dd><a href="{TEL}">+44 7423 290778</a></dd></div><div><dt>Email</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div><div><dt>WhatsApp</dt><dd><a href="{WA}" rel="noopener">Message us on WhatsApp</a></dd></div>
-<div><dt>Office</dt><dd>167-169 Great Portland Street, 5th Floor, London, W1W 5PF</dd></div><div><dt>Workshop</dt><dd>Unit 4/5, Byfield Nursery, Great Amwell, Ware SG12 9RJ<br><small>Slab viewings by appointment.</small></dd></div></dl></div>
-<form class="enquiry" id="enquiry" novalidate>
-<label>Name<input name="name" autocomplete="name" required></label>
-<label>Email<input name="email" type="email" autocomplete="email" required></label>
-<label>I am a<select name="role"><option>Homeowner</option><option>Architect or interior designer</option><option>Contractor or developer</option><option>Fabricator or trade buyer</option><option>Other</option></select></label>
-<label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
-<label>Project location (optional)<input name="location" autocomplete="address-level2"></label>
-<label>Your project<textarea name="message" rows="6" required></textarea></label>
+<p>We reply within one working day to discuss your project. Quotes follow once we have your drawings and stone selection.</p></div>
+<form class="ct-form" id="enquiry" novalidate>
+<label><span>Name</span><input name="name" autocomplete="name" required maxlength="100"></label>
+<label><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label><span>I am a</span><select name="role" required><option value="">Select…</option><option>Private client</option><option>Architect / Designer</option><option>Developer / Contractor</option><option>Other</option></select></label>
+<label><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+<label><span>Project location (optional)</span><input name="location" autocomplete="address-level2" maxlength="120"></label>
+<label><span>Your project</span><textarea name="message" rows="3" required maxlength="5000" placeholder="Rooms, approximate sizes, materials you have in mind. Anything helps."></textarea></label>
+<div class="ct-files"><span>Drawings or photos (optional)</span>
+<div class="file-drop" id="file-drop" role="button" tabindex="0" aria-label="Add drawings or photos"><b>Drop files here or <u>browse</u></b><small>PDF, DWG, JPG, PNG · up to 10 files, 10 MB each</small></div>
+<input type="file" id="file-input" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.dwg,.dxf" hidden><div class="file-list" id="file-list"></div><p class="ct-msg" id="file-message" role="status"></p></div>
 <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-<button class="btn solid" type="submit">Start the conversation</button>
-<p class="form-status" id="form-status" role="status"></p>
-<p class="form-note">We’ll only use your details to reply to your enquiry. See our <a href="/privacy-policy">Privacy Policy</a>.</p></form></div></main>'''
+<button type="submit">Start the conversation</button>
+<p class="ct-msg" id="form-status" role="status"></p></form>
+<p class="ct-note">We’ll only use your details to reply to your enquiry. See our <a href="/privacy-policy">Privacy Policy</a>.</p>
+<address class="ct-addr"><p><b>Office.</b> 167-169 Great Portland Street, 5th Floor, London, W1W 5PF</p><p><b>Workshop.</b> Unit 4/5, Byfield Nursery, Great Amwell, Ware SG12 9RJ</p></address>
+<p class="ct-logo">{B.LOGO}</p>
+<p class="ct-direct"><a href="mailto:{MAIL}">{MAIL}</a><a href="{TEL}">+44 7423 290778</a></p>
+<p class="ct-soc">{soc}</p>
+<p class="ct-strap">Marla Stone London is a London-based studio specialising in natural stone interiors, bespoke furniture and architectural stonework.</p></main>"""
     cp = {"@context": "https://schema.org", "@type": "ContactPage", "name": title, "description": desc, "url": SITE + path, "mainEntity": {"@id": SITE + "/#business"}}
     write(path, shell(path, title, desc, main, cur='/contact', og_image=pic_url(FR + 'y3LluqjtZUr0F8sq3knjF1eFonI.webp', 'rosso-levanto-marble-feature-wall-london'), ld=[crumb_ld(('Contact', path)), cp, BUSINESS]))
     return path

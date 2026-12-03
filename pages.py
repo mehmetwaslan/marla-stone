@@ -441,7 +441,7 @@ def about():
 <section class="ab-atelier"><p class="kick">Our Atelier</p><h2>A London Natural Stone Atelier</h2>
 <div class="txt">{''.join('<p><strong>%s</strong></p><p>%s</p>' % x for x in atelier)}</div>
 <a class="hbtn" href="/contact">START THE CONVERSATION</a>
-<p class="sig">{B.LOGO}<span>Marla Stone London is a London-based studio specialising in natural stone interiors, bespoke furniture and architectural stonework.</span></p></section></main>"""
+<p class="sig">{B.LOGO}<span>Marla Stone London is a London-based atelier specialising in natural stone interiors, bespoke furniture and architectural stonework.</span></p></section></main>"""
     org = {"@context": "https://schema.org", "@type": "AboutPage", "name": title, "description": desc, "url": SITE + path, "mainEntity": {"@id": SITE + "/#business"}}
     write(path, shell(path, title, desc, main, cur='/about-us', og_image=pic_url(FR + 'nRdZ9eQeFlMtkKEx09BTv1xD45c.png', 'agora-beige-marble-bathroom-vanity'), ld=[crumb_ld(('About', path)), org]))
     return path
@@ -491,7 +491,7 @@ def contact():
 <p class="ct-direct"><a href="mailto:{MAIL}">{MAIL}</a><a href="{TEL}">+44 7423 290778</a></p>
 <a class="ct-qr" href="{WA}" rel="noopener"><img src="/assets/qr-whatsapp.svg" alt="QR code that opens a WhatsApp chat with Marla Stone London" width="132" height="132" loading="lazy"><span>Scan to message us on WhatsApp</span></a>
 <p class="ct-soc">{soc}</p>
-<p class="ct-strap">Marla Stone London is a London-based studio specialising in natural stone interiors, bespoke furniture and architectural stonework.</p></main>"""
+<p class="ct-strap">Marla Stone London is a London-based atelier specialising in natural stone interiors, bespoke furniture and architectural stonework.</p></main>"""
     cp = {"@context": "https://schema.org", "@type": "ContactPage", "name": title, "description": desc, "url": SITE + path, "mainEntity": {"@id": SITE + "/#business"}}
     write(path, shell(path, title, desc, main, cur='/contact', og_image=pic_url(FR + 'y3LluqjtZUr0F8sq3knjF1eFonI.webp', 'rosso-levanto-marble-feature-wall-london'), ld=[crumb_ld(('Contact', path)), cp, BUSINESS]))
     return path

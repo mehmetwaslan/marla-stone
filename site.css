@@ -489,3 +489,5 @@ details.toc summary::-webkit-details-marker{display:none}details.toc summary:aft
 /* heroes: back to the soft dark fade (stronger than the live site, which only dims by about a tenth) */
 .hero:after{background:linear-gradient(180deg,rgba(28,22,18,.20) 0%,rgba(28,22,18,.32) 45%,rgba(28,22,18,.38) 100%)}
 .hm-hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(28,22,18,.14) 0%,rgba(28,22,18,.20) 50%,rgba(28,22,18,.42) 100%);pointer-events:none}
+/* logo: very soft shadow so it separates from light hero photos */
+.brand img{box-shadow:0 10px 30px -12px rgba(30,22,16,.45)}

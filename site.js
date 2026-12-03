@@ -5,7 +5,7 @@ lb.addEventListener('click',()=>lb.close());}
 
 // enquiry form: files upload to Cloudinary (same account as the live form); the message posts to the form endpoint when one is set,
 // otherwise the visitor's email app opens with everything filled in, including links to the uploaded files
-const MS_FORM={endpoint:'',to:'info@marlastone.co.uk',cloud:'jxsoszmk',preset:'website_enquiry',maxFiles:10,maxMB:10};
+const MS_FORM={endpoint:'https://script.google.com/macros/s/AKfycbwBNl2M74g4-VO6Qep5oK0jWWDIUzVwTQp4aDrnPSxiARchpXRabLGKBQuYUvTrKT4C/exec',to:'info@marlastone.co.uk',cloud:'jxsoszmk',preset:'website_enquiry',maxFiles:10,maxMB:10};
 const ef=document.getElementById('enquiry');
 if(ef){const files=[],list=document.getElementById('file-list'),note=document.getElementById('file-message'),drop=document.getElementById('file-drop'),inp=document.getElementById('file-input'),st=document.getElementById('form-status');
  const size=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
@@ -31,7 +31,7 @@ if(ef){const files=[],list=document.getElementById('file-list'),note=document.ge
   const mailto=()=>{location.href=`mailto:${MS_FORM.to}?subject=${encodeURIComponent('Project enquiry from '+d.name)}&body=${encodeURIComponent(text)}`;st.textContent='Your email app has opened with your message. Press send there to reach us.'};
   if(!MS_FORM.endpoint){mailto();return}
   const btn=ef.querySelector('[type=submit]');ef.dataset.sending='true';btn.disabled=true;st.textContent='Sending your enquiry…';
-  try{const r=await fetch(MS_FORM.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({site:'marlastone.co.uk',Name:d.name,Email:d.email,'I am a':d.role,Phone:d.phone,'Project location':d.location,'Your project':d.message,Files:done.map(f=>({name:f.name,url:f.url}))}),signal:AbortSignal.timeout(30000)});
+  try{const r=await fetch(MS_FORM.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({site:'marlastone.co.uk',page:location.pathname,Name:d.name,Email:d.email,'I am a':d.role,Phone:d.phone,'Project location':d.location,'Your project':d.message,Files:done.map(f=>({name:f.name,url:f.url}))}),signal:AbortSignal.timeout(30000)});
    const j=await r.json();if(!r.ok||j.success!==true)throw 0;ef.reset();files.length=0;render();st.textContent='Thank you. Your enquiry has been sent and we will reply within one working day.'}
   catch{st.className='ct-msg err';st.textContent='Sorry, the form could not be sent. Your email app will open instead.';mailto()}
   ef.dataset.sending='false';btn.disabled=false})}

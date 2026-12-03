@@ -98,7 +98,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
 {FOOT}
-<script src="/site.js?v=7" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
+<script src="/site.js?v=8" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
 </body></html>'''
 
 
@@ -316,7 +316,7 @@ def slugify(t):
     return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:80]
 
 
-def local_pic(url, name, widths=(480, 720, 960, 1600)):
+def local_pic(url, name, widths=(480, 750, 960, 1600)):
     """Copy a CMS image into assets/img under an SEO name at several widths. Returns (name, widths, w, h) or None."""
     src = os.path.join(SRC, url.split('/')[-1].split('?')[0])
     if not os.path.exists(src):

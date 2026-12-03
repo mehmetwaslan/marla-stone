@@ -522,3 +522,8 @@ html:not(.lz) footer,html:not(.lz) .hm-green,html:not(.lz) .hm-strip,html:not(.l
 .hm-news i{font-style:normal;margin-left:14px;border-bottom:1px solid currentColor}
 @keyframes hmnews{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.hm-news>div{animation:none}}
+/* the news band lies across the top edge of the hero (the hero still fills the screen); logo and menu start below it */
+.hm-hero .hm-news{position:absolute;left:0;right:0;top:0;z-index:25;background:rgba(239,230,214,.97);border:0}
+body:has(.hm-news) .site-header{top:43px}
+body:has(.hm-news) .hm-stock{top:201px}
+@media(max-width:820px){body:has(.hm-news) .site-header{top:39px}body:has(.hm-news) .hm-stock{top:auto}.hm-news span{padding:11px 30px;font-size:12px}}

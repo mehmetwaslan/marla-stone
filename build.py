@@ -58,7 +58,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=9">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=10">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -147,6 +147,53 @@ def project_cards(html_links):
     return out
 
 
+# phrase -> service page; first match per service is linked, text inside existing links is left alone
+AUTOLINK = [
+    (r'kitchen worktops?|worktops?|kitchen islands?|countertops?|splashbacks?', 'natural-stone-worktops-london'),
+    (r'bathrooms?|vanity tops?|vanities|vanity|shower walls?|showers?|wet rooms?', 'bathroom-stone-projects-london'),
+    (r'fireplace surrounds?|fireplaces?|bespoke furniture|coffee tables?|dining tables?|console tables?|bar tops?|bar fronts?', 'bespoke-stone-furniture-london'),
+    (r'facades?|exterior cladding|cladding|terraces?|pool surrounds?|pools?|paving|garden', 'garden-paving-exterior-stone-london'),
+    (r'flooring|floors?|feature walls?|wall cladding|staircases?|stairs', 'marble-stone-installation-london'),
+    (r'hotels?|lobbies|lobby|reception desks?|restaurants?|hospitality|commercial interiors?', 'commercial-hospitality-stone-london'),
+    (r'resealed|sealed|sealing|sealer|etch(?:es|ing)?', 'stone-care-maintenance-london'),
+    (r'bookmatch(?:ed|es|ing)?|mitres?|templating|cut to size', 'stone-fabrication-london'),
+]
+AUTOLINK = [(re.compile(r'\b(%s)\b' % p, re.I), '/services/' + u) for p, u in AUTOLINK]
+
+
+def autolink(htm, used, limit):
+    """Link the first mention of each service topic in htm (max `limit` new links). `used` carries targets already linked on the page."""
+    parts = re.split(r'(<a\b.*?</a>|<[^>]+>)', htm, flags=re.S)
+    for m in re.findall(r'href="(/services/[^"]+)"', htm):
+        used.add(m)
+    n = 0
+    for i, part in enumerate(parts):
+        if n >= limit:
+            break
+        if not part or part.startswith('<'):
+            continue
+        for rx, url in AUTOLINK:
+            if url in used or n >= limit:
+                continue
+            new, k = rx.subn(lambda mo: '<a href="%s">%s</a>' % (url, mo.group(1)), part, count=1)
+            if k:
+                # re-split so later patterns never match inside the link just added
+                head, link, tail = new.partition('<a href="%s">' % url)
+                inner, close, rest = tail.partition('</a>')
+                parts[i] = part = head  # continue matching only in the text before the link
+                parts.insert(i + 1, link + inner + close)
+                parts.insert(i + 2, rest)
+                used.add(url); n += 1
+    return ''.join(parts)
+
+
+def chip(text):
+    for rx, url in AUTOLINK:
+        if rx.search(text):
+            return '<li><a href="%s">%s</a></li>' % (url, E(text))
+    return '<li>%s</li>' % E(text)
+
+
 def row(h, body):
     if not body.strip():
         return ''
@@ -172,7 +219,10 @@ def material(m):
     st = INSTOCK.get(slug)
     stock = ('<a class="stock" href="/in-stock/%s"><i></i>In UK stock: %s. <u>View the slabs</u></a>' % (st['Slug'], E(st['Quantity']))) if st else ''
     apps = [a.strip() for a in m['Applications'].split(',') if a.strip()]
-    appl = '<ul class="chips">%s</ul>' % ''.join('<li>%s</li>' % E(a) for a in apps) if apps else ''
+    appl = '<ul class="chips">%s</ul>' % ''.join(chip(a) for a in apps) if apps else ''
+    used = set()
+    overview = autolink(clean_rich(m['Overview Link']) or P(m['Overview']), used, 3)
+    notes = autolink(P(m['Design Notes']), used, 2)
     hero = imgtag(m, '100vw', eager=True)
     slab = imgtag(m, '(max-width:820px) 92vw, 500px', cls='zoom')
     main = f'''<div class="hero">{hero}
@@ -180,10 +230,10 @@ def material(m):
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/materials">Materials</a><span>&gt;</span><a href="{caturl}">{E(catname)}</a><span>&gt;</span><b>{E(name)}</b></nav>
 <p class="catline">Category: <a href="{caturl}">{E(catname)}</a></p>{stock}
 <div class="spec">
-<section class="row first"><div class="head"><h2>Overview</h2><figure class="slab"><button type="button" aria-label="Enlarge the {E(name)} reference photo">{slab}</button><figcaption>{E(name)}: reference photo. Colour and veining vary from block to block; slabs are sourced to order.</figcaption></figure></div><div class="body">{clean_rich(m['Overview Link']) or P(m['Overview'])}</div></section>
+<section class="row first"><div class="head"><h2>Overview</h2><figure class="slab"><button type="button" aria-label="Enlarge the {E(name)} reference photo">{slab}</button><figcaption>{E(name)}: reference photo. Colour and veining vary from block to block; slabs are sourced to order.</figcaption></figure></div><div class="body">{overview}</div></section>
 <section class="row"><div class="head"><h2>Specification</h2></div><div class="body"><dl class="facts">{spec}</dl></div></section>
 {row('Applications', appl)}
-{row('Design Notes', P(m['Design Notes']))}
+{row('Design Notes', notes)}
 </div>
 {('<section class="related"><div class="rel-head"><h2>Used in Our Projects</h2><div class="rel-text">%s</div></div><div class="cards">%s</div></section>' % (proj, project_cards(proj))) if proj else ''}
 <section class="related"><div class="rel-head"><h2>Related Materials</h2><div class="rel-text">{clean_rich(m['related_links_content'])}</div></div><div class="cards">{cards}</div></section>

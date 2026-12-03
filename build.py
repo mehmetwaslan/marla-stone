@@ -58,7 +58,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=8">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=9">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -124,6 +124,29 @@ def imgtag(m, sizes, cls='', eager=False):
         ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"')
 
 
+PROJ = {p['Slug']: p for p in load('projects.csv')}
+
+
+def cdn(url, w, h=None):
+    """Cloudinary delivery URL at a given size; other hosts are returned unchanged."""
+    if 'res.cloudinary.com' not in url:
+        return url
+    t = 'f_auto,q_auto,c_fill,w_%d%s' % (w, ',h_%d' % h if h else '')
+    return url.replace('/image/upload/', '/image/upload/%s/' % t, 1)
+
+
+def project_cards(html_links):
+    out = ''
+    for slug in re.findall(r'href="/project/([^"]+)"', html_links):
+        p = PROJ.get(slug)
+        if not p:
+            continue
+        im = p['Hero Image'] or p['Image']
+        out += '<a class="card pcard" href="/project/%s"><img src="%s" srcset="%s 480w, %s 800w" sizes="(max-width:820px) 46vw, 320px" alt="%s" width="800" height="560" loading="lazy" decoding="async"><b>%s</b><small>%s</small></a>' % (
+            slug, cdn(im, 800, 560), cdn(im, 480, 336), cdn(im, 800, 560), E(p['Hero Image Alt Text'] or p['Alt Text'] or p['Project Name']), E(p['Project Name']), E(p['Location']))
+    return out
+
+
 def row(h, body):
     if not body.strip():
         return ''
@@ -161,8 +184,8 @@ def material(m):
 <section class="row"><div class="head"><h2>Specification</h2></div><div class="body"><dl class="facts">{spec}</dl></div></section>
 {row('Applications', appl)}
 {row('Design Notes', P(m['Design Notes']))}
-{row('Featured Projects', proj)}
 </div>
+{('<section class="related"><div class="rel-head"><h2>Used in Our Projects</h2><div class="rel-text">%s</div></div><div class="cards">%s</div></section>' % (proj, project_cards(proj))) if proj else ''}
 <section class="related"><div class="rel-head"><h2>Related Materials</h2><div class="rel-text">{clean_rich(m['related_links_content'])}</div></div><div class="cards">{cards}</div></section>
 <section class="help"><h3>Need help choosing the right material?</h3><p>Share your project details and our team will help you review available slabs, finishes, quantities and pricing options.</p>
 <div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>

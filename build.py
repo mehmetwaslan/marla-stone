@@ -63,7 +63,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=14">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=15">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -233,7 +233,7 @@ def material(m):
 {row('Design Notes', notes)}
 </div>
 {('<section class="related"><div class="rel-head"><h2>Used in Our Projects</h2><div class="rel-text">%s</div></div><div class="cards">%s</div></section>' % (proj, project_cards(proj))) if proj else ''}
-<section class="related"><div class="rel-head"><h2>Related Materials</h2><div class="rel-text">{clean_rich(m['related_links_content'])}</div></div><div class="cards">{cards}</div></section>
+<section class="related"><div class="rel-head"><h2>Related Materials</h2><div class="rel-text">{re.sub(r', selected for comparable [^.<]*', '', clean_rich(m['related_links_content']))}</div></div><div class="cards">{cards}</div></section>
 <section class="help"><h3>Need help choosing the right material?</h3><p>Share your project details and our team will help you review available slabs, finishes, quantities and pricing options.</p>
 <div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
 <a class="more" href="{caturl}">Explore more {E(catname.lower())} slabs</a></section></main>
@@ -292,6 +292,26 @@ def picture(url, name, alt, sizes='100vw', eager=False, cls=''):
 def pic_url(url, name):
     p = local_pic(url, name) if 'framerusercontent' in url else None
     return SITE + '/assets/img/%s-%d.webp' % (p[0], p[1][-1]) if p else url
+
+
+FILLER = ('Project-specific finish',)
+
+
+def strip_filler(js):
+    """Drop JSON-LD properties whose value is a CMS placeholder."""
+    try:
+        data = json.loads(js)
+    except Exception:
+        return js
+
+    def walk(o):
+        if isinstance(o, dict):
+            return {k: walk(v) for k, v in o.items() if not (isinstance(v, str) and v.strip() in FILLER)
+                    and not (isinstance(v, dict) and str(v.get('value', '')).strip() in FILLER)}
+        if isinstance(o, list):
+            return [walk(v) for v in o if not (isinstance(v, dict) and str(v.get('value', '')).strip() in FILLER)]
+        return o
+    return json.dumps(walk(data), ensure_ascii=False)
 
 
 def fix_ld(js, prefix, fallback=''):
@@ -542,7 +562,8 @@ def project(p):
 <div class="hero-copy"><h1>{E(name)}</h1><p>{E(p['Hero Subtitle'] or p['Short Description'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/projects">Projects</a><span>&gt;</span><a href="/projects/{cslug}">{E(cname)}</a><span>&gt;</span><b>{E(name)}</b></nav>
 <div class="spec">
-<section class="row first"><div class="head"><h2>Overview</h2><dl class="facts info">{spec}</dl></div><div class="body">{overview}</div></section>
+<dl class="facts band">{spec}</dl>
+<section class="row first"><div class="head"><h2>Overview</h2></div><div class="body">{overview}</div></section>
 {row('Featured Stonework', feat)}
 </div>
 {('<section class="gallery" aria-label="Project photographs">%s</section>' % gal) if gal else ''}
@@ -552,7 +573,7 @@ def project(p):
 <div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
 <a class="more" href="/projects/{cslug}">More {E(cname.lower())} projects</a></section></main>
 <dialog id="lb"><button type="button" aria-label="Close">×</button><img alt=""></dialog>'''
-    write(path, shell(path, p['SEO Title'], p['SEO Description'], main, cur='/projects', og_image=og, ld=[fix_ld(p['ProjectSchemaJSON'], 'project-' + slug + '-ld', og)]))
+    write(path, shell(path, p['SEO Title'], p['SEO Description'], main, cur='/projects', og_image=og, ld=[strip_filler(fix_ld(p['ProjectSchemaJSON'], 'project-' + slug + '-ld', og))]))
     return path
 
 

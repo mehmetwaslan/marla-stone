@@ -58,7 +58,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=12">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=13">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -255,6 +255,142 @@ def material(m):
     return path
 
 
+# ---------------------------------------------------------------- generic images
+IMG_OUT = os.path.join(ROOT, 'assets', 'img')
+os.makedirs(IMG_OUT, exist_ok=True)
+
+
+def slugify(t):
+    return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:80]
+
+
+def local_pic(url, name, widths=(480, 960, 1600)):
+    """Copy a CMS image into assets/img under an SEO name at several widths. Returns (name, widths, w, h) or None."""
+    src = os.path.join(SRC, url.split('/')[-1].split('?')[0])
+    if not os.path.exists(src):
+        return None
+    im = Image.open(src)
+    im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
+    ws = [w for w in widths if w < im.width] + [min(im.width, 1920)]
+    for w in ws:
+        f = os.path.join(IMG_OUT, '%s-%d.webp' % (name, w))
+        if not os.path.exists(f):
+            im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(f, 'WEBP', quality=82, method=6)
+    return name, ws, ws[-1], round(im.height * ws[-1] / im.width)
+
+
+def picture(url, name, alt, sizes='100vw', eager=False, cls=''):
+    p = local_pic(url, name) if 'framerusercontent' in url else None
+    c = ' class="%s"' % cls if cls else ''
+    load = ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
+    if not p:
+        if 'res.cloudinary.com' in url:
+            return '<img src="%s" srcset="%s 800w, %s 1400w, %s 1920w" sizes="%s" alt="%s"%s%s>' % (cdn(url, 1400), cdn(url, 800), cdn(url, 1400), cdn(url, 1920), sizes, E(alt), c, load)
+        return '<img src="%s" alt="%s"%s%s>' % (url, E(alt), c, load)
+    n, ws, w, h = p
+    return '<img src="/assets/img/%s-%d.webp" srcset="%s" sizes="%s" alt="%s" width="%d" height="%d"%s%s>' % (
+        n, ws[-1], ', '.join('/assets/img/%s-%d.webp %dw' % (n, x, x) for x in ws), sizes, E(alt), w, h, c, load)
+
+
+def pic_url(url, name):
+    p = local_pic(url, name) if 'framerusercontent' in url else None
+    return SITE + '/assets/img/%s-%d.webp' % (p[0], p[1][-1]) if p else url
+
+
+def localize(htm, prefix):
+    """Replace Framer-hosted images inside rich text with local, SEO-named copies."""
+    n = [0]
+
+    def rep(mo):
+        tag = mo.group(0)
+        src = re.search(r'src="([^"]+)"', tag)
+        if not src or 'framerusercontent' not in src.group(1):
+            return tag
+        alt = re.search(r'alt="([^"]*)"', tag)
+        alt = html.unescape(alt.group(1)) if alt else ''
+        n[0] += 1
+        return picture(src.group(1), '%s-%s' % (prefix, slugify(alt)[:50] or n[0]), alt, '(max-width:820px) 92vw, 700px')
+    return re.sub(r'<img\b[^>]*>', rep, htm)
+
+
+CATLINK = [(re.compile(r'\b(%s)\b' % p, re.I), '/materials/' + u) for p, u in (
+    ('marble', 'marble'), ('quartzite', 'quartzite'), ('granite', 'granite'), ('travertine', 'travertine'),
+    ('limestone', 'limestone'), ('onyx', 'onyx'), ('engineered quartz|quartz', 'quartz'))]
+
+
+def linkcats(htm, used, limit):
+    """Link the first mention of each stone type to its category page."""
+    global AUTOLINK
+    keep, AUTOLINK = AUTOLINK, CATLINK
+    try:
+        return autolink(htm, used, limit)
+    finally:
+        AUTOLINK = keep
+
+
+# ---------------------------------------------------------------- services
+SERV = load('services.csv')
+SERV_ORDER = ['marble-stone-installation-london', 'natural-stone-worktops-london', 'bathroom-stone-projects-london', 'bespoke-stone-furniture-london',
+              'garden-paving-exterior-stone-london', 'commercial-hospitality-stone-london', 'stone-fabrication-london', 'natural-stone-export',
+              'architects-designers-london', 'natural-stone-consultation-london', 'natural-stone-interior-design-london', 'stone-care-maintenance-london']
+SERV.sort(key=lambda x: SERV_ORDER.index(x['Slug']) if x['Slug'] in SERV_ORDER else 99)
+
+
+def scard(x):
+    return '<a class="card pcard" href="/services/%s">%s<b>%s</b><small>%s</small></a>' % (
+        x['Slug'], picture(x['Image'], 'service-' + x['Slug'], x['Image:alt'] or x['Title'], '(max-width:820px) 92vw, 440px'), E(x['Title']), E(x['Short Description']))
+
+
+def faq_html(htm):
+    """Framer FAQ rich text (h3 question + paragraphs) -> section title + question/answer blocks."""
+    htm = clean_rich(htm)
+    parts = re.split(r'<h3>(.*?)</h3>', htm, flags=re.S)
+    title, items, i = '', [], 1
+    while i < len(parts):
+        q, a = parts[i].strip(), parts[i + 1].strip() if i + 1 < len(parts) else ''
+        if not a and not title:
+            title = q
+        elif a:
+            items.append('<details><summary>%s</summary><div>%s</div></details>' % (q, a))
+        i += 2
+    return title, ''.join(items)
+
+
+def service(x):
+    slug = x['Slug']
+    path = '/services/' + slug
+    used = {path}
+    content = localize(clean_rich(x['Content']), 'service-' + slug)
+    content = autolink(content, used, 4)
+    content = linkcats(content, set(), 6)
+    ftitle, faq = faq_html(x['FAQ'])
+    rel = clean_rich(x['Related Materials'])
+    others = ''.join(scard(o) for o in SERV if o['Slug'] != slug)
+    wa = '%s?text=%s' % (WA, E('Hello, I would like to ask about ' + x['Title'] + '.').replace(' ', '%20'))
+    side = clean_rich(x['Sidebar'])
+    main = f"""<div class="hero tall">{picture(x['Image'], 'service-' + slug, x['Hero Image Alt Text'] or x['Image:alt'] or x['Title'], '100vw', eager=True)}
+<div class="hero-copy"><h1>{E(x['H1'] or x['Title'])}</h1><p>{E(x['Subtitle'] or x['Short Description'])}</p></div></div>
+<main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/services">Services</a><span>&gt;</span><b>{E(x['Title'])}</b></nav>
+{('<section class="intro"><h2>%s</h2><p>%s</p></section>' % (E(x['SEO Intro Title']), E(x['SEO Intro Text']))) if x['SEO Intro Title'].strip() else ''}
+<div class="article-wrap"><article class="prose">{content}</article>
+<aside class="side">{side}<div class="side-cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div></aside></div>
+{('<section class="faq"><h2>%s</h2>%s</section>' % (ftitle or 'Frequently asked questions', faq)) if faq else ''}
+{('<section class="related"><div class="rel-head"><h2>Related Materials</h2><div class="rel-text">%s</div></div></section>' % rel) if rel else ''}
+<section class="related"><div class="rel-head"><h2>Other Services</h2></div><div class="cards three">{others}</div></section>
+<section class="help"><h3>{E(x['Bottom CTA Title'] or 'Discuss your project')}</h3><p>{E(x['Bottom CTA Text'])}</p>
+<div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">{E((x['Bottom CTA Button'] or 'Start the conversation').capitalize())}</a></div></section></main>"""
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Services", "item": SITE + "/services"},
+        {"@type": "ListItem", "position": 3, "name": x['Title'], "item": SITE + path}]}
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": x['Title'], "description": x['SEO Description'], "url": SITE + path,
+           "areaServed": {"@type": "City", "name": "London"}, "provider": {"@type": "LocalBusiness", "name": "Marla Stone London", "url": SITE + "/", "telephone": "+44 7423 290778"},
+           "image": pic_url(x['Image'], 'service-' + slug)}
+    write(path, shell(path, x['SEO Title'], x['SEO Description'], main, cur='/services', og_image=pic_url(x['Image'], 'service-' + slug),
+                      ld=[crumbs, svc, x['FAQSchemaJSON'] if x['FAQSchemaJSON'].strip().startswith('{') else None]))
+    return path
+
+
 # ---------------------------------------------------------------- projects
 GAL = {}
 for g in load('projects-gallery.csv'):
@@ -336,3 +472,5 @@ if __name__ == '__main__':
     print(len(paths), 'material pages')
     pp = [project(p) for p in PROJ.values() if not only or p['Slug'] in only]
     print(len(pp), 'project pages')
+    sp = [service(x) for x in SERV if not only or x['Slug'] in only]
+    print(len(sp), 'service pages')

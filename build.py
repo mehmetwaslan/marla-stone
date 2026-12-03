@@ -63,7 +63,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=17">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=18">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -687,6 +687,60 @@ def project(p):
     return path
 
 
+
+def projects_of(slug):
+    ps = [p for p in PROJ.values() if p['Project Type Slug'] == slug and p['Visible'] != 'false' and p.get(':draft') != 'true']
+    return sorted(ps, key=lambda p: int(p['Sort Order'] or 999))
+
+
+def pcat_nav(cur):
+    cats = sorted(PCATS.values(), key=lambda c: int(c['Sort Order'] or 99))
+    links = ['<a href="/projects"%s>All projects</a>' % (' aria-current="page"' if cur == '' else '')]
+    links += ['<a href="/projects/%s"%s>%s</a>' % (c['Slug'], ' aria-current="page"' if c['Slug'] == cur else '', E(c['Title'])) for c in cats]
+    return '<nav class="subcats" aria-label="Project types"><b>Project type</b>%s</nav>' % ''.join(links)
+
+
+def project_category(c):
+    slug = c['Slug']
+    path = '/projects/' + slug
+    ps = projects_of(slug)
+    used = {path}
+    body = autolink('<p>%s</p>' % E(c['SEO Content Text']), used, 4)
+    pts = [x.strip() for x in c['SEO Support Points'].split(';') if x.strip()]
+    if pts:
+        body += '<ul class="points">%s</ul>' % ''.join('<li>%s</li>' % autolink(E(x), used, 1) for x in pts)
+    bottom = autolink('<p>%s</p>' % E(c['Bottom SEO Text']), used, 3)
+    stones = []
+    for p in ps:
+        for m in re.findall(r'href="[^"]*?/material/([a-z0-9-]+)"', p.get('materials_used_links_content', '')):
+            if m in BY and BY[m] not in stones:
+                stones.append(BY[m])
+    stone_html = ''
+    if stones:
+        stone_html = '<section class="related catgrid"><div class="rel-head"><h2>Stones used in these projects</h2><div class="rel-text"><p>Materials specified across our %s work. Each page covers origin, finishes and suitable applications.</p></div></div><div class="cards">%s</div></section>' % (
+            E(c['Title'].lower()), ''.join(mcard(m) for m in stones[:8]))
+    hero = c['Hero Image'] or c['Image']
+    main = f"""<div class="hero tall">{picture(hero, 'projects-' + slug, c['Hero Image Alt Text'] or c['H1 Title'], '100vw', eager=True)}
+<div class="hero-copy"><h1>{E(c['H1 Title'])}</h1><p>{E(c['Hero Subtitle'])}</p></div></div>
+<main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/projects">Projects</a><span>&gt;</span><b>{E(c['Title'])}</b></nav>
+{pcat_nav(slug)}
+<div class="spec"><section class="row first"><div class="head"><h2>{E(c['SEO Content Heading'])}</h2></div><div class="body"><p class="lede">{E(c['Intro Text'])}</p>{body}</div></section></div>
+<section class="related pgrid"><div class="rel-head"><h2>{E(c['Title'])} projects</h2><div class="rel-text"><p>{len(ps)} completed {'project' if len(ps) == 1 else 'projects'}. Open any of them for the stones used, the scope of work and the photo gallery.</p></div></div><div class="cards">{''.join(pcard(p) for p in ps)}</div></section>
+<div class="spec">{row(E(c['Bottom SEO Heading']), bottom)}</div>
+{stone_html}
+<section class="help"><h3>{E(c['CTA Title'])}</h3><p>{E(c['CTA Text'])}</p>
+<div class="cta"><a class="btn solid" href="{WA}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
+<a class="more" href="/projects">View all projects</a></section></main>"""
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Projects", "item": SITE + "/projects"},
+        {"@type": "ListItem", "position": 3, "name": c['Title'], "item": SITE + path}]}
+    coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": c['SEO Title'], "description": c['SEO Description'], "url": SITE + path,
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(ps), "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": p['Project Name'] or p['Title'], "url": SITE + "/project/" + p['Slug']} for i, p in enumerate(ps)]}}
+    write(path, shell(path, c['SEO Title'], c['SEO Description'], main, cur='/projects', og_image=pic_url(hero, 'projects-' + slug), ld=[crumbs, coll]))
+    return path
+
 if __name__ == '__main__':
     only = sys.argv[1:] or None
     paths = [material(m) for m in MAT if not only or m['Slug'] in only]
@@ -697,5 +751,7 @@ if __name__ == '__main__':
     print(len(sp), 'service pages')
     cp = [category(c) for c in CAT_ROWS if not only or c['Slug'] in only]
     print(len(cp), 'category pages')
+    pc = [project_category(c) for c in PCATS.values() if not only or c['Slug'] in only]
+    print(len(pc), 'project category pages')
     gp = [guide(g) for g in GUIDES if not only or g['Slug'] in only]
     print(len(gp), 'guide pages')

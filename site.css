@@ -135,3 +135,9 @@ figure.slab,.catfig{background:#fff;padding:14px 14px 0;box-shadow:0 18px 40px -
 figure.slab img,.catfig img{box-shadow:none}
 figure.slab figcaption,.catfig figcaption{margin:0;padding:16px 6px 18px;font-size:14px;line-height:21px;color:var(--link)}
 figure.slab figcaption b,.catfig figcaption b{display:block;margin-bottom:3px;font-weight:500;font-size:17px;line-height:24px;color:#000}
+.subcats a[aria-current]{background:#000;border-color:#000;color:#fff}
+.body .lede{font-size:19px;line-height:30px;color:#000}
+.points{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--line,#e4dfd6)}
+.points li{padding:11px 0;border-bottom:1px solid var(--line,#e4dfd6)}
+.pgrid .cards{grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){.pgrid .cards{grid-template-columns:1fr}}

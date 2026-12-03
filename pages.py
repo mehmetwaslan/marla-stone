@@ -489,6 +489,7 @@ def contact():
 <address class="ct-addr"><p><b>Office.</b> 167-169 Great Portland Street, 5th Floor, London, W1W 5PF</p><p><b>Workshop.</b> Unit 4/5, Byfield Nursery, Great Amwell, Ware SG12 9RJ</p></address>
 <p class="ct-logo">{B.LOGO}</p>
 <p class="ct-direct"><a href="mailto:{MAIL}">{MAIL}</a><a href="{TEL}">+44 7423 290778</a></p>
+<a class="ct-qr" href="{WA}" rel="noopener"><img src="/assets/qr-whatsapp.svg" alt="QR code that opens a WhatsApp chat with Marla Stone London" width="132" height="132" loading="lazy"><span>Scan to message us on WhatsApp</span></a>
 <p class="ct-soc">{soc}</p>
 <p class="ct-strap">Marla Stone London is a London-based studio specialising in natural stone interiors, bespoke furniture and architectural stonework.</p></main>"""
     cp = {"@context": "https://schema.org", "@type": "ContactPage", "name": title, "description": desc, "url": SITE + path, "mainEntity": {"@id": SITE + "/#business"}}

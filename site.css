@@ -485,3 +485,4 @@ details.toc summary::-webkit-details-marker{display:none}details.toc summary:aft
 @media(hover:none),(max-width:820px){.tiles.sq:not(.mat) .otile i{max-height:90px;margin-top:6px;opacity:1}.tiles.mat .otile b{background:rgba(92,72,56,.42)}}
 
 .lots{max-width:1320px;margin-left:auto;margin-right:auto}.lots .cards{gap:20px}.lots .hm-lot{height:100%}
+.ct-qr{display:block;width:max-content;margin:34px auto 0;text-align:center}.ct-qr img{display:block;width:132px;height:132px;margin:0 auto;padding:8px;background:#fff;border:1px solid #e2dccf}.ct-qr span{display:block;margin-top:12px;font:400 12px/16px Jost,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:#9a8d75}

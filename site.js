@@ -23,3 +23,8 @@ if(ef){ef.addEventListener('submit',async e=>{e.preventDefault();
 // stock page: thumbnails swap the main photo
 const lm=document.querySelector('.lot-main img');
 if(lm){document.querySelectorAll('.lot-thumbs button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');lm.srcset=i.srcset;lm.src=i.src;lm.alt=i.alt;document.querySelectorAll('.lot-thumbs button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true')}))}
+
+// home hero: two photos, arrows and a slow automatic change
+const hh=document.getElementById('hm-hero');
+if(hh){const im=[...hh.querySelectorAll(':scope>img')];let i=0,t;const go=d=>{im[i].classList.remove('on');i=(i+d+im.length)%im.length;im[i].loading='eager';im[i].classList.add('on');clearInterval(t);t=setInterval(()=>go(1),7000)};
+hh.querySelector('.hm-prev').addEventListener('click',()=>go(-1));hh.querySelector('.hm-next').addEventListener('click',()=>go(1));t=setInterval(()=>go(1),7000)}

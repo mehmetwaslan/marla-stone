@@ -500,7 +500,8 @@ def extras():
 
 
 def run():
-    out = [home(), materials_index(), all_materials(), projects_index(), services_index(), guides_index(), stock_index(), quarry(), about(), contact(), privacy()]
+    import home as H
+    out = [H.build(__import__(__name__)), materials_index(), all_materials(), projects_index(), services_index(), guides_index(), stock_index(), quarry(), about(), contact(), privacy()]
     out += [stock_page(r) for r in STOCK]
     urls = extras()
     print(len(urls), 'URLs in sitemap')

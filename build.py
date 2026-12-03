@@ -58,7 +58,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=10">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=11">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -151,7 +151,7 @@ def project_cards(html_links):
 AUTOLINK = [
     (r'kitchen worktops?|worktops?|kitchen islands?|countertops?|splashbacks?', 'natural-stone-worktops-london'),
     (r'bathrooms?|vanity tops?|vanities|vanity|shower walls?|showers?|wet rooms?', 'bathroom-stone-projects-london'),
-    (r'fireplace surrounds?|fireplaces?|bespoke furniture|coffee tables?|dining tables?|console tables?|bar tops?|bar fronts?', 'bespoke-stone-furniture-london'),
+    (r'fireplace surrounds?|fireplaces?|bespoke furniture|coffee tables?|dining tables?|console tables?|side tables?|tables?|bar tops?|bar fronts?|furniture', 'bespoke-stone-furniture-london'),
     (r'facades?|exterior cladding|cladding|terraces?|pool surrounds?|pools?|paving|garden', 'garden-paving-exterior-stone-london'),
     (r'flooring|floors?|feature walls?|wall cladding|staircases?|stairs', 'marble-stone-installation-london'),
     (r'hotels?|lobbies|lobby|reception desks?|restaurants?|hospitality|commercial interiors?', 'commercial-hospitality-stone-london'),
@@ -255,7 +255,64 @@ def material(m):
     return path
 
 
+# ---------------------------------------------------------------- projects
+GAL = {}
+for g in load('projects-gallery.csv'):
+    if g.get(':draft') == 'true' or g.get('Visible') == 'false' or not g.get('Image'):
+        continue
+    GAL.setdefault(g['Project Slug'], []).append(g)
+for v in GAL.values():
+    v.sort(key=lambda g: int(g['Sort Order'] or 0))
+PCATS = {c['Slug']: c for c in load('project-categories.csv')}
+
+
+def project(p):
+    slug, name = p['Slug'], p['Project Name'] or p['Title']
+    path = '/project/' + slug
+    hero = p['Hero Image'] or p['Image']
+    halt = E(p['Hero Image Alt Text'] or p['Alt Text'] or name)
+    cslug = p['Project Type Slug'] or p['Project Category']
+    cname = p['Project Type'] or cslug.title()
+    used = set()
+    overview = autolink(clean_rich(p['Overview Link']) or ('<p>%s</p>' % E(p['Overview Text']) if p['Overview Text'].strip() else ''), used, 3)
+    feat = autolink('<p>%s</p>' % E(p['Featured Stonework Text']) if p['Featured Stonework Text'].strip() else '', used, 2)
+    mats = clean_rich(p['materials_used_links_content']) if p['materials_used_links_count'] not in ('', '0') else ''
+    mcards = ''.join('<a class="card" href="/material/%s">%s<b>%s</b></a>' % (r['Slug'], imgtag(r, '(max-width:820px) 46vw, 320px'), E(r['Title']))
+                     for r in (BY.get(x) for x in re.findall(r'href="/material/([^"]+)"', mats)) if r)
+    facts = [('Location', E(p['Location'])), ('Project type', '<a href="/projects/%s">%s</a>' % (cslug, E(cname)) if cslug else E(cname)),
+             ('Stonework', E(p['Stoneworks'])), ('Stones', E(p['Materials'].replace(';', ','))),
+             ('Applications', autolink(E(p['Applications'].replace(';', ',')), set(), 4))]
+    for label, key in (('Design', 'Design'), ('Contractor', 'Contractor'), ('Project control', 'Controller')):
+        cm = re.search(key + r':\s*([^.;|]+)', p['Data Notes'])   # credits recorded from the group's project list
+        if cm:
+            facts.append((label, E(cm.group(1).strip())))
+    spec = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, v) for k, v in facts if v.strip())
+    gal = ''
+    for g in GAL.get(slug, []):
+        alt = E(g['Alt Text'] or g['Caption'] or name)
+        gal += ('<button type="button" data-full="%s" aria-label="Enlarge photo"><img src="%s" srcset="%s 480w, %s 900w" sizes="(max-width:820px) 46vw, 360px" alt="%s" width="900" height="812" loading="lazy" decoding="async"></button>'
+                % (cdn(g['Image'], 1920), cdn(g['Image'], 900, 812), cdn(g['Image'], 480, 433), cdn(g['Image'], 900, 812), alt))
+    wa = '%s?text=%s' % (WA, E('Hello, I would like to discuss a project like ' + name + '.').replace(' ', '%20'))
+    main = f'''<div class="hero tall"><img src="{cdn(hero, 1920)}" srcset="{cdn(hero, 800)} 800w, {cdn(hero, 1400)} 1400w, {cdn(hero, 1920)} 1920w" sizes="100vw" alt="{halt}" width="1920" height="1080" fetchpriority="high">
+<div class="hero-copy"><h1>{E(name)}</h1><p>{E(p['Hero Subtitle'] or p['Short Description'])}</p></div></div>
+<main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/projects">Projects</a><span>&gt;</span><a href="/projects/{cslug}">{E(cname)}</a><span>&gt;</span><b>{E(name)}</b></nav>
+<div class="spec">
+<section class="row first"><div class="head"><h2>Overview</h2><dl class="facts info">{spec}</dl></div><div class="body">{overview}</div></section>
+{row('Featured Stonework', feat)}
+</div>
+{('<section class="gallery" aria-label="Project photographs">%s</section>' % gal) if gal else ''}
+{('<section class="related"><div class="rel-head"><h2>Materials Used</h2><div class="rel-text">%s</div></div><div class="cards">%s</div></section>' % (mats, mcards)) if mats else ''}
+<section class="help"><h3>Planning a similar project?</h3><p>Share your drawings or brief and we will advise on stone selection, fabrication and installation.</p>
+<div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
+<a class="more" href="/projects/{cslug}">More {E(cname.lower())} projects</a></section></main>
+<dialog id="lb"><button type="button" aria-label="Close">×</button><img alt=""></dialog>'''
+    write(path, shell(path, p['SEO Title'], p['SEO Description'], main, cur='/projects', og_image=cdn(hero, 1200, 630), ld=[p['ProjectSchemaJSON']]))
+    return path
+
+
 if __name__ == '__main__':
     only = sys.argv[1:] or None
     paths = [material(m) for m in MAT if not only or m['Slug'] in only]
     print(len(paths), 'material pages')
+    pp = [project(p) for p in PROJ.values() if not only or p['Slug'] in only]
+    print(len(pp), 'project pages')

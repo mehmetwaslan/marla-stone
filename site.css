@@ -96,3 +96,9 @@ dialog#lb img{max-width:96vw;max-height:94vh;width:auto;height:auto}dialog#lb bu
 @media(max-width:820px){.hero{height:330px}.hero-copy{top:140px}.row .head,.row.first .head{padding-top:0}figure.slab{margin:0 0 22px}.facts>div{grid-template-columns:1fr;gap:2px}.related{padding:10px 20px 0}.rel-head{display:block}.rel-head h2{font-size:32px;line-height:36px;margin:0 0 14px}.rel-head h2:before{position:static;display:block;margin-bottom:16px}.rel-text{text-align:left}.cards{grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.card b{padding:10px 12px;font-size:15px;line-height:21px}.help p{font-size:19px;line-height:25px}.btn{min-width:0;width:100%}}
 .pcard img{aspect-ratio:10/7}.pcard b{padding-bottom:2px}.pcard small{display:block;padding:0 16px 15px;font-size:13px;line-height:18px;color:var(--link)}
 .chips li a{color:inherit}.chips li:has(a){padding:0}.chips li a{display:block;padding:5px 14px;border-radius:999px;transition:background .25s}.chips li a:hover{background:#ece6da;color:var(--brown)}
+.hero.tall{height:600px}.hero.tall .hero-copy{top:254px}
+.facts.info{margin-top:30px;max-width:440px}.facts.info>div{grid-template-columns:130px 1fr}.facts dd a{color:var(--link)}.facts dd a:hover{color:var(--brown)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1120px;margin:20px auto 0;padding:0 20px}
+.gallery button{display:block;padding:0;border:0;background:#e9e4da;cursor:zoom-in;overflow:hidden}
+.gallery img{width:100%;height:auto;aspect-ratio:360/325;object-fit:cover;transition:transform .5s}.gallery button:hover img{transform:scale(1.03)}
+@media(max-width:820px){.hero.tall{height:480px}.hero.tall .hero-copy{top:190px}.gallery{grid-template-columns:1fr 1fr;gap:10px;padding:0 20px}.facts.info{margin:0 0 22px;max-width:none}}

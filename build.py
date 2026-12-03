@@ -58,7 +58,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=11">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=12">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -266,6 +266,25 @@ for v in GAL.values():
 PCATS = {c['Slug']: c for c in load('project-categories.csv')}
 
 
+def similar_projects(p, n=3):
+    """Other visible projects ranked by shared type, shared stones and same city."""
+    stones = {x.strip().lower() for x in p['Materials'].split(';') if x.strip()}
+    scored = []
+    for q in PROJ.values():
+        if q['Slug'] == p['Slug'] or q['Visible'] == 'false':
+            continue
+        qs = {x.strip().lower() for x in q['Materials'].split(';') if x.strip()}
+        score = 3 * (q['Project Type Slug'] == p['Project Type Slug']) + 2 * len(stones & qs) + (q['City'] == p['City'] and bool(p['City']))
+        scored.append((-score, int(q['Sort Order'] or 999), q['Slug']))
+    return [PROJ[s] for _, _, s in sorted(scored)[:n]]
+
+
+def pcard(q):
+    im = q['Hero Image'] or q['Image']
+    return '<a class="card pcard" href="/project/%s"><img src="%s" srcset="%s 480w, %s 800w" sizes="(max-width:820px) 92vw, 440px" alt="%s" width="800" height="560" loading="lazy" decoding="async"><b>%s</b><small>%s</small></a>' % (
+        q['Slug'], cdn(im, 800, 560), cdn(im, 480, 336), cdn(im, 800, 560), E(q['Hero Image Alt Text'] or q['Alt Text'] or q['Project Name']), E(q['Project Name'] or q['Title']), E(' · '.join(x for x in (q['Location'], q['Project Type']) if x)))
+
+
 def project(p):
     slug, name = p['Slug'], p['Project Name'] or p['Title']
     path = '/project/' + slug
@@ -302,6 +321,7 @@ def project(p):
 </div>
 {('<section class="gallery" aria-label="Project photographs">%s</section>' % gal) if gal else ''}
 {('<section class="related"><div class="rel-head"><h2>Materials Used</h2><div class="rel-text">%s</div></div><div class="cards">%s</div></section>' % (mats, mcards)) if mats else ''}
+<section class="related"><div class="rel-head"><h2>Similar Projects</h2></div><div class="cards three">{''.join(pcard(q) for q in similar_projects(p))}</div></section>
 <section class="help"><h3>Planning a similar project?</h3><p>Share your drawings or brief and we will advise on stone selection, fabrication and installation.</p>
 <div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
 <a class="more" href="/projects/{cslug}">More {E(cname.lower())} projects</a></section></main>

@@ -597,8 +597,21 @@ def faq_blocks(htm):
     return title, ''.join(items), ld
 
 
+# Titles matched to how people search (most colour searches carry no city); decided 3 Dec 2026 from Search Console + Semrush.
+CAT_TITLE = {c + '-marble': ('%s Marble | Slabs & Cut-to-Size | Marla Stone London' % c.title(), '%s Marble' % c.title())
+             for c in ('green', 'black', 'white', 'grey', 'pink', 'red', 'brown', 'beige', 'cream')}
+CAT_TITLE.update({
+    'emperador-marble': ('Emperador Marble | Dark & Light Emperador | Marla Stone London', 'Emperador Marble'),
+    'italian-marble': ('Italian Marble | Calacatta & Carrara | Marla Stone London', 'Italian Marble'),
+    'marble-worktops': ('Marble Worktops | Made to Measure | Marla Stone London', 'Marble Worktops'),
+})
+
+
 def category(c):
     slug = c['Slug']
+    if slug in CAT_TITLE:
+        c = dict(c)
+        c['SEO Title'], c['H1'] = CAT_TITLE[slug]
     path = '/materials/' + slug
     main_slug = c['Category']
     is_main = slug == main_slug

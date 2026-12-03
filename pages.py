@@ -581,7 +581,7 @@ def extras():
     urls = []
     for f in sorted(glob.glob(os.path.join(root, '**', '*.html'), recursive=True)):
         rel = os.path.relpath(f, root)[:-5]
-        if rel in ('404',) or rel.startswith(('_', 'assets')):
+        if rel in ('404',) or rel.startswith(('_', 'assets')) or '/' + rel in B.REDIRECTS:
             continue
         urls.append('/' if rel == 'index' else '/' + rel)
     today = datetime.date.today().isoformat()
@@ -594,6 +594,10 @@ def extras():
     if B.BASE:
         nf = nf.replace('="/', '="' + B.BASE + '/')
     open(os.path.join(root, '404.html'), 'w', encoding='utf-8').write(nf)
+    for old, new in B.REDIRECTS.items():
+        f = os.path.join(root, old.strip('/') + '.html')
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        open(f, 'w', encoding='utf-8').write('<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="%s%s"><meta http-equiv="refresh" content="0; url=%s%s"><meta name="robots" content="noindex, follow"></head><body><p>This page has moved to <a href="%s%s">%s%s</a>.</p></body></html>\n' % (SITE, new, B.BASE, new, B.BASE, new, SITE, new))
     return urls
 
 

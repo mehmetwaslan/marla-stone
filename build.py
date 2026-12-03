@@ -10,7 +10,26 @@ BASE = os.environ.get('BASE', '')   # e.g. /marla-stone for the GitHub Pages pre
 E = html.escape
 
 
-FIXLINKS = {'/guides/marble-installation-london': '/guides/specialist-natural-stone-installation-london'}  # unpublished guide
+# redirects set in Framer (Settings > Redirects), kept so old addresses keep working after the move
+REDIRECTS = {
+ '/project/private-residence-istanbul-4298': '/project/private-residence-istanbul-emirgan',
+ '/project/private-residence': '/project/private-residence-istanbul-pierre-yovanovitch',
+ '/project/private-residence-istanbul-3': '/project/private-residence-istanbul-kadikoy',
+ '/project/private-residence-istanbul': '/project/private-residence-istanbul-tarabya',
+ '/project/private-residence-pptx': '/project/private-residence-izmir',
+ '/project/private-residence-bursa': '/project/zorlu-residence-bursa',
+ '/project/zorlu-residence': '/project/zorlu-residence-bursa',
+ '/services/materials-slab-selection-london': '/guides/natural-stone-selection-guide-london',
+ '/project/private-residence-istanbul-2': '/project/private-residence-istanbul-beykoz',
+ '/project/private-residence-istanbul-5': '/project/private-residence-istanbul-dragos',
+ '/material/arana-marron': '/material/arana-maroon',
+ '/project/camiler': '/projects',
+ '/guides/marble-installation-london': '/services/marble-stone-installation-london',
+ '/services/kitchen-worktops-london': '/services/natural-stone-worktops-london',
+ '/materials/marble-tiles': '/services/marble-stone-installation-london',
+ '/materials/marble-slabs': '/materials/marble',
+}
+FIXLINKS = dict(REDIRECTS)  # links inside the pages go straight to the final address
 
 
 def load(name):

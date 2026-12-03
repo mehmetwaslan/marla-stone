@@ -63,7 +63,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=38">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=39">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -691,7 +691,7 @@ def project(p):
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/projects">Projects</a><span>&gt;</span><a href="/projects/{cslug}">{E(cname)}</a><span>&gt;</span><b>{E(name)}</b></nav>
 <div class="spec">
 <dl class="facts band">{spec}</dl>
-<section class="row first"><div class="head"><h2>Overview</h2></div><div class="body">{overview}</div></section>
+<section class="row first"><div class="head"><p class="pkick">Project Info</p><h2>Overview</h2></div><div class="body">{overview}</div></section>
 {row('Featured Stonework', feat)}
 </div>
 {('<section class="gallery%s" aria-label="Project photographs">%s</section>' % (' sh', gal)) if gal else ''}

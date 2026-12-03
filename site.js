@@ -1,5 +1,6 @@
-// after the page has loaded: decorative stone texture and the fonts used further down the page
-addEventListener('load',()=>setTimeout(()=>{document.documentElement.classList.add('lz');const f=document.getElementById('f2');if(f)f.rel='stylesheet'},200));
+// right after the first screen is painted: the fonts used further down the page; after the page has loaded: the decorative stone texture
+requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{const f=document.getElementById('f2');if(f)f.rel='stylesheet'},0)));
+addEventListener('load',()=>setTimeout(()=>document.documentElement.classList.add('lz'),200));
 const lb=document.getElementById('lb');
 if(lb){const big=lb.querySelector('img');
 document.querySelectorAll('figure.slab button,.gallery button,.lot-main').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');big.src=b.dataset.full||i.currentSrc||i.src;big.alt=i.alt;lb.showModal()}));

@@ -109,11 +109,11 @@ LOTS = {
 
 
 def stock_card(r):
+    """Stock card as on the live site."""
     cat = r['Category'] + (' · Block ' + r['Block'] if r['Block'] else '')
-    return '''<a class="card lot" href="/in-stock/%s">%s<span class="lot-tag"><i></i>In stock</span><b>%s</b><small>%s</small>
-<dl><div><dt>Thickness</dt><dd>%s · %s</dd></div><div><dt>Slab size</dt><dd>%s</dd></div><div><dt>Quantity</dt><dd>%s</dd></div></dl><u>View slabs</u></a>''' % (
-        r['Slug'], picture(r['Photo'], 'in-stock-' + r['Slug'], r['Photo:alt'], '(max-width:820px) 92vw, 440px'),
-        E(LOTS[r['Slug']]['name']), E(cat), E(r['Thickness']), E(r['Finish']), E(r['Slab Size']), E(r['Quantity']))
+    return '''<a class="hm-lot" href="/in-stock/%s">%s<div><mark>In stock</mark><b>%s</b><span>%s</span><span>%s · %s</span><span>%s</span><span>%s</span><span>%s</span><span>Price on request</span><u>View slabs →</u></div></a>''' % (
+        r['Slug'], picture(r['Photo'], 'in-stock-' + r['Slug'], r['Photo:alt'], '(max-width:820px) 92vw, 400px'), E(LOTS[r['Slug']]['name']), E(cat),
+        E(r['Thickness']), E(r['Finish']), E(r['Slab Size']), E(r['Quantity']), E(r['Location']))
 
 
 def stock_page(r):
@@ -203,24 +203,21 @@ def materials_index():
     return path
 
 
+ALL_ORDER = ['camouflage-green', 'pink-patagonia', 'cristallo-tiffany', 'pink-rhino', 'calacatta-rosa', 'calacatta-turquoise-antico', 'bianco-dolomiti', 'delicatus-white', 'white-diamond', 'explosion-blue', 'black-fusion', 'rhino-white', 'grigio-carnico', 'fantastico-arni', 'white-wood', 'toros-black', 'adara-beige', 'agora-beige', 'alexandrette-black', 'amedian-beige', 'antique-beige', 'arabescato-corchia', 'arabescato', 'arabescato-orobico-grigio', 'arabescato-vagli', 'arana-maroon', 'atlantic-grey', 'avangarde', 'bardiglietto', 'bardiglio-imperiale', 'bardiglio-nuvolato', 'bianco-carrara-c', 'bianco-carrara-cd', 'bianco-carrara-gioia', 'bianco-carrara-venato', 'bianco-lasa', 'bianco-lasa-vena-oro', 'bianco-lasa-vena-verde', 'bianco-sivec-extra', 'bianco-sivec', 'bianco-thassos-extra', 'black-emperador', 'black-pearl', 'bleu-de-savoie', 'botticino-classico', 'botticino-fiorito', 'botticino-semiclassico', 'breccia-adonis', 'breccia-violetta', 'breccia-capraia', 'burdur-light-beige', 'burdur-rose', 'bursa-dark-beige', 'calacatta-amber', 'calacatta-bluette', 'calacatta-borghini', 'calacatta-lincoln', 'calacatta-macchia-vecchia', 'calacatta', 'calacatta-michelangelo', 'calacatta-monet', 'calacatta-ondulato', 'calacatta-oro', 'calacatta-paonazzo', 'calacatta-vagli', 'calacatta-verde', 'calacatta-viola', 'cipollino-ondulato', 'claros-grey', 'cream-karaman', 'crema-evora', 'crema-marfil', 'crema-valencia', 'crystal-emperador', 'daino-reale', 'dark-emperador', 'deep-green', 'desert-grey', 'egeo-ondulato', 'elios-beige', 'emotion-grey', 'eramosa-cross-cut', 'eramosa-vein-cut', 'fior-di-bosco', 'fior-di-pesco-carnico', 'fossil-black', 'giallo-siena', 'golden-dragon', 'golden-spider', 'green-bowenite-dark', 'grizio-shire', 'hekate-dragon', 'imperial-white', 'infinito', 'invisible-grey', 'jasmin-grey', 'kale-sugar', 'kaman-beige', 'kemalpasa-white', 'koky-beige', 'light-emperador', 'light-emperador-turkish', 'marinace-grey', 'marmara-equator', 'marmara-grey', 'marmara-white', 'marron-imperial', 'matarazzo', 'milas-lilac', 'ming-green', 'nero-marquina', 'nero-notre-dame', 'nero-portoro', 'new-portoro-gold', 'nimbus-white', 'noir-grand-antique', 'noir-saint-laurent', 'oceans-blue', 'odeon-beige', 'olive-avangarde', 'olive-maron', 'olive-pearl', 'opera-d-arte', 'opera-fantastico', 'orient-pink', 'palissandro', 'palissandro-nuvolato', 'panda-white', 'patara-beige', 'perlato-svevo', 'perlino-bianco', 'perlino-rosato', 'pietra-grey', 'pirgon-white', 'port-laurent', 'premium-grey', 'rain-forest-brown', 'rain-forest-green', 'rosa-egeo', 'rosa-norvegia', 'rosa-portogallo-extra', 'rose-aurora', 'rosso-alicante', 'rosso-collemandina', 'rosso-damasco', 'rosso-levanto', 'rosso-verona-cc-asiago', 'sahara-noir', 'savana-pearl', 'silver-serpeggiante', 'silver-shadow', 'silver-silk', 'solto-white', 'statuario', 'statuario-venato', 'striato-elegante', 'swb-beige', 'thassos-white', 'toros-emperador', 'tundra-grey', 'vanilla-beige', 'verde-alpi', 'verde-antique', 'verde-guatemala', 'verde-levanto', 'verde-st-denis', 'verde-tinos', 'volakas', 'white-pearl', 'yellow-river', 'absolute-black', 'andromeda-white', 'azul-aran', 'azul-bahia', 'azul-platino', 'baltic-brown', 'baltic-green', 'black-mosaic', 'blue-notte', 'bordeaux', 'brown-antique', 'carmen-red', 'coffee-blue', 'cosmic-black', 'ghibli', 'giallo-california', 'giallo-fiorito', 'giallo-imperiale', 'giallo-ornamentale', 'giallo-santa-cecilia', 'golden-lightning', 'labrador-antique', 'labradorite-bianca', 'labradorite-blue-green', 'multicolour-red', 'nero-impala', 'new-caledonia', 'new-imperial-red', 'red-marinace', 'azul-imperiale', 'azul-macaubas', 'sodalite-blue-extra', 'angola-black', 'bianco-antico', 'black-pearl-granite', 'blue-pearl', 'colonial-white', 'copacabana', 'emerald-pearl', 'ivory-fantasy', 'magma-gold', 'river-white', 'sapphire-blue', 'star-galaxy', 'steel-grey', 'tan-brown', 'verde-butterfly', 'verde-fantastico', 'verde-marinace', 'verde-savana', 'verde-tropical', 'verde-ubatuba', 'viscount-white', 'volga-blue', 'verde-bamboo', 'verde-lapponia', 'light-beige-cross-cut']  # first cards on the live all-materials page, in its order (3 Dec 2026)
+
+
 def all_materials():
     path = '/all-materials'
     title = 'All Natural Stone Materials — Full Slab Library London | Marla Stone'
     desc = 'The complete Marla Stone material library: marble, granite, travertine, limestone, onyx, quartzite, semi-precious and speciality surfaces available for London projects.'
-    jump, blocks, n = [], [], 0
-    for s in B.MAIN_CATS:
-        ms = sorted([m for m in B.MAT if m['Material Category'] == s], key=lambda m: m['Title'])
-        if not ms:
-            continue
-        label = B.CATS[s]['Category Link Label'] or s.title()
-        n += len(ms)
-        jump.append('<a href="#%s">%s <small>%d</small></a>' % (s, E(label), len(ms)))
-        blocks.append('<section class="related catgrid" id="%s"><div class="rel-head"><h2>%s</h2><div class="rel-text"><p>%d materials. <a href="/materials/%s">About %s</a></p></div></div><div class="cards">%s</div></section>' % (
-            s, E(label), len(ms), s, E(label.lower()), ''.join(B.mcard(m) for m in ms)))
-    main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'All Natural Stone Materials', 'The complete Marla Stone material library: {n} stones for London kitchens, bathrooms, floors, walls, furniture and exterior projects.')}
+    ms = sorted(B.MAT, key=lambda m: ALL_ORDER.index(m['Slug']) if m['Slug'] in ALL_ORDER else 9999)
+    types = [(s, B.CATS[s]['Category Link Label'] or s.title()) for s in B.MAIN_CATS if any(m['Material Category'] == s for m in ms)]
+    filt = '<label class="mfilter">Stone type<select id="mfilter"><option value="">All</option>%s</select></label>' % ''.join('<option value="%s">%s</option>' % (s, E(l)) for s, l in types)
+    cards = ''.join(B.mcard_full(m).replace('data-c="%s"' % E(m['Colour Filter'].strip()), 'data-c="%s"' % m['Material Category'], 1) for m in ms)
+    main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'Natural Stone Materials London', 'Marla Stone supplies, selects, fabricates and installs marble, travertine, limestone, onyx, quartzite, granite and quartz for London interiors, kitchens, bathrooms, furniture and exterior stone projects.')}
 <main>{crumbs(('Materials', '/materials'), ('All materials', path))}
-<nav class="subcats" aria-label="Jump to a stone type"><b>Jump to</b>{''.join(jump)}</nav>
-{''.join(blocks)}
+<section class="related catgrid mcs"><div class="rel-head"><h2>Natural stone materials for interiors &amp; exteriors</h2><div class="rel-text"><p>Explore marble, travertine, limestone, onyx, quartzite, granite and quartz for London kitchens, bathrooms, furniture, interiors and exterior stone projects. Marla Stone supports material selection from first direction to slab viewing, fabrication and installation.</p></div></div>
+{filt}<div class="cards" id="mgrid">{cards}</div></section>
 {help_box('Need help choosing the right material?', 'Share your drawings, reference images or material direction and we can advise on slabs, finishes, book-matching, suitability and fabrication details for your London project.', ('/in-stock', 'Slabs in stock now'))}</main>'''
     write(path, shell(path, title, desc, main, cur='/materials', og_image=pic_url(FR + 'tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london'),
                       ld=[crumb_ld(('Materials', '/materials'), ('All materials', path)), {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + path}]))

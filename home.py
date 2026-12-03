@@ -10,11 +10,7 @@ def build(P):
     title = 'Natural Stone Supplier, Fabricator & Installer London | Marla Stone'
     desc = 'Natural stone supplier, fabricator and installer in London: marble, quartzite, travertine, limestone and onyx for worktops, bathrooms and floors, from our own quarry and factories.'
 
-    def lot(r):
-        cat = r['Category'] + (' · Block ' + r['Block'] if r['Block'] else '')
-        return '''<a class="hm-lot" href="/in-stock/%s">%s<div><mark>In stock</mark><b>%s</b><span>%s</span><span>%s · %s</span><span>%s</span><span>%s</span><span>%s</span><span>Price on request</span><u>View slabs →</u></div></a>''' % (
-            r['Slug'], B.picture(r['Photo'], 'in-stock-' + r['Slug'], r['Photo:alt'], '(max-width:820px) 92vw, 367px'), E(LOTS[r['Slug']]['name']), E(cat),
-            E(r['Thickness']), E(r['Finish']), E(r['Slab Size']), E(r['Quantity']), E(r['Location']))
+    lot = P.stock_card
 
     def proj(slug):
         return B.pcard(B.PROJ[slug])

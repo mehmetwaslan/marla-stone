@@ -246,6 +246,52 @@ def projects_index():
     return path
 
 
+# Short tile descriptions for the services and guides list pages (written for these tiles, shown on hover)
+SERV_TILE = {
+    'natural-stone-export': 'Deep Green Diabase and Turkish marbles as blocks, slabs and cut-to-size pieces, direct from our own quarry and Istanbul factory.',
+    'natural-stone-interior-design-london': 'Stone-led schemes for London homes: slab choice, vein direction and details drawn by our in-house architects before anything is cut.',
+    'marble-stone-installation-london': 'Our own fitters install marble floors, wall cladding, staircases and bathrooms across London, from survey and templating to sealing.',
+    'natural-stone-worktops-london': 'Marble, quartzite and granite kitchen worktops, islands and splashbacks, templated on site and cut in our Hertfordshire workshop.',
+    'bathroom-stone-projects-london': 'Marble and travertine bathrooms with full-height cladding, shower walls, vanity tops and basins carved from the same stone.',
+    'bespoke-stone-furniture-london': 'Dining tables, consoles, bar counters and plinths made to order in marble, onyx and quartzite, with the base engineered for the weight.',
+    'commercial-hospitality-stone-london': 'Full stone packages for hotels, spas, restaurants and offices: lobby floors, cladding, bars and washrooms, phased to the programme.',
+    'architects-designers-london': 'Samples, slab reservations, shop drawings and setting-out for architects and designers who are specifying natural stone.',
+    'garden-paving-exterior-stone-london': 'Limestone and travertine paving, bullnose steps, copings and terraces in frost-tested stone for London gardens.',
+    'stone-care-maintenance-london': 'Honing, re-polishing, stain removal and sealing that bring worn marble, limestone and travertine back, plus care advice.',
+    'natural-stone-consultation-london': 'Bring your drawings: we compare stones for the room, show full slabs and set a realistic budget before you commit.',
+    'stone-fabrication-london': 'Slabs cut to size on our bridge saw and CNC in Great Amwell: mitred edges, sink cut-outs, drainer grooves and bookmatched panels.'}
+SERV_SHORT = {'marble-stone-installation-london': 'Marble & Stone Installation', 'natural-stone-worktops-london': 'Kitchen Worktops', 'natural-stone-consultation-london': 'Stone Selection & Consultation',
+              'commercial-hospitality-stone-london': 'Commercial & Hospitality', 'stone-fabrication-london': 'Fabrication & Cut to Size', 'natural-stone-export': 'Stone Supply & Export'}
+GUIDE_TILE = {
+    'marble-kitchen-worktops-london': 'How marble really behaves in a working kitchen: etching, staining, honed against polished, and which marbles cope best.',
+    'stone-cladding-interior-exterior-london': 'Stone wall cladding for rooms and facades: panel thickness, fixing methods, joints and which stones can go outside.',
+    'bespoke-stone-furniture-integrated-sinks-london': 'Integrated marble sinks, carved basins and made-to-order stone furniture: how they are built and what to decide first.',
+    'exotic-coloured-marble-london-interiors': 'Calacatta Viola, Verde Alpi, Rosso Levanto and other coloured marbles, and where a strong stone works without taking over.',
+    'quartzite-kitchen-worktops-london': 'Taj Mahal, Cristallo and Patagonia compared: hardness, sealing, edge profiles and what quartzite costs you in fabrication.',
+    'natural-stone-garden-paving-steps-london': 'Choosing paving and steps that survive frost and stay safe when wet: stone types, finishes, thickness and laying.',
+    'quartz-worktops-vs-natural-stone-london': 'Engineered quartz against marble, granite and quartzite: heat, stains, repairs, pattern and how each one ages.',
+    'indoor-outdoor-natural-stone-guide-london': 'Running one stone from the kitchen to the terrace: slip ratings, frost resistance, levels and matching finishes.',
+    'travertine-interiors-london': 'Vein cut or cross cut, filled or unfilled: how to specify travertine for floors, bathrooms and wall cladding.',
+    'backlit-onyx-feature-walls-london': 'How backlit onyx walls and bars are built: slab selection, LED panels, access for maintenance and safe fixing.',
+    'natural-stone-selection-guide-london': 'A room-by-room way to choose stone: what each space demands and which materials meet it.',
+    'marble-cladding-vs-tiles-london': 'Large slab cladding or marble tiles: joints, cost, waste, lead time and the look each one gives a room.',
+    'natural-stone-feature-walls-london': 'Bookmatched marble, fluted stone and media walls: planning one strong surface, from slab layout to lighting.',
+    'marble-fireplaces-london': 'Marble fireplace surrounds, hearths and slab chimney breasts: heat, clearances, fixing and suitable stones.',
+    'calacatta-statuario-carrara-marble-london': 'How to tell Calacatta, Statuario and Carrara apart: ground colour, veining, availability and price level.',
+    'specialist-natural-stone-installation-london': 'What happens between survey and handover: substrates, setting-out, adhesives, movement joints and protection on site.',
+    'natural-stone-staircases-london': 'Stone treads, risers and landings: thickness, nosing profiles, slip resistance and how a staircase is templated.',
+    'natural-stone-aftercare-london': 'Looking after marble, limestone and travertine: sealers, daily cleaning, what causes etching and when to re-hone.',
+    'limestone-flooring-staircases-london': 'Limestone for floors and stairs: density, finish, colour consistency and the types that suit busy London homes.',
+    'how-much-does-marble-cost-london': 'What actually sets the price of a marble job in London: slab grade, waste, edges, cut-outs, access and fitting.',
+    'natural-stone-flooring-london': 'Marble, limestone and travertine floors: tile formats, underfloor heating, substrates, finishes and wear.',
+    'marble-bathrooms-london': 'Planning a marble bathroom or wet room: waterproofing, slab layout, shower details, sealing and upkeep.',
+    'botticino-marble-guide-finishes-london': 'Botticino Classico, Fiorito and Semiclassico compared, with the finishes that suit floors, walls and bathrooms.',
+    'natural-stone-finishes-guide-london': 'Polished, honed, brushed, leathered and tumbled: how each finish changes colour, grip and maintenance.',
+    'made-to-measure-bespoke-stone-london': 'How made-to-measure stonework is produced: survey, slab selection, templating, cutting and fitting, step by step.',
+    'buying-natural-stone-slabs-london': 'How to view, reserve and buy slabs in London: lot matching, bookmatched pairs, sizes, deposits and delivery.',
+    'bookmatched-marble-walls-london': 'How mirrored slab walls are planned: which stones bookmatch well, slab sequence, joints and what to approve before cutting.'}
+
+
 SERV_ORDER = ['natural-stone-export', 'natural-stone-interior-design-london', 'marble-stone-installation-london', 'natural-stone-worktops-london', 'bathroom-stone-projects-london', 'bespoke-stone-furniture-london', 'commercial-hospitality-stone-london', 'architects-designers-london', 'garden-paving-exterior-stone-london', 'stone-care-maintenance-london', 'natural-stone-consultation-london', 'stone-fabrication-london']
 
 
@@ -259,12 +305,12 @@ def services_index():
               'Re2Wy18tCQmhbWWmthapsx91AM.webp', 'deep-green-marble-kitchen-concept', 'Deep Green marble kitchen concept with dark green stone island, worktops and bespoke interior detailing.', '4G7ehNKhVHuncDZwVOpNu8BKQ.jpg', 'deep-green-diabase-polished-surface'),
              ('3. Specialist Installation', 'We coordinate fabrication and installation so the finished stonework feels integrated, considered and suitable for the space.',
               '06fq3H77SAFSerxGlkAJ3UJCM.webp', 'burdur-beige-marble-staircase-concept', 'Burdur Beige marble staircase concept with soft beige stone steps, flooring and entrance hall detailing.', 'Vj12xA7KPd1usMMDVC1EFVZgY.webp', 'agora-beige-marble-sample')]
-    tiles = ''.join(otile('/services/' + x['Slug'], picture(x['Image'], 'service-' + x['Slug'], x['Image:alt'] or x['Title'], '(max-width:820px) 92vw, 610px'), E(x['H1'] or x['Title'])) for x in sorted(B.SERV, key=lambda x: SERV_ORDER.index(x['Slug']) if x['Slug'] in SERV_ORDER else 99))
+    tiles = ''.join(otile('/services/' + x['Slug'], picture(x['Image'], 'service-' + x['Slug'], x['Image:alt'] or x['Title'], '(max-width:820px) 92vw, 610px'), E(SERV_SHORT.get(x['Slug'], x['Title'])), SERV_TILE.get(x['Slug'], x['Short Description'])) for x in sorted(B.SERV, key=lambda x: SERV_ORDER.index(x['Slug']) if x['Slug'] in SERV_ORDER else 99))
     scards = ''.join('<figure><span>%s%s</span><figcaption><b>%s</b><p>%s</p></figcaption></figure>' % (
         pic(f, n, a, '(max-width:820px) 92vw, 440px'), pic(sf, sn, '', '70px', cls='sw'), t, d) for t, d, f, n, a, sf, sn in steps)
     main = f"""{hero('WnMZyE6v5EpaCaGqJB28qh1xyI.webp', 'arabescato-marble-bathroom-vanity-london', 'Arabescato marble bathroom vanity with integrated stone basin and freestanding bath in a London interior.', 'Natural Stone Services in London', 'Slab sourcing, cut-to-size fabrication in our own workshop and specialist installation.')}
 <main>{crumbs(('Services', path))}
-{section('Stone services for interiors and outdoor spaces', 'Marla Stone supplies, selects, fabricates and installs natural stone for London homes and residential projects. Our services cover stone-led interior design, kitchen worktops, bathroom stone projects, bespoke stone furniture, slab selection, consultation and exterior stonework. Each service is built around the same approach: specific material knowledge, careful detailing and specialist installation.', tiles, 'pgrid tiles two')}
+{section('Stone services for interiors and outdoor spaces', 'Marla Stone supplies, selects, fabricates and installs natural stone for London homes and residential projects. Our services cover stone-led interior design, kitchen worktops, bathroom stone projects, bespoke stone furniture, slab selection, consultation and exterior stonework. Each service is built around the same approach: specific material knowledge, careful detailing and specialist installation.', tiles, 'pgrid tiles sq mat sv')}
 <section class="sv-mid"><h2>Stone services in London projects</h2><p>See how material selection, fabrication and installation come together across residential and commercial stonework in our <a href="/projects">project portfolio</a>, from <a href="/projects/residential">private residences</a> to <a href="/projects/hotels-hospitality">hotels</a> and <a href="/projects/spa-wellness">spas</a>. Our <a href="/guides">natural stone guides</a> cover the practical questions along the way.</p></section>
 <section class="sv-steps">{scards}</section>
 {help_box('Discuss your stone project', 'Share your drawings, material direction or project brief with Marla Stone. We can advise on suitable stone, slab selection, fabrication details and specialist installation for your London project.', ('/projects', 'View our projects'))}</main>"""
@@ -283,7 +329,7 @@ def guides_index():
     desc = 'Practical guides to choosing, installing and caring for natural stone in London interiors, written from workshop and site experience.'
     main = f'''{hero('H8y2dLqIdGGEfwbrjJ8tS3sto.webp', 'natural-stone-exterior-cladding-london', 'Natural stone exterior cladding on a contemporary London residence with textured limestone panels and architectural detailing.', 'Natural Stone Guides London', 'Practical guidance on selecting, designing and caring for marble, travertine and natural stone in London interiors.', cls='tall gd')}
 <main>{crumbs(('Guides', path))}
-{section('Natural Stone Guides', 'Practical guidance on selecting, designing and caring for natural stone in London interiors, from marble bathrooms and quartzite worktops to feature walls, paving and specialist installation.', ''.join(otile('/guides/' + g['Slug'], picture(g['Image'], 'guide-' + g['Slug'], g['Image:alt'] or g['Title'], '(max-width:820px) 92vw, 440px'), E(g['Short Title'] or g['Title']), tag=g['Category etq']) for g in sorted(B.GUIDES, key=lambda g: GUIDE_ORDER.index(g['Slug']) if g['Slug'] in GUIDE_ORDER else 999)), 'pgrid tiles sq')}
+{section('Natural Stone Guides', 'Practical guidance on selecting, designing and caring for natural stone in London interiors, from marble bathrooms and quartzite worktops to feature walls, paving and specialist installation.', ''.join(otile('/guides/' + g['Slug'], picture(g['Image'], 'guide-' + g['Slug'], g['Image:alt'] or g['Title'], '(max-width:820px) 92vw, 440px'), E(g['Short Title'] or g['Title']), GUIDE_TILE.get(g['Slug'], g['Subtitle']), tag=g['Category etq']) for g in sorted(B.GUIDES, key=lambda g: GUIDE_ORDER.index(g['Slug']) if g['Slug'] in GUIDE_ORDER else 999)), 'pgrid tiles sq')}
 {help_box('Have a question about your own project?', 'Send us your drawings or photos and we will tell you which stone, finish and detail suit the room.', ('/services', 'See our services'))}</main>'''
     coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + path,
             "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g['Title'], "url": SITE + '/guides/' + g['Slug']} for i, g in enumerate(B.GUIDES)]}}

@@ -230,11 +230,11 @@ def projects_index():
     desc = 'Selected stonework projects across residential, hospitality and commercial interiors — staircases, bathrooms, flooring, cladding and bespoke stone details delivered end to end.'
     cats = sorted(B.PCATS.values(), key=lambda c: int(c['Sort Order'] or 99))
     ccards = ''.join(otile('/projects/' + c['Slug'], picture(c['Hero Image'], 'projects-' + c['Slug'], c['Hero Image Alt Text'], '(max-width:820px) 92vw, 440px'), E(c['Title']), c['Intro Text']) for c in cats)
-    ps = sorted([p for p in B.PROJ.values() if p.get(':draft') != 'true'], key=lambda p: int(p['Sort Order'] or 999))
+    ps = [q for c in cats for q in B.projects_of(c['Slug'])]
     main = f'''{hero('0g2AVRc78AIaqwCLLHEyyf5qIS8.jpg', 'chenot-spa-travertine-corridor-portonovi', 'Vein-cut light travertine arched corridor with bronze detailing and dark Emperador marble floor inlays at the Chenot Spa, Portonovi', 'Natural Stone Projects London', 'Selected natural stone projects across residential, hospitality, spa, commercial and public spaces.')}
 <main>{crumbs(('Projects', path))}
 {B.pcat_nav('')}
-{section('Natural stone projects for interiors, hotels and commercial spaces', 'Explore Marla Stone projects across private residences, hotels, restaurants, spas, commercial interiors and public spaces. Each project reflects stone selection, fabrication, delivery, installation and aftercare for high-end interiors and architectural surfaces.', ccards, 'pgrid tiles')}
+{section('Natural stone projects for interiors, hotels and commercial spaces', 'Explore Marla Stone projects across private residences, hotels, restaurants, spas, commercial interiors and public spaces. Each project reflects stone selection, fabrication, delivery, installation and aftercare for high-end interiors and architectural surfaces.', ccards, 'pgrid tiles centred')}
 {section('All projects', '%d completed projects by Marla Stone and its group. Open any of them for the stones used, the scope of work and the photo gallery.' % len(ps), ''.join(B.pcard(p) for p in ps), 'pgrid')}
 {help_box('Planning a natural stone project?', 'Speak with Marla Stone about stone selection, site measurement, fabrication, delivery and installation for a home, hotel or commercial interior.', ('/services', 'See our services'))}</main>'''
     coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + path,

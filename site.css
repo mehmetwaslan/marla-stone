@@ -375,3 +375,13 @@ p.stock.static{cursor:default}
 .otile small{position:absolute;z-index:2;left:26px;top:22px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.35);font:500 11px/15px Figtree,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#fff}
 .tiles .cards{gap:20px}
 @media(max-width:820px){.otile span{left:18px;right:18px;bottom:16px}.otile b{font-size:21px;line-height:25px}.otile i{font-size:14px;line-height:20px}}
+
+/* project cards in lists use the live card; project type tiles are square with a centred serif title */
+.cards:has(>.hm-proj){gap:20px 20px;align-items:stretch}.related .hm-proj{height:100%}.hm-proj div{padding:26px 26px 30px}.hm-proj h3{font-size:27px;line-height:31px}
+.centred .otile{aspect-ratio:1}.centred .otile:after{background:rgba(24,20,16,.38);transition:background .4s}.centred .otile:hover:after{background:rgba(24,20,16,.6)}
+.centred .otile span{left:30px;right:30px;top:50%;bottom:auto;transform:translateY(-50%);text-align:center;transition:transform .4s}
+.centred .otile b{font:400 30px/36px "Cormorant Garamond",Georgia,serif;letter-spacing:6px}
+.centred .otile i{max-height:0;margin:0;opacity:0;font-size:16px;line-height:24px;-webkit-line-clamp:4;transition:.4s}.centred .otile i:before{content:"";display:block;width:44px;height:1px;margin:16px auto 18px;background:#fff}
+.centred .otile:hover i,.centred .otile:focus-visible i{max-height:160px;opacity:1}
+@media(hover:none){.centred .otile i{max-height:160px;opacity:1}}
+@media(max-width:820px){.centred .otile b{font-size:24px;line-height:29px;letter-spacing:4px}}

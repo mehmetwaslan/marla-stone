@@ -63,7 +63,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=29">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=30">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -625,9 +625,12 @@ def similar_projects(p, n=3):
 
 
 def pcard(q):
-    return '<a class="card pcard" href="/project/%s">%s<b>%s</b><small>%s</small></a>' % (
-        q['Slug'], pimg(proj_hero(q), 'project-' + q['Slug'], q['Hero Image Alt Text'] or q['Alt Text'] or q['Project Name'], '(max-width:820px) 92vw, 440px', 800, 560),
-        E(q['Project Name'] or q['Title']), E(' · '.join(x for x in (q['Location'], q['Project Type']) if x)))
+    """Project card as on the live site: area badge, serif name, location, stones, application chips."""
+    chips = ''.join('<i>%s</i>' % E(x.strip()) for x in q['Applications'].split(';') if x.strip())
+    area = '<em>%s</em>' % E(q['Stoneworks']) if q['Stoneworks'].strip() else ''
+    return '<a class="hm-proj" href="/project/%s"><span class="hm-ph">%s%s</span><div><h3>%s</h3><p class="loc">%s</p><p class="st">%s</p><p class="ch">%s</p></div></a>' % (
+        q['Slug'], pimg(proj_hero(q), 'project-' + q['Slug'], q['Hero Image Alt Text'] or q['Alt Text'] or q['Project Name'], '(max-width:820px) 92vw, 440px', 880, 660),
+        area, E(q['Project Name'] or q['Title']), E(q['Location']), E(q['Materials']), chips)
 
 
 def project(p):
@@ -690,9 +693,19 @@ def project(p):
 
 
 
+LIVE_ORDER = {  # order of the cards on the live category pages, read 3 Dec 2026
+    'residential': 'regents-crescent,private-residence-dormans-park,private-residence-totteridge,victoria-road-kensington,private-residence-wimbledon,emaar-square,roseville-residence,private-residence-baku,private-residence-istanbul-emirgan,private-residence-bilgah,private-residence-istanbul-tarabya,private-residence-istanbul-beykoz,private-residence-istanbul-kadikoy,zorlu-residence-bursa,private-residence-istanbul-dragos,private-residence-istanbul-pierre-yovanovitch,emiroglu-residence,hilton-residence,pelikan-hill,private-residence-izmir',
+    'hotels-hospitality': 'peninsula-hotel,sheraton-hotel,one-only-hotel,divan-hotel,fer-hotel,allium-bodrum,taksim-hill,curio-collection-by-hilton,bilgah-beach-hotel,rixos-hotel',
+    'restaurants-bars': 'tapasake-restaurant,karakoy-gulluoglu,kasibeyaz,gallada,lokanta-yogurt,menzere-susha,club-mea',
+    'spa-wellness': 'mandarin-oriental-istanbul,chenot-spa,allium-bodrum-spa,aghdam-city-hotel,divan-hotel-spa',
+    'commercial-offices': 'timothy-oulton-surfaces-showroom,qnb-finansbank-hq,cemberlitas-office,tekfen-tower,shendell,soyak-kristal-kule',
+    'cultural-public-spaces': 'emsey-hastanesi'}
+
+
 def projects_of(slug):
     ps = [p for p in PROJ.values() if p['Project Type Slug'] == slug and p.get(':draft') != 'true']
-    return sorted(ps, key=lambda p: int(p['Sort Order'] or 999))
+    order = LIVE_ORDER.get(slug, '').split(',')
+    return sorted(ps, key=lambda p: (order.index(p['Slug']) if p['Slug'] in order else 999, int(p['Sort Order'] or 999)))
 
 
 def pcat_nav(cur):

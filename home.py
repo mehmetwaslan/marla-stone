@@ -17,11 +17,7 @@ def build(P):
             E(r['Thickness']), E(r['Finish']), E(r['Slab Size']), E(r['Quantity']), E(r['Location']))
 
     def proj(slug):
-        p = B.PROJ[slug]
-        chips = ''.join('<i>%s</i>' % E(a.strip()) for a in p['Applications'].split(';') if a.strip())
-        return '''<a class="hm-proj" href="/project/%s"><span class="hm-ph">%s<em>%s</em></span><div><h3>%s</h3><p class="loc">%s</p><p class="st">%s</p><p class="ch">%s</p></div></a>''' % (
-            slug, B.pimg(B.proj_hero(p), 'project-' + slug, p['Hero Image Alt Text'] or p['Alt Text'] or p['Project Name'], '(max-width:820px) 92vw, 440px', 880, 660),
-            E(p['Stoneworks']), E(p['Project Name']), E(p['Location']), E(p['Materials']), chips)
+        return B.pcard(B.PROJ[slug])
 
     def tile(url, fid, name, alt, label, cls=''):
         return '<a class="hm-tile %s" href="%s">%s<h3>%s</h3></a>' % (cls, url, pic(fid, name, alt, '(max-width:820px) 92vw, 544px'), label)

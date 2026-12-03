@@ -15,8 +15,9 @@ def build(P):
     def proj(slug):
         return B.pcard(B.PROJ[slug])
 
-    def tile(url, fid, name, alt, label, cls=''):
-        return '<a class="hm-tile %s" href="%s">%s<em class="arr" aria-hidden="true">→</em><h3>%s</h3></a>' % (cls, url, pic(fid, name, alt, '(max-width:820px) 92vw, 544px'), label)
+    def tile(url, fid, name, alt, label, cls='', key=''):
+        d = P.SERV_TILE.get(key, key)
+        return '<a class="hm-tile band %s" href="%s">%s<h3>%s</h3><i>%s</i></a>' % (cls, url, pic(fid, name, alt, '(max-width:820px) 92vw, 544px'), label, E(d))
 
     feat = ['regents-crescent', 'private-residence-dormans-park', 'private-residence-totteridge', 'victoria-road-kensington', 'peninsula-hotel', 'timothy-oulton-surfaces-showroom']
     steps = [('01.', 'Consultation', 'We understand your project, space, style and budget before recommending the right stone direction.'),
@@ -51,10 +52,10 @@ def build(P):
 <section class="hm-feat"><div class="hm-h2"><h2>Featured Natural Stone Projects</h2><p>See our completed natural stone projects — bespoke marble bathrooms, kitchen worktops, feature walls and travertine flooring crafted and installed for refined homes, showrooms and commercial interiors across London and beyond.</p></div>
 <div class="hm-projs">{''.join(proj(s) for s in feat)}</div><p class="hm-btnrow"><a class="hbtn" href="/projects">ALL PROJECTS</a></p></section>
 <section class="hm-serv"><div class="hm-h2 svc"><h2>Bespoke Natural<br>Stone Services</h2><p>Explore premium marble, granite, onyx, travertine and quartz surfaces for refined interiors in the UK — from material selection to bathrooms, kitchens, fireplaces and bespoke stone applications. Planning to use marble in your project? Read our guide to <a href="/guides/specialist-natural-stone-installation-london">marble installation in London</a>.</p></div>
-<div class="hm-tiles"><div>{tile('/services/natural-stone-interior-design-london', 'dbp7X7F9emNFvoQNFGiP2CvYSPU.jpg', 'statuario-marble-staircase-verde-guatemala-border', 'Luxury interior staircase with Statuario marble steps, Verde Guatemala marble border, ornate wrought iron railing and chandelier.', 'NATURAL STONE &amp; INTERIOR DESIGN', 't1')}
-{tile('/services/bathroom-stone-projects-london', 'yzhZZH1xsYJXxO3pywUSuawcErI.png', 'travertine-bathroom-wall-cladding-london', 'Luxury travertine bathroom in London with stone wall cladding, walk-in shower, double vanity and freestanding bath.', 'BATHROOM STONE PROJECTS', 't2')}</div>
-<div>{tile('/services/natural-stone-export', 'yb9ROwGz9fE6ph2HK53OBVcCU.jpg', 'deep-green-marble-block-quarry-face-safranbolu', 'Numbered Deep Green Diabase block at our own quarry in Eflani, Safranbolu, ready for export', 'NATURAL STONE SUPPLY &amp; EXPORT', 't3')}
-{tile('/materials', 'PbbRKXZJz6HBftKiESPjjiNsE.webp', 'natural-stone-material-samples', 'Natural stone material samples including Travertine, Emperador Light, Calacatta, Rosso Levanto, Verde Guatemala and Nero Marquina marble', 'MATERIALS', 't3')}</div></div>
+<div class="hm-tiles"><div>{tile('/services/natural-stone-interior-design-london', 'dbp7X7F9emNFvoQNFGiP2CvYSPU.jpg', 'statuario-marble-staircase-verde-guatemala-border', 'Luxury interior staircase with Statuario marble steps, Verde Guatemala marble border, ornate wrought iron railing and chandelier.', 'NATURAL STONE &amp; INTERIOR DESIGN', 't1', 'natural-stone-interior-design-london')}
+{tile('/services/bathroom-stone-projects-london', 'yzhZZH1xsYJXxO3pywUSuawcErI.png', 'travertine-bathroom-wall-cladding-london', 'Luxury travertine bathroom in London with stone wall cladding, walk-in shower, double vanity and freestanding bath.', 'BATHROOM STONE PROJECTS', 't2', 'bathroom-stone-projects-london')}</div>
+<div>{tile('/services/natural-stone-export', 'yb9ROwGz9fE6ph2HK53OBVcCU.jpg', 'deep-green-marble-block-quarry-face-safranbolu', 'Numbered Deep Green Diabase block at our own quarry in Eflani, Safranbolu, ready for export', 'STONE SUPPLY &amp; EXPORT', 't3', 'natural-stone-export')}
+{tile('/materials', 'PbbRKXZJz6HBftKiESPjjiNsE.webp', 'natural-stone-material-samples', 'Natural stone material samples including Travertine, Emperador Light, Calacatta, Rosso Levanto, Verde Guatemala and Nero Marquina marble', 'MATERIALS', 't3', 'More than 400 marbles, quartzites, travertines, limestones and onyx, shown as full slabs with origin, finishes and uses.')}</div></div>
 <p class="hm-links"><a href="/services/marble-stone-installation-london">Marble &amp; natural stone installation</a><a href="/services/natural-stone-worktops-london">Natural stone worktops</a><a href="/services/stone-fabrication-london">Fabrication &amp; cut to size</a><a href="/services/bespoke-stone-furniture-london">Bespoke stone furniture</a></p>
 <p class="hm-btnrow"><a class="hbtn" href="/services">ALL SERVICES</a></p></section>
 <div class="hm-green"><p>PLANNING A BESPOKE STONE PROJECT?</p><a class="hbtn" href="/contact">ENQUIRE NOW</a></div>

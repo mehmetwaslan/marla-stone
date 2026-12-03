@@ -491,3 +491,10 @@ details.toc summary::-webkit-details-marker{display:none}details.toc summary:aft
 .hm-hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(28,22,18,.14) 0%,rgba(28,22,18,.20) 50%,rgba(28,22,18,.42) 100%);pointer-events:none}
 /* logo: very soft shadow so it separates from light hero photos */
 .brand img{box-shadow:0 10px 30px -12px rgba(30,22,16,.45)}
+
+/* home service tiles: name on a centred band, description rises on hover (same as the services page) */
+.hm-tile.band h3{left:0;right:0;top:42%;bottom:auto;transform:translateY(-50%);padding:10px 20px 9px;background:rgba(92,72,56,.42);text-align:center;font:600 22px/27px Figtree,sans-serif;letter-spacing:5px;transition:background .35s,top .35s}
+.hm-tile.band i{position:absolute;z-index:3;left:40px;right:40px;bottom:36px;opacity:0;transform:translateY(10px);font:400 15px/23px Figtree,sans-serif;font-style:normal;letter-spacing:1.4px;text-align:center;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6);transition:.35s}
+.hm-tile.band:hover h3{background:rgba(92,72,56,0);top:38%}.hm-tile.band:hover i{opacity:1;transform:none}.hm-tile.band.t2 h3{top:36%}.hm-tile.band.t2:hover h3{top:30%}.hm-tile.band.t2 i{bottom:24px}
+.hm-tile.band:after{background:rgba(0,0,0,.14)}
+@media(hover:none),(max-width:820px){.hm-tile.band h3{top:34%;font-size:18px;line-height:23px;letter-spacing:3.4px}.hm-tile.band i{opacity:1;transform:none;left:20px;right:20px;bottom:18px;font-size:13px;line-height:19px;letter-spacing:.6px}}

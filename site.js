@@ -44,3 +44,7 @@ if(lm){document.querySelectorAll('.lot-thumbs button').forEach(b=>b.addEventList
 const hh=document.getElementById('hm-hero');
 if(hh){const im=[...hh.querySelectorAll(':scope>img')];let i=0,t;const go=d=>{im[i].classList.remove('on');i=(i+d+im.length)%im.length;im[i].loading='eager';im[i].classList.add('on');clearInterval(t);t=setInterval(()=>go(1),7000)};
 hh.querySelector('.hm-prev').addEventListener('click',()=>go(-1));hh.querySelector('.hm-next').addEventListener('click',()=>go(1));t=setInterval(()=>go(1),7000)}
+
+// category pages: filter the material cards by colour
+const mf=document.getElementById('mfilter');
+if(mf){mf.addEventListener('change',()=>{document.querySelectorAll('#mgrid .mc').forEach(c=>{c.hidden=!!mf.value&&c.dataset.c!==mf.value})})}

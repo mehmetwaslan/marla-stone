@@ -63,12 +63,12 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=36">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=38">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
 {FOOT}
-<script src="/site.js?v=4" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
+<script src="/site.js?v=5" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
 </body></html>'''
 
 
@@ -402,11 +402,12 @@ def service(x):
     side = clean_rich(x['Sidebar'])
     main = f"""<div class="hero tall svc">{picture(x['Image'], 'service-' + slug, x['Hero Image Alt Text'] or x['Image:alt'] or x['Title'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(x['H1'] or x['Title'])}</h1><p>{E(x['Subtitle'] or x['Short Description'])}</p></div></div>
-<main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/services">Services</a><span>&gt;</span><b>{E(x['Title'])}</b></nav>
+<main><div class="svc-cta"><a class="hbtn" href="/contact">REQUEST A QUOTE</a><a class="hbtn" href="{wa}" rel="noopener">CALL OR WHATSAPP +44 7423 290778</a></div>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/services">Services</a><span>&gt;</span><b>{E(x['Title'])}</b></nav>
 {('<section class="intro"><h2>%s</h2><p>%s</p></section>' % (E(x['SEO Intro Title']), E(x['SEO Intro Text']))) if x['SEO Intro Title'].strip() else ''}
-<div class="article-wrap"><article class="prose">{content}</article>
+<div class="article-wrap svc"><article class="prose gd">{content}</article>
 <aside class="side">{side}<div class="side-cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div></aside></div>
-{('<section class="faq"><h2>%s</h2>%s</section>' % (ftitle or 'Frequently asked questions', faq)) if faq else ''}
+{('<section class="faq panel"><h2>%s</h2>%s</section>' % (ftitle or 'Frequently asked questions', faq)) if faq else ''}
 {('<section class="related"><div class="rel-head"><h2>Related Materials</h2><div class="rel-text">%s</div></div></section>' % rel) if rel else ''}
 <section class="related"><div class="rel-head"><h2>Other Services</h2></div><div class="cards three">{others}</div></section>
 <section class="help"><h3>{E(x['Bottom CTA Title'] or 'Discuss your project')}</h3><p>{E(x['Bottom CTA Text'])}</p>
@@ -511,6 +512,13 @@ def mcard(m):
     return '<a class="card" href="/material/%s">%s<b>%s</b></a>' % (m['Slug'], imgtag(m, '(max-width:820px) 46vw, 320px'), E(m['Title']))
 
 
+def mcard_full(m):
+    """Material card as on the live category pages: photo, origin tag, serif name, short description."""
+    tag = '<mark>%s</mark>' % E(m['Origin']) if m['Origin'].strip() else ''
+    return '<a class="mc" data-c="%s" href="/material/%s">%s<div>%s<h3>%s</h3><p>%s</p></div></a>' % (
+        E(m['Colour Filter'].strip()), m['Slug'], imgtag(m, '(max-width:820px) 92vw, 440px'), tag, E(m['Title']), E(m['Stone Description']))
+
+
 def faq_blocks(htm):
     """h2 title + h3 question/answer rich text -> (title, details html, FAQPage json-ld)."""
     htm = clean_rich(htm)
@@ -550,17 +558,22 @@ def category(c):
             picture(c['Material Page Pics'], 'category-' + slug + '-feature', c['Material Page Pics:alt'] or c['Image Caption Title'], '(max-width:820px) 92vw, 500px'), E(c['Image Caption Title']), E(c['Image Caption']))
     grid = ''
     if ms:
-        grid = '<section class="related catgrid"><div class="rel-head"><h2>%s</h2><div class="rel-text"><p>%s</p></div></div><div class="cards">%s</div></section>' % (
-            E(c['Stock Section Title'] or label + ' Materials'), E(c['Stock Section Description']), ''.join(mcard(m) for m in ms))
+        cols = sorted({m['Colour Filter'].strip() for m in ms if m['Colour Filter'].strip()})
+        filt = ''
+        if is_main and len(cols) > 1:
+            filt = '<label class="mfilter">Primary Colour<select id="mfilter"><option value="">All</option>%s</select></label>' % ''.join('<option>%s</option>' % E(x) for x in cols)
+        grid = '<section class="related catgrid mcs"><div class="rel-head"><h2><small>Our Materials</small>%s</h2><div class="rel-text"><p>%s</p></div></div>%s<div class="cards" id="mgrid">%s</div></section>' % (
+            E(c['Stock Section Title'] or label + ' Materials'), E(c['Stock Section Description']), filt, ''.join(mcard_full(m) for m in ms))
     crumb = '<a href="/materials/%s">%s</a><span>&gt;</span>' % (main_slug, E(label)) if not is_main else ''
     main = f"""<div class="hero tall cat">{picture(c['Image'], 'category-' + slug, c['Hero Image Alt Text'] or c['Image:alt'] or c['H1'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(c['H1'] or c['Title'].title())}</h1><p>{E(c['Hero Subtitle'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/materials">Materials</a><span>&gt;</span>{crumb}<b>{E(c['Title'].title())}</b></nav>
 {sub_html}
-<div class="spec"><section class="row first"><div class="head"><h2>{E(c['SEO Intro Title'] or 'About ' + c['Title'].title())}</h2>{fig}</div><div class="body">{intro}</div></section>
-{row(E(c['Where Works Best']), best)}</div>
 {grid}
-{('<section class="faq"><h2>%s</h2>%s</section>' % (E(ftitle or c['Title'].title() + ' FAQs'), faq)) if faq else ''}
+<div class="spec"><section class="row first"><div class="head"><h2>{E(c['SEO Intro Title'] or 'About ' + c['Title'].title())}</h2></div><div class="body">{intro}</div></section></div>
+{('<figure class="catwide">%s<figcaption><b>%s</b>%s</figcaption></figure>' % (picture(c['Material Page Pics'], 'category-' + slug + '-feature', c['Material Page Pics:alt'] or c['Image Caption Title'], '(max-width:820px) 100vw, 1400px'), E(c['Image Caption Title']), E(c['Image Caption']))) if c['Material Page Pics'].strip() else ''}
+{('<section class="wb"><h2>%s</h2><div>%s</div></section>' % (E(c['Where Works Best']), best)) if best else ''}
+{('<section class="faq panel"><h2>%s</h2>%s</section>' % (E(ftitle or c['Title'].title() + ' FAQs'), faq)) if faq else ''}
 <section class="help"><h3>{E(c['Bottom CTA Title'] or 'Need help choosing the right material?')}</h3><p>{E(c['Bottom CTA Text'])}</p>
 <div class="cta"><a class="btn solid" href="{WA}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
 <a class="more" href="/all-materials">Browse all materials</a></section></main>"""

@@ -10,6 +10,9 @@ BASE = os.environ.get('BASE', '')   # e.g. /marla-stone for the GitHub Pages pre
 E = html.escape
 
 
+FIXLINKS = {'/guides/marble-installation-london': '/guides/specialist-natural-stone-installation-london'}  # unpublished guide
+
+
 def load(name):
     return list(csv.DictReader(open(os.path.join(ROOT, 'data', name), encoding='utf-8-sig')))
 
@@ -21,6 +24,8 @@ def clean_rich(s):
     s = re.sub(r'<p>(\s|<br[^>]*>)*</p>', '', s)
     s = re.sub(r'<li><p>(.*?)</p></li>', r'<li>\1</li>', s, flags=re.S)
     s = s.replace(SITE + '/', '/')
+    for old, new in FIXLINKS.items():
+        s = s.replace('href="%s"' % old, 'href="%s"' % new)
     return s.strip()
 
 
@@ -58,7 +63,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=13">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=14">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -221,7 +226,7 @@ def material(m):
     apps = [a.strip() for a in m['Applications'].split(',') if a.strip()]
     appl = '<ul class="chips">%s</ul>' % ''.join(chip(a) for a in apps) if apps else ''
     used = set()
-    overview = autolink(clean_rich(m['Overview Link']) or P(m['Overview']), used, 3)
+    overview = autolink(localize(clean_rich(m['Overview Link']), 'material-' + slug) or P(m['Overview']), used, 3)
     notes = autolink(P(m['Design Notes']), used, 2)
     hero = imgtag(m, '100vw', eager=True)
     slab = imgtag(m, '(max-width:820px) 92vw, 500px', cls='zoom')
@@ -295,6 +300,19 @@ def picture(url, name, alt, sizes='100vw', eager=False, cls=''):
 def pic_url(url, name):
     p = local_pic(url, name) if 'framerusercontent' in url else None
     return SITE + '/assets/img/%s-%d.webp' % (p[0], p[1][-1]) if p else url
+
+
+def fix_ld(js, prefix, fallback=''):
+    """Point Framer-hosted image URLs inside JSON-LD at the local copies."""
+    n = [0]
+
+    def rep(mo):
+        n[0] += 1
+        u = pic_url(mo.group(0).split('?')[0], '%s-%d' % (prefix, n[0]))
+        return u if 'framerusercontent' not in u else (fallback or u)
+    return re.sub(r'https://framerusercontent\.com/images/[A-Za-z0-9]+\.[a-z]+(?:\?[^"\\]*)?', rep, js or '')
+
+
 
 
 def localize(htm, prefix):
@@ -391,6 +409,49 @@ def service(x):
     return path
 
 
+# ---------------------------------------------------------------- guides
+GUIDES = [g for g in load('guides.csv') if g.get(':draft') != 'true']
+GUIDES.sort(key=lambda g: g['Date'], reverse=True)
+
+
+def gcard(g):
+    return '<a class="card pcard" href="/guides/%s">%s<b>%s</b><small>%s</small></a>' % (
+        g['Slug'], picture(g['Image'], 'guide-' + g['Slug'], g['Image:alt'] or g['Title'], '(max-width:820px) 92vw, 440px'), E(g['Short Title'] or g['Title']), E(g['Category etq']))
+
+
+def guide(g):
+    slug = g['Slug']
+    path = '/guides/' + slug
+    body = localize(clean_rich(g['Content']), 'guide-' + slug)
+    body = autolink(body, set(), 5)
+    heads = re.findall(r'<h2>(.*?)</h2>', body, flags=re.S)
+    toc = ''
+    if len(heads) >= 3:
+        ids = []
+        for i, h in enumerate(heads):
+            hid = slugify(re.sub(r'<[^>]+>', '', h)) or 's%d' % i
+            ids.append(hid)
+            body = body.replace('<h2>%s</h2>' % h, '<h2 id="%s">%s</h2>' % (hid, h), 1)
+        toc = '<nav class="toc" aria-label="Contents"><b>Contents</b><ol>%s</ol></nav>' % ''.join(
+            '<li><a href="#%s">%s</a></li>' % (i, re.sub(r'<[^>]+>', '', h)) for i, h in zip(ids, heads))
+    same = [o for o in GUIDES if o['Slug'] != slug and o['Category etq'] == g['Category etq']]
+    rest = [o for o in GUIDES if o['Slug'] != slug and o not in same]
+    more = ''.join(gcard(o) for o in (same + rest)[:3])
+    date = g['Date'][:10]
+    main = f"""<div class="hero tall">{picture(g['Image'], 'guide-' + slug, g['Image:alt'] or g['Title'], '100vw', eager=True)}
+<div class="hero-copy"><h1>{E(g['Title'])}</h1><p>{E(g['Subtitle'])}</p></div></div>
+<main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/guides">Guides</a><span>&gt;</span><b>{E(g['Short Title'] or g['Title'])}</b></nav>
+<div class="article-wrap one"><article class="prose">{toc}{body}</article></div>
+<section class="related"><div class="rel-head"><h2>More Guides</h2></div><div class="cards three">{more}</div></section>
+<section class="help"><h3>Need help choosing the right material?</h3><p>Share your project details and our team will help you review available slabs, finishes, quantities and pricing options.</p>
+<div class="cta"><a class="btn solid" href="{WA}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
+<a class="more" href="/guides">All natural stone guides</a></section></main>"""
+    hero_url = pic_url(g['Image'], 'guide-' + slug)
+    ld = [fix_ld(g['GuideSchemaJSON'], 'guide-' + slug + '-ld', hero_url) if g['GuideSchemaJSON'].strip().startswith(('{', '[')) else None]
+    write(path, shell(path, g['SEO Title'], g['SEO Description'], main, cur='/guides', og_image=pic_url(g['Image'], 'guide-' + slug), ld=ld))
+    return path
+
+
 # ---------------------------------------------------------------- projects
 GAL = {}
 for g in load('projects-gallery.csv'):
@@ -429,7 +490,7 @@ def project(p):
     cslug = p['Project Type Slug'] or p['Project Category']
     cname = p['Project Type'] or cslug.title()
     used = set()
-    overview = autolink(clean_rich(p['Overview Link']) or ('<p>%s</p>' % E(p['Overview Text']) if p['Overview Text'].strip() else ''), used, 3)
+    overview = autolink(localize(clean_rich(p['Overview Link']), 'project-' + slug) or ('<p>%s</p>' % E(p['Overview Text']) if p['Overview Text'].strip() else ''), used, 3)
     feat = autolink('<p>%s</p>' % E(p['Featured Stonework Text']) if p['Featured Stonework Text'].strip() else '', used, 2)
     mats = clean_rich(p['materials_used_links_content']) if p['materials_used_links_count'] not in ('', '0') else ''
     mcards = ''.join('<a class="card" href="/material/%s">%s<b>%s</b></a>' % (r['Slug'], imgtag(r, '(max-width:820px) 46vw, 320px'), E(r['Title']))
@@ -474,3 +535,5 @@ if __name__ == '__main__':
     print(len(pp), 'project pages')
     sp = [service(x) for x in SERV if not only or x['Slug'] in only]
     print(len(sp), 'service pages')
+    gp = [guide(g) for g in GUIDES if not only or g['Slug'] in only]
+    print(len(gp), 'guide pages')

@@ -123,25 +123,28 @@ def stock_page(r):
     facts = [('Stone', '%s (%s)' % (L['name'], cat)), ('Thickness', r['Thickness']), ('Finish', r['Finish']), ('Slab size', r['Slab Size']),
              ('Quantity', r['Quantity']), ('Location', r['Location']), ('Price', 'On request')]
     spec = '<dl class="facts">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, E(v)) for k, v in facts)
-    gal = ''.join('<button type="button" aria-label="Enlarge photo %d">%s</button>' % (i + 1, pic(f, 'in-stock-%s-%d' % (slug, i + 1), a, '(max-width:820px) 46vw, 300px'))
-                  for i, (f, a) in enumerate(L['photos']))
+    ph = L['photos']
+    big = '<button type="button" class="lot-main" aria-label="Enlarge photo">%s</button>' % pic(ph[0][0], 'in-stock-%s-1' % slug, ph[0][1], '(max-width:820px) 100vw, 58vw', eager=True)
+    thumbs = ''.join('<button type="button"%s aria-label="Show photo %d">%s</button>' % (' aria-current="true"' if i == 0 else '', i + 1, pic(f, 'in-stock-%s-%d' % (slug, i + 1), a, '160px'))
+                     for i, (f, a) in enumerate(ph))
+    grid = [('Thickness', r['Thickness']), ('Finish', r['Finish']), ('Slab size', r['Slab Size']), ('Quantity', r['Quantity']), ('Location', r['Location'])]
+    spec = '<dl class="lot-grid">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, E(v)) for k, v in grid)
     rows = ''.join('<tr><th scope="row">%s</th><td>%s</td><td>%s · %s</td><td><a href="%s?text=%s" rel="noopener">Enquire</a></td></tr>' % (
         E(n), E(sz), E(r['Thickness']), E(r['Finish']), WA, E("Hello, I'm interested in %s %s (%s) from your stock." % (L['name'], n, sz)).replace(' ', '%20')) for n, sz in L['bundles'])
     others = ''.join(stock_card(o) for o in STOCK if o['Slug'] != slug)
-    main = f'''<div class="hero">{picture(m['Main Image'], 'in-stock-hero-' + slug, m['Main Image:alt'] or L['name'], '100vw', eager=True)}
-<div class="hero-copy"><h1>{E(L['h1'])}</h1></div></div>
+    main = f"""<div class="hero">{picture(m['Main Image'], 'in-stock-hero-' + slug, m['Main Image:alt'] or L['name'], '100vw')}
+<div class="hero-copy"><h1>{E(L['h1'])}</h1><p>{E(L['desc'])}</p></div></div>
 <main>{crumbs(('In stock', '/in-stock'), (L['name'], path))}
-<p class="stock static"><i></i>In stock at Great Amwell, Hertfordshire. Price on request.</p>
-<div class="spec"><section class="row first"><div class="head"><h2>{E(L['name'])}</h2>{spec}
-<div class="cta left"><a class="btn solid" href="{wa}" rel="noopener">WhatsApp</a><a class="btn" href="{TEL}">Call</a><a class="btn" href="{mail}">Email</a></div></div>
-<div class="body">{''.join('<p>%s</p>' % t for t in L['text'])}
-<p class="inline-links"><a href="/material/{m['Slug']}">About this stone</a>{''.join('<a href="%s">%s</a>' % x for x in L['links'])}</p></div></section></div>
-<section class="related"><div class="rel-head"><h2>Slab photos</h2><div class="rel-text"><p>Photographs of the actual slabs in this lot. Select a photo to enlarge it.</p></div></div><div class="gallery four">{gal}</div></section>
+<section class="lot-top"><div class="lot-photos">{big}<div class="lot-thumbs">{thumbs}</div></div>
+<div class="lot-info"><span class="lot-state"><i></i>In stock</span><p class="lot-cat">{E(cat)}</p>{spec}<p class="lot-price">Price on request</p>
+<div class="cta left"><a class="btn solid" href="{TEL}">Call</a><a class="btn" href="{wa}" rel="noopener">WhatsApp</a><a class="btn" href="{mail}">Email</a></div>
+<p class="inline-links"><a href="/material/{m['Slug']}">About this stone</a>{''.join('<a href="%s">%s</a>' % x for x in L['links'])}</p></div></section>
+<div class="lot-text">{''.join('<p>%s</p>' % t for t in L['text'])}</div>
 <section class="related"><div class="rel-head"><h2>{E(L['name'])} bundles in stock</h2><div class="rel-text"><p>Sizes are approximate. Every bundle can be viewed at Great Amwell, Hertfordshire before you choose.</p></div></div>
 <div class="tablewrap"><table class="bundles"><thead><tr><th>Bundle</th><th>Slab size</th><th>Thickness and finish</th><th></th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <dialog id="lb"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
 {section('Other slabs in stock', 'Other lots held at our Great Amwell workshop.', others, 'lots', ('/in-stock', 'All slabs in stock'))}
-{help_box('Discuss your stone project', 'Share your drawings, material direction or project brief. We can advise on suitable stone, slab selection, fabrication details and specialist installation for your London project.')}</main>'''
+{help_box('Discuss your stone project', 'Share your drawings, material direction or project brief. We can advise on suitable stone, slab selection, fabrication details and specialist installation for your London project.')}</main>"""
     page = {"@context": "https://schema.org", "@type": "ItemPage", "name": L['title'], "description": L['desc'], "url": SITE + path,
             "about": {"@type": "Thing", "name": L['name'], "url": SITE + '/material/' + m['Slug']},
             "image": [pic_url(FR + f, 'in-stock-%s-%d' % (slug, i + 1)) for i, (f, a) in enumerate(L['photos'])]}

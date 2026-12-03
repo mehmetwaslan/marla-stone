@@ -190,3 +190,13 @@ p.stock.static{cursor:default}
 .bundles th,.bundles td{padding:11px 12px;font-size:14px}.browse{margin-top:54px}.browse h2{font-size:28px;line-height:33px}.cta.left .btn{width:auto;flex:1}.prose.legal h1{font-size:32px;line-height:37px}}
 .gallery.four{grid-template-columns:repeat(4,1fr);max-width:none;padding:0}.gallery.four img{aspect-ratio:4/3}
 @media(max-width:820px){.gallery.four{grid-template-columns:1fr 1fr}}
+
+.lot-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;max-width:1280px;margin:44px auto 0;padding:0 40px;align-items:start}
+.lot-main{display:block;width:100%;padding:0;border:0;background:#e9e4da;cursor:zoom-in;border-radius:4px;overflow:hidden}.lot-main img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.lot-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.lot-thumbs button{padding:0;border:0;background:#e9e4da;cursor:pointer;border-radius:4px;overflow:hidden;opacity:.72;outline:2px solid transparent;outline-offset:2px;transition:.2s}
+.lot-thumbs button:hover,.lot-thumbs button[aria-current]{opacity:1}.lot-thumbs button[aria-current]{outline-color:var(--brown)}.lot-thumbs img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.lot-state{display:inline-flex;align-items:center;gap:8px;font-family:Inter,Arial,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;color:#3f5a3a}.lot-state i{width:8px;height:8px;border-radius:50%;background:#5e7a55}
+.lot-cat{margin:16px 0 20px;font-size:20px;color:#000}.lot-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin:0;padding:22px 0;border-top:1px solid #ddd5c8;border-bottom:1px solid #ddd5c8}
+.lot-grid dt{font-size:13px;color:var(--link)}.lot-grid dd{margin:4px 0 0;font-size:17px;color:#000}.lot-price{margin:20px 0 0;font-family:Gelasio,Georgia,serif;font-style:italic;font-size:22px;color:var(--brown)}
+.lot-info .cta.left .btn{flex:1}.lot-text{max-width:800px;margin:64px auto 0;padding:0 20px;font-size:18px;line-height:29px}.lot-text p{margin-bottom:18px}.lot-text a{color:var(--brown);border-bottom:1px solid #cdbfb3}
+@media(max-width:820px){.lot-top{grid-template-columns:1fr;gap:26px;margin-top:26px;padding:0 20px}.lot-thumbs{gap:8px}.lot-text{margin-top:40px;font-size:17px;line-height:27px}}

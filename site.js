@@ -1,6 +1,6 @@
 const lb=document.getElementById('lb');
 if(lb){const big=lb.querySelector('img');
-document.querySelectorAll('figure.slab button,.gallery button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');big.src=b.dataset.full||i.currentSrc||i.src;big.alt=i.alt;lb.showModal()}));
+document.querySelectorAll('figure.slab button,.gallery button,.lot-main').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');big.src=b.dataset.full||i.currentSrc||i.src;big.alt=i.alt;lb.showModal()}));
 lb.addEventListener('click',()=>lb.close());}
 
 // enquiry form: posts to the form endpoint when one is configured, otherwise opens the visitor's email app with the message filled in
@@ -19,3 +19,7 @@ if(ef){ef.addEventListener('submit',async e=>{e.preventDefault();
   if(!r.ok)throw 0;ef.reset();st.textContent='Thank you. Your enquiry has been sent and we will reply within one working day.'}
  catch{st.className='form-status err';st.textContent='Sorry, the form could not be sent. Your email app will open instead.';mailto()}
  ef.dataset.sending='false'})}
+
+// stock page: thumbnails swap the main photo
+const lm=document.querySelector('.lot-main img');
+if(lm){document.querySelectorAll('.lot-thumbs button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');lm.srcset=i.srcset;lm.src=i.src;lm.alt=i.alt;document.querySelectorAll('.lot-thumbs button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true')}))}

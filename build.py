@@ -28,6 +28,11 @@ REDIRECTS = {
  '/services/kitchen-worktops-london': '/services/natural-stone-worktops-london',
  '/materials/marble-tiles': '/services/marble-stone-installation-london',
  '/materials/marble-slabs': '/materials/marble',
+ # old addresses that still have links pointing at them (Semrush, Dec 2026)
+ '/about-3': '/about-us',
+ '/contact-8': '/contact',
+ '/copy-of-restaurants': '/projects/restaurants-bars',
+ '/offices-1': '/projects/commercial-offices',
 }
 FIXLINKS = dict(REDIRECTS)  # links inside the pages go straight to the final address
 

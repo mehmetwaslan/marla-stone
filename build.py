@@ -63,7 +63,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=24">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=25">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}

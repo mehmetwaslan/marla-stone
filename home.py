@@ -37,9 +37,18 @@ def build(P):
               ('bespoke-stone-furniture-integrated-sinks-london', 'L8JHzfeNwfoUkIZuqD5CN1yltc.webp', 'Bespoke', 'Bespoke Stone Furniture and Integrated Sinks — Crafted Stone Details for London Interiors', 'Burdur Beige marble powder room vanity with integrated basin in a London home.')]
     gt = ''.join('<a class="hm-tile hm-guide" href="/guides/%s">%s<small>%s</small><h3>%s</h3></a>' % (s, B.picture(gby[s]['Image'], 'guide-' + s, a, '(max-width:820px) 92vw, 400px') if s in gby else pic(f, 'guide-' + s, a), c, t)
                  for s, f, c, t, a in guides)
+    SL = [('2SolvVCvJ8ZWbsJFNppto0tdJDI.webp', 'tundra-grey-marble-staircase-regents-crescent', "Tundra Grey marble staircase, Regent's Crescent, Marylebone, London"),
+          ('06fq3H77SAFSerxGlkAJ3UJCM.webp', 'crema-marfil-marble-staircase-entrance-hall', 'Crema Marfil marble staircase and flooring in a London entrance hall'),
+          ('k9bPYbtNdrIxO3iWCLmlpEJOGX0.webp', 'calacatta-marble-floor-verde-guatemala-inlay', 'Calacatta marble flooring with Verde Guatemala inlay border in a luxury London interior'),
+          ('4w4g2P5wI53V7pSOnQWY8w34S4.webp', 'calacatta-viola-marble-fireplace', 'Calacatta Viola marble fireplace with bold veining in a bright London living room with matching stone coffee table'),
+          ('NXOobCjR3orlPUEGKQkLUWWcM.webp', 'calacatta-viola-marble-kitchen-island', 'Calacatta Viola marble kitchen island with bold purple veining and waterfall edge in a modern London kitchen'),
+          ('igbMUmXQmoHVq47BeIbAGHekfRY.webp', 'statuario-marble-curved-staircase', 'Curved staircase clad in Statuario marble with white stone steps and decorative wrought iron railing in a London residence'),
+          ('Q54mIpZH8pFlY1LE1msZ2rkllLs.png', 'travertine-bathroom-bookmatched-feature-wall', 'Travertine marble bathroom with bookmatched feature wall and integrated bathtub in a luxury London interior'),
+          ('M1VhK76ntkXB7weuIqOBJT4o3Y.webp', 'verde-guatemala-marble-bathroom', 'Verde Guatemala marble bathroom with large-format stone flooring, raised platform, freestanding bath and matching vanity top in a London home'),
+          ('5hGVIABM9U8cnc3WXKM831PehNU.webp', 'rosso-alicante-marble-fireplace-surround', 'Bespoke Rosso Alicante marble fireplace surround with carved natural stone detail for a luxury London interior')]
+    slides = ''.join(pic(f, 'home-hero-' + n, a, '100vw', eager=(i == 0), cls='on' if i == 0 else '') for i, (f, n, a) in enumerate(SL))
     main = f'''<div class="hm-hero" id="hm-hero">
-{pic('06fq3H77SAFSerxGlkAJ3UJCM.webp', 'home-hero-tundra-grey-marble-staircase-regents-crescent', "Tundra Grey marble staircase, Regent's Crescent, Marylebone, London", '100vw', eager=True, cls='on')}
-{pic('IRzNZSOICjY0Kc6IE4ELvNBR4.webp', 'home-hero-calacatta-viola-marble-fireplace', 'Calacatta Viola marble fireplace with bold veining in a bright London living room with matching stone coffee table', '100vw')}
+{slides}
 <button type="button" class="hm-prev" aria-label="Previous photo">‹</button><button type="button" class="hm-next" aria-label="Next photo">›</button>
 <a class="hm-stock" href="/in-stock"><i>●</i>Slabs in stock →</a>
 <div class="hm-copy"><p class="k">STONE. SELECTED. CRAFTED. INSTALLED.</p><p class="big">BUILT ELEGANT<br>BUILT TO LAST</p>
@@ -47,8 +56,8 @@ def build(P):
 <main class="hm">
 <div class="hm-band">{pic('4G7ehNKhVHuncDZwVOpNu8BKQ.jpg', 'deep-green-diabase-polished-surface', '', '100vw')}<div><h1>NATURAL STONE SUPPLIER, FABRICATOR &amp; INSTALLER IN LONDON</h1>
 <p>20+ years of stone expertise — supplied, fabricated and installed for hotels, residences and commercial interiors worldwide.</p></div></div>
-<section class="hm-stocksec"><div class="hm-h"><h2>Slabs in stock now</h2><p><a href="/in-stock">Slabs ready to view at our Great Amwell workshop. Open a card for the full slab photos, sizes and quantity, or see all stock →</a></p></div>
-<div class="hm-lots">{''.join(lot(r) for r in STOCK)}</div></section>
+<div class="hm-white"><section class="hm-stocksec"><div class="hm-h"><h2>Slabs in stock now</h2><p><a href="/in-stock">Slabs ready to view at our Great Amwell workshop. Open a card for the full slab photos, sizes and quantity, or see all stock →</a></p></div>
+<div class="hm-lots">{''.join(lot(r) for r in STOCK)}</div></section></div>
 <section class="hm-feat"><div class="hm-h2"><h2>Featured Natural Stone Projects</h2><p>See our completed natural stone projects — bespoke marble bathrooms, kitchen worktops, feature walls and travertine flooring crafted and installed for refined homes, showrooms and commercial interiors across London and beyond.</p></div>
 <div class="hm-projs">{''.join(proj(s) for s in feat)}</div><p class="hm-btnrow"><a class="hbtn" href="/projects">ALL PROJECTS</a></p></section>
 <section class="hm-serv"><div class="hm-h2 svc"><h2>Bespoke Natural<br>Stone Services</h2><p>Explore premium marble, granite, onyx, travertine and quartz surfaces for refined interiors in the UK — from material selection to bathrooms, kitchens, fireplaces and bespoke stone applications. Planning to use marble in your project? Read our guide to <a href="/guides/specialist-natural-stone-installation-london">marble installation in London</a>.</p></div>
@@ -74,13 +83,13 @@ def build(P):
 <a class="hbtn" href="/materials">EXPLORE MATERIALS</a></div></section>
 <section class="hm-banner b2">{pic('jHruHpg3E0bQFfdhVztmilW8yY.webp', 'crema-marfil-marble-spa-jacuzzi-cladding', 'Spa and wellness jacuzzi with bespoke cut-to-size Crema Marfil marble cladding, Rosso Verona inlay detailing and mosaic tile lining in a London interior', '100vw')}
 <div class="c"><h2>WELLNESS BATHROOMS, SPAS &amp; SAUNAS</h2><p>Create calm, design-led wellness spaces with natural stone surfaces for bathrooms, steam rooms, saunas, wet rooms and private spa areas.</p><a class="hbtn" href="/projects/spa-wellness">OUR PORTFOLIO</a></div>
-<div class="bar"><a href="/services/bathroom-stone-projects-london"><b>Spa Bathrooms</b>Natural stone bathrooms →</a><a href="/projects/spa-wellness"><b>Steam Rooms &amp; Wet Rooms</b>Stone surfaces for water spaces →</a><a href="/projects/spa-wellness"><b>Saunas &amp; Wellness Areas</b>Warm materials for calm retreats →</a></div></section>
+<div class="bar"><a href="/services/bathroom-stone-projects-london">{pic('Jc8mcCcfgOegtRfHkCFtxiMbg.jpg', 'rosso-levanto-marble-tile', '', '60px')}<b>Spa Bathrooms</b>Natural stone bathrooms →</a><a href="/projects/spa-wellness">{pic('Jc8mcCcfgOegtRfHkCFtxiMbg.jpg', 'rosso-levanto-marble-tile', '', '60px')}<b>Steam Rooms &amp; Wet Rooms</b>Stone surfaces for water spaces →</a><a href="/projects/spa-wellness">{pic('Jc8mcCcfgOegtRfHkCFtxiMbg.jpg', 'rosso-levanto-marble-tile', '', '60px')}<b>Saunas &amp; Wellness Areas</b>Warm materials for calm retreats →</a></div></section>
 <div class="hm-strip tight"></div>
-<section class="hm-proc">{pic('rCpQLw8Kgcdh1mu3lSmYVjEw2Q.webp', 'calacatta-marble-slab-cnc-cutting-workshop', 'Calacatta marble slab being cut to size with CNC stone cutting machinery in a London stone fabrication workshop', '100vw')}
+<section class="hm-proc">{pic('rCpQLw8Kgcdh1mu3lSmYVjEw2Q.webp', 'calacatta-marble-slab-cnc-cutting-workshop', 'Calacatta marble slab being cut to size with CNC stone cutting machinery in a London stone fabrication workshop', '100vw', cls='bgimg')}
 <div class="in"><div class="l"><div class="p"><h2>OUR<br>PROCESS</h2><p>A design-led path from material choice to expert installation.</p></div><a class="hbtn" href="/contact">START YOUR PROJECT</a></div>
 <div class="r">{''.join('<a href="/about-us"><span>%s</span><h3>%s</h3><p>%s</p></a>' % s for s in steps)}</div></div></section>
 <section class="hm-guides"><p class="hm-btnrow"><a class="hbtn" href="/guides">ALL NATURAL STONE GUIDES</a></p><h2>Natural Stone Guide for London Interiors</h2>
 <p class="sub">Practical guidance on selecting, designing and installing natural stone in London interiors, from marble bathrooms to feature walls.</p><div class="g">{gt}</div></section></main>'''
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Marla Stone London", "url": SITE + "/"}
-    write('/', shell('/', title, desc, main, cur='/', og_image=B.pic_url(FR + '06fq3H77SAFSerxGlkAJ3UJCM.webp', 'home-hero-tundra-grey-marble-staircase-regents-crescent'), ld=[site, BUSINESS]))
+    write('/', shell('/', title, desc, main, cur='/', og_image=B.pic_url(FR + '2SolvVCvJ8ZWbsJFNppto0tdJDI.webp', 'home-hero-tundra-grey-marble-staircase-regents-crescent'), ld=[site, BUSINESS]))
     return '/'

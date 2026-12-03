@@ -504,3 +504,5 @@ dialog#sent{width:min(480px,calc(100vw - 40px));padding:44px 40px 38px;border:0;
 dialog#sent span{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#664d3e;font-size:26px;color:#f7f5f0}
 dialog#sent h2{margin:22px 0 12px;font:500 30px/36px "Cormorant Garamond",Georgia,serif;color:#664d3e}dialog#sent p{font:400 16px/26px Jost,sans-serif;color:#2b2620}
 dialog#sent button{margin-top:26px;height:48px;padding:0 44px;border:0;background:#664d3e;font:400 13px/1 Jost,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#f7f5f0;cursor:pointer}
+/* gallery cards with the white strip under each photo, as on live */
+.gallery.sh button{padding-bottom:50px}.gallery.sh{max-width:1160px}

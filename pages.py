@@ -517,7 +517,7 @@ def privacy():
 <p>We do not send marketing emails unless you have asked us to, and you can opt out at any time.</p>
 <h2>Who we share your information with</h2><p>We never sell your personal data. We only share it where needed with:</p>
 <ul><li>GitHub, Inc., which hosts our website</li><li>Google, which processes contact form submissions and provides our email</li><li>Cloudinary, which stores any files you upload with the form</li><li>fabricators, installers and suppliers working with us on your project, only to the extent they need it</li><li>our accountants and professional advisers</li><li>authorities or regulators where the law requires us to</li></ul>
-<p>Some project photographs on our website are delivered by Cloudinary. As with any web content, your browser shares your IP address with this service when it delivers files to you.</p>
+<p>All images and fonts on our website are served from the website itself, so browsing it does not send your details to third-party content services.</p>
 <h2>International transfers</h2><p>Some of our service providers may process data outside the UK, for example in the European Economic Area or the United States. Where this happens, we make sure the transfer is protected by UK adequacy regulations or by approved safeguards such as the International Data Transfer Agreement or the UK Addendum to the EU Standard Contractual Clauses.</p>
 <h2>How long we keep your information</h2><ul><li>Enquiries that don’t lead to a project: up to 2 years from your last contact with us</li><li>Client and project records: 6 years after the project ends, to meet tax and legal requirements</li></ul>
 <p>After these periods, we securely delete or anonymise your information.</p>

@@ -58,12 +58,14 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
     nav = ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == cur else '', n) for u, n in NAV)
     lds = ''.join('<script type="application/ld+json">%s</script>' % (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)) for x in ld if x)
     canon = SITE + (path if path != '/' else '/')
+    if og_image.startswith('/'):
+        og_image = SITE + og_image
     og = '<meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">' % E(og_image) if og_image else ''
     return f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=46">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=47">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -75,6 +77,8 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 def write(path, content):
     f = os.path.join(ROOT, 'index.html' if path == '/' else path.strip('/') + '.html')
     os.makedirs(os.path.dirname(f), exist_ok=True)
+    # any project photo still written as a Cloudinary address (schema data, rich text) is pointed at the local copy
+    content = re.sub(r'https://res\.cloudinary\.com/dufj9uaia/image/upload/[^"\\\s<)]+', lambda m: (SITE + cdn(m.group(0), 1600)) if has_local(m.group(0)) else m.group(0), content)
     if BASE:  # preview build: prefix root-relative URLs and keep it out of Google
         content = content.replace('="/', '="' + BASE + '/').replace(', /assets/', ', ' + BASE + '/assets/')
         content = content.replace('content="index, follow, max-image-preview:large"', 'content="noindex, nofollow"')
@@ -132,12 +136,35 @@ def imgtag(m, sizes, cls='', eager=False):
 PROJ = {p['Slug']: p for p in load('projects.csv')}
 
 
+PROJ_SRC = os.path.join(ROOT, '_src-images', 'proj')   # project photos copied from Cloudinary (1600 px wide webp)
+PROJ_OUT = os.path.join(ROOT, 'assets', 'proj')
+os.makedirs(PROJ_OUT, exist_ok=True)
+
+
 def cdn(url, w, h=None):
-    """Cloudinary delivery URL at a given size; other hosts are returned unchanged."""
+    """Project photo at a given width. Served from the site when a local copy exists, otherwise from Cloudinary."""
     if 'res.cloudinary.com' not in url:
         return url
+    base = url.split('/')[-1].split('?')[0]
+    src = os.path.join(PROJ_SRC, base)
+    if os.path.exists(src):
+        size = 480 if w <= 480 else 900 if w <= 900 else 1600
+        stem = base.rsplit('.', 1)[0]
+        out = os.path.join(PROJ_OUT, '%s-%d.webp' % (stem, size))
+        if not os.path.exists(out):
+            im = Image.open(src)
+            if size >= im.width:
+                with open(src, 'rb') as f, open(out, 'wb') as o:
+                    o.write(f.read())
+            else:
+                im.convert('RGB').resize((size, round(im.height * size / im.width)), Image.LANCZOS).save(out, 'WEBP', quality=80, method=6)
+        return '/assets/proj/%s-%d.webp' % (stem, size)
     t = 'f_auto,q_auto,c_fill,w_%d%s' % (w, ',h_%d' % h if h else '')
     return url.replace('/image/upload/', '/image/upload/%s/' % t, 1)
+
+
+def has_local(url):
+    return 'res.cloudinary.com' in url and os.path.exists(os.path.join(PROJ_SRC, url.split('/')[-1].split('?')[0]))
 
 
 def project_cards(html_links):
@@ -612,7 +639,7 @@ def fr(*vals):
 def proj_hero(p):
     """(url, is_local) for a project's cover: Cloudinary when the CMS has it, otherwise the local copy."""
     u = p['Hero Image'] or p['Image']
-    if 'res.cloudinary.com' in u:
+    if has_local(u):
         return u
     return fr(p['Hero Image Link'], p['Image Link'], p['Social Image']) or u
 
@@ -676,7 +703,7 @@ def project(p):
     gal = ''
     for g in GAL.get(slug, []):
         alt = E(g['Alt Text'] or g['Caption'] or name)
-        if 'res.cloudinary.com' in g['Image']:
+        if has_local(g['Image']):
             gal += ('<button type="button" data-full="%s" aria-label="Enlarge photo"><img src="%s" srcset="%s 480w, %s 900w" sizes="(max-width:820px) 46vw, 360px" alt="%s" width="900" height="812" loading="lazy" decoding="async"></button>'
                     % (cdn(g['Image'], 1920), cdn(g['Image'], 900, 812), cdn(g['Image'], 480, 433), cdn(g['Image'], 900, 812), alt))
         else:

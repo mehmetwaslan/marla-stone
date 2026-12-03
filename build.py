@@ -83,6 +83,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
     return f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
+<meta name="google-site-verification" content="W4JkHV0FDdnaC_WBC4IsAW5QacCBZ6Pbl0Du-Vy7wUA"><meta name="msvalidate.01" content="E43BB87C475EFDAD4AA33E3E35DE82EB"><meta name="p:domain_verify" content="221f6b49d132baffc584d63f01ce99d8">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
 <link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=48">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>

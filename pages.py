@@ -587,7 +587,36 @@ def extras():
     today = datetime.date.today().isoformat()
     open(os.path.join(root, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % ''.join(
         '<url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, today) for u in urls))
-    open(os.path.join(root, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
+    open(os.path.join(root, 'robots.txt'), 'w').write("""# Marla Stone robots.txt
+
+User-agent: *
+Allow: /
+
+# Allow AI search and citation bots
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Block AI training bots
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+Sitemap: %s/sitemap.xml
+""" % SITE)
+    # IndexNow key (Bing): same key the daily IndexNow job uses
+    open(os.path.join(root, '29244266656d76ca373e7b2ca7cf6c9e.txt'), 'w').write('29244266656d76ca373e7b2ca7cf6c9e')
+    open(os.path.join(root, '.nojekyll'), 'w').write('')
     nf = shell('/404', 'Page not found | Marla Stone London', 'This page could not be found.', '''<div class="hero short"></div><main><section class="help"><h3>Page not found</h3><p>The page you were looking for has moved or no longer exists.</p>
 <div class="cta"><a class="btn solid" href="/">Home</a><a class="btn" href="/materials">Materials</a><a class="btn" href="/projects">Projects</a></div><a class="more" href="/contact">Contact us</a></section></main>''')
     nf = nf.replace('content="index, follow, max-image-preview:large"', 'content="noindex"')

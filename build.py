@@ -63,7 +63,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=31">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=32">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -681,7 +681,7 @@ def project(p):
 <section class="row first"><div class="head"><h2>Overview</h2></div><div class="body">{overview}</div></section>
 {row('Featured Stonework', feat)}
 </div>
-{('<section class="gallery%s" aria-label="Project photographs">%s</section>' % (' sh' if slug == 'private-residence-dormans-park' else '', gal)) if gal else ''}
+{('<section class="gallery%s" aria-label="Project photographs">%s</section>' % (' sh', gal)) if gal else ''}
 {('<section class="related"><div class="rel-head"><h2>Materials Used</h2><div class="rel-text">%s</div></div><div class="cards">%s</div></section>' % (mats, mcards)) if mats else ''}
 <section class="related"><div class="rel-head"><h2>Similar Projects</h2></div><div class="cards three">{''.join(pcard(q) for q in similar_projects(p))}</div></section>
 <section class="help"><h3>Planning a similar project?</h3><p>Share your drawings or brief and we will advise on stone selection, fabrication and installation.</p>

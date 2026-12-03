@@ -63,7 +63,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=18">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=20">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -264,6 +264,8 @@ def slugify(t):
 def local_pic(url, name, widths=(480, 960, 1600)):
     """Copy a CMS image into assets/img under an SEO name at several widths. Returns (name, widths, w, h) or None."""
     src = os.path.join(SRC, url.split('/')[-1].split('?')[0])
+    if not os.path.exists(src):
+        src = src.rsplit('.', 1)[0] + '.webp'   # static-page images were transferred as webp
     if not os.path.exists(src):
         return None
     im = Image.open(src)
@@ -689,7 +691,7 @@ def project(p):
 
 
 def projects_of(slug):
-    ps = [p for p in PROJ.values() if p['Project Type Slug'] == slug and p['Visible'] != 'false' and p.get(':draft') != 'true']
+    ps = [p for p in PROJ.values() if p['Project Type Slug'] == slug and p.get(':draft') != 'true']
     return sorted(ps, key=lambda p: int(p['Sort Order'] or 999))
 
 
@@ -755,3 +757,6 @@ if __name__ == '__main__':
     print(len(pc), 'project category pages')
     gp = [guide(g) for g in GUIDES if not only or g['Slug'] in only]
     print(len(gp), 'guide pages')
+    if not only or 'static' in only:
+        import pages
+        print(len(pages.run()), 'static pages')

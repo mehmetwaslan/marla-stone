@@ -262,13 +262,16 @@ def services_index():
     return path
 
 
+GUIDE_ORDER = ['marble-kitchen-worktops-london', 'stone-cladding-interior-exterior-london', 'bespoke-stone-furniture-integrated-sinks-london', 'exotic-coloured-marble-london-interiors', 'quartzite-kitchen-worktops-london', 'natural-stone-garden-paving-steps-london', 'quartz-worktops-vs-natural-stone-london', 'indoor-outdoor-natural-stone-guide-london', 'travertine-interiors-london', 'backlit-onyx-feature-walls-london', 'natural-stone-selection-guide-london', 'marble-cladding-vs-tiles-london', 'natural-stone-feature-walls-london', 'marble-fireplaces-london', 'calacatta-statuario-carrara-marble-london', 'specialist-natural-stone-installation-london', 'natural-stone-staircases-london', 'natural-stone-aftercare-london', 'limestone-flooring-staircases-london', 'how-much-does-marble-cost-london', 'natural-stone-flooring-london', 'marble-bathrooms-london', 'botticino-marble-guide-finishes-london', 'natural-stone-finishes-guide-london', 'made-to-measure-bespoke-stone-london', 'buying-natural-stone-slabs-london', 'bookmatched-marble-walls-london']  # card order on the live guides page, 3 Dec 2026
+
+
 def guides_index():
     path = '/guides'
     title = 'Natural Stone Guides: Choosing, Installing & Care | Marla Stone'
     desc = 'Practical guides to choosing, installing and caring for natural stone in London interiors, written from workshop and site experience.'
     main = f'''{hero('H8y2dLqIdGGEfwbrjJ8tS3sto.webp', 'natural-stone-exterior-cladding-london', 'Natural stone exterior cladding on a contemporary London residence with textured limestone panels and architectural detailing.', 'Natural Stone Guides London', 'Practical guidance on selecting, designing and caring for marble, travertine and natural stone in London interiors.', cls='tall gd')}
 <main>{crumbs(('Guides', path))}
-{section('Natural Stone Guides', 'Practical guidance on selecting, designing and caring for natural stone in London interiors, from marble bathrooms and quartzite worktops to feature walls, paving and specialist installation.', ''.join(otile('/guides/' + g['Slug'], picture(g['Image'], 'guide-' + g['Slug'], g['Image:alt'] or g['Title'], '(max-width:820px) 92vw, 440px'), E(g['Short Title'] or g['Title']), tag=g['Category etq']) for g in B.GUIDES), 'pgrid tiles sq')}
+{section('Natural Stone Guides', 'Practical guidance on selecting, designing and caring for natural stone in London interiors, from marble bathrooms and quartzite worktops to feature walls, paving and specialist installation.', ''.join(otile('/guides/' + g['Slug'], picture(g['Image'], 'guide-' + g['Slug'], g['Image:alt'] or g['Title'], '(max-width:820px) 92vw, 440px'), E(g['Short Title'] or g['Title']), tag=g['Category etq']) for g in sorted(B.GUIDES, key=lambda g: GUIDE_ORDER.index(g['Slug']) if g['Slug'] in GUIDE_ORDER else 999)), 'pgrid tiles sq')}
 {help_box('Have a question about your own project?', 'Send us your drawings or photos and we will tell you which stone, finish and detail suit the room.', ('/services', 'See our services'))}</main>'''
     coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + path,
             "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g['Title'], "url": SITE + '/guides/' + g['Slug']} for i, g in enumerate(B.GUIDES)]}}

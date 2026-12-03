@@ -78,6 +78,9 @@ FOOT = '''<footer><div class="in">
 </div></footer>''' % ''.join('<a href="%s" rel="noopener" aria-label="%s">%s</a>' % x for x in _SOC)
 
 
+FONTS_CSS = open(os.path.join(ROOT, 'fonts.css')).read().replace('url(assets/', 'url(/assets/').replace('\n', '')
+
+
 def shell(path, title, desc, main, cur='', og_image='', ld=()):
     nav = ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == cur else '', n) for u, n in NAV)
     lds = ''.join('<script type="application/ld+json">%s</script>' % (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)) for x in ld if x)
@@ -90,7 +93,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta name="google-site-verification" content="W4JkHV0FDdnaC_WBC4IsAW5QacCBZ6Pbl0Du-Vy7wUA"><meta name="msvalidate.01" content="E43BB87C475EFDAD4AA33E3E35DE82EB"><meta name="p:domain_verify" content="221f6b49d132baffc584d63f01ce99d8">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=48">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="stylesheet" href="/site.css?v=48">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -105,7 +108,7 @@ def write(path, content):
     # any project photo still written as a Cloudinary address (schema data, rich text) is pointed at the local copy
     content = re.sub(r'https://res\.cloudinary\.com/dufj9uaia/image/upload/[^"\\\s<)]+', lambda m: (SITE + cdn(m.group(0), 1600)) if has_local(m.group(0)) else m.group(0), content)
     if BASE:  # preview build: prefix root-relative URLs and keep it out of Google
-        content = content.replace('="/', '="' + BASE + '/').replace(', /assets/', ', ' + BASE + '/assets/')
+        content = content.replace('="/', '="' + BASE + '/').replace(', /assets/', ', ' + BASE + '/assets/').replace('url(/assets/', 'url(' + BASE + '/assets/')
         content = content.replace('content="index, follow, max-image-preview:large"', 'content="noindex, nofollow"')
     open(f, 'w', encoding='utf-8').write(content)
 
@@ -313,7 +316,7 @@ def slugify(t):
     return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:80]
 
 
-def local_pic(url, name, widths=(480, 960, 1600)):
+def local_pic(url, name, widths=(480, 720, 960, 1600)):
     """Copy a CMS image into assets/img under an SEO name at several widths. Returns (name, widths, w, h) or None."""
     src = os.path.join(SRC, url.split('/')[-1].split('?')[0])
     if not os.path.exists(src):

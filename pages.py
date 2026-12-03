@@ -622,7 +622,7 @@ Sitemap: %s/sitemap.xml
     nf = nf.replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
     nf = nf.replace('</head>', '<script>(function(){var p=location.pathname,q=p.replace(/\\/+$/,"").replace(/\\.html$/,"").toLowerCase();if(q&&q!==p)location.replace(q+location.search+location.hash)})()</script></head>', 1)
     if B.BASE:
-        nf = nf.replace('="/', '="' + B.BASE + '/')
+        nf = nf.replace('="/', '="' + B.BASE + '/').replace('url(/assets/', 'url(' + B.BASE + '/assets/')
     open(os.path.join(root, '404.html'), 'w', encoding='utf-8').write(nf)
     for old, new in B.REDIRECTS.items():
         f = os.path.join(root, old.strip('/') + '.html')

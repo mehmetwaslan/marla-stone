@@ -591,6 +591,7 @@ def extras():
     nf = shell('/404', 'Page not found | Marla Stone London', 'This page could not be found.', '''<div class="hero short"></div><main><section class="help"><h3>Page not found</h3><p>The page you were looking for has moved or no longer exists.</p>
 <div class="cta"><a class="btn solid" href="/">Home</a><a class="btn" href="/materials">Materials</a><a class="btn" href="/projects">Projects</a></div><a class="more" href="/contact">Contact us</a></section></main>''')
     nf = nf.replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
+    nf = nf.replace('</head>', '<script>(function(){var p=location.pathname,q=p.replace(/\\/+$/,"").replace(/\\.html$/,"").toLowerCase();if(q&&q!==p)location.replace(q+location.search+location.hash)})()</script></head>', 1)
     if B.BASE:
         nf = nf.replace('="/', '="' + B.BASE + '/')
     open(os.path.join(root, '404.html'), 'w', encoding='utf-8').write(nf)

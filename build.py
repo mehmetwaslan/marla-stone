@@ -271,7 +271,7 @@ def material(m):
     main = f'''<div class="hero">{hero}
 <div class="hero-copy"><h1>{E(name)}</h1><p>{E(m['Stone Description'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/materials">Materials</a><span>&gt;</span><a href="{caturl}">{E(catname)}</a><span>&gt;</span><b>{E(name)}</b></nav>
-<p class="catline">Category: <a href="{caturl}">{E(catname)}</a></p>{stock}
+<p class="catline">Category: <a href="{caturl}">{E(catname)}</a>{subcat_links(m)}</p>{stock}
 <div class="spec">
 <section class="row first"><div class="head"><h2>Overview</h2><figure class="slab"><button type="button" aria-label="Enlarge the {E(name)} reference photo">{slab}</button><figcaption><b>{E(name)}</b>Reference photo. Colour and veining vary from block to block; slabs are sourced to order.</figcaption></figure></div><div class="body">{overview}</div></section>
 <section class="row"><div class="head"><h2>Specification</h2></div><div class="body"><dl class="facts">{spec}</dl></div></section>
@@ -516,6 +516,21 @@ def guide(g):
 # ---------------------------------------------------------------- material categories
 CAT_ROWS = load('materials.csv')
 MAIN_CATS = ['marble', 'granite', 'quartzite', 'travertine', 'limestone', 'onyx', 'semi-precious', 'speciality', 'quartz']
+
+
+_SUB = {}
+
+
+def subcat_links(m):
+    """Links from a stone to the colour / origin sub-categories that list it (white marble, Italian marble ...)."""
+    if not _SUB:
+        for c in CATS.values():
+            if c['Slug'] in MAIN_CATS or c['Page Colour'].strip() in ('', 'No list', 'No restriction'):
+                continue
+            for x in cat_materials(c):
+                _SUB.setdefault(x['Slug'], []).append(c)
+        _SUB['_'] = []
+    return ''.join(' <span>·</span> <a href="/materials/%s">%s</a>' % (c['Slug'], E((c.get('Title') or c['Slug'].replace('-', ' ')).title())) for c in _SUB.get(m['Slug'], []))
 
 
 def cat_materials(c):

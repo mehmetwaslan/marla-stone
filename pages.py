@@ -174,7 +174,10 @@ def stock_index():
 
 # ---------------------------------------------------------------- index pages
 def catcard(c):
-    return otile('/materials/' + c['Slug'], picture(c['Image'], 'category-' + c['Slug'], c['Hero Image Alt Text'] or c['Image:alt'] or c['Title'], '(max-width:820px) 92vw, 440px'),
+    tile = c['Material Page Pics'].strip()
+    img = picture(tile, 'category-' + c['Slug'] + '-feature', c['Material Page Pics:alt'] or c['Image Caption Title'] or c['Title'], '(max-width:820px) 92vw, 440px') if tile else \
+        picture(c['Image'], 'category-' + c['Slug'], c['Hero Image Alt Text'] or c['Image:alt'] or c['Title'], '(max-width:820px) 92vw, 440px')
+    return otile('/materials/' + c['Slug'], img,
                  E(c['Title'].title()), c['Short Desc'])
 
 
@@ -191,7 +194,7 @@ def materials_index():
     main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'Natural Stone Materials London', 'Marla Stone supplies, selects, fabricates and installs marble, travertine, limestone, onyx, quartzite, granite and quartz for London interiors, kitchens, bathrooms, furniture and exterior stone projects.')}
 <main>{crumbs(('Materials', path))}
 <a class="stock" href="/in-stock"><i></i>Slabs in UK stock now. <u>View the slabs</u></a>
-{section('Natural stone materials for interiors &amp; exteriors', 'Explore marble, travertine, limestone, onyx, quartzite, granite and quartz for London kitchens, bathrooms, furniture, interiors and exterior stone projects. Marla Stone supports material selection from first direction to slab viewing, fabrication and installation.', ''.join(catcard(c) for c in mains), 'pgrid tiles')}
+{section('Natural stone materials for interiors &amp; exteriors', 'Explore marble, travertine, limestone, onyx, quartzite, granite and quartz for London kitchens, bathrooms, furniture, interiors and exterior stone projects. Marla Stone supports material selection from first direction to slab viewing, fabrication and installation.', ''.join(catcard(c) for c in mains), 'pgrid tiles sq mat')}
 <section class="browse"><h2>Browse by colour and origin</h2>{groups}</section>
 {help_box('Need help choosing the right material?', 'Share your drawings, reference images or material direction and we can advise on slabs, finishes, book-matching, suitability and fabrication details for your London project.', ('/all-materials', 'Browse all 400+ materials'))}</main>'''
     coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + path,
@@ -243,19 +246,28 @@ def projects_index():
     return path
 
 
+SERV_ORDER = ['natural-stone-export', 'natural-stone-interior-design-london', 'marble-stone-installation-london', 'natural-stone-worktops-london', 'bathroom-stone-projects-london', 'bespoke-stone-furniture-london', 'commercial-hospitality-stone-london', 'architects-designers-london', 'garden-paving-exterior-stone-london', 'stone-care-maintenance-london', 'natural-stone-consultation-london', 'stone-fabrication-london']
+
+
 def services_index():
     path = '/services'
     title = 'Stone Supply, Fabrication & Installation London | Marla Stone'
     desc = 'Stone services across London: slab sourcing and selection, cut-to-size fabrication in our own workshop, and specialist installation of worktops, bathrooms, staircases, flooring and bespoke stonework.'
-    steps = [('1. Material direction', 'We help compare <a href="/materials/marble">marble</a>, <a href="/materials/quartzite">quartzite</a>, <a href="/materials/travertine">travertine</a>, <a href="/materials/limestone">limestone</a>, <a href="/materials/onyx">onyx</a>, <a href="/materials/granite">granite</a> and <a href="/materials/quartz">quartz</a> based on the room, use, finish and design intent.'),
-             ('2. Fabrication detail', 'We plan slab size, veining, edge profiles, joints, mitred details, book-matching and how the stone works with joinery, lighting and surrounding materials.'),
-             ('3. Specialist installation', 'We coordinate fabrication and installation so the finished stonework feels integrated, considered and suitable for the space.')]
-    main = f'''{hero('WnMZyE6v5EpaCaGqJB28qh1xyI.webp', 'arabescato-marble-bathroom-vanity-london', 'Arabescato marble bathroom vanity with integrated stone basin and freestanding bath in a London interior.', 'Natural Stone Services in London', 'Slab sourcing, cut-to-size fabrication in our own workshop and specialist installation.')}
+    steps = [('1. Material Direction', 'We help compare <a href="/materials/marble">marble</a>, <a href="/materials/quartzite">quartzite</a>, <a href="/materials/travertine">travertine</a>, <a href="/materials/limestone">limestone</a>, <a href="/materials/onyx">onyx</a>, <a href="/materials/granite">granite</a> and <a href="/materials/quartz">quartz</a> based on the room, use, finish and design intent.',
+              'z3X49JNVL12HXcXnFQ3CZPJhJoQ.webp', 'rosso-levanto-marble-bathroom-concept', 'Rosso Levanto marble bathroom concept with burgundy stone walls, vanity surfaces and shower detailing.', 'v3XDFzbtLMQknF5Xf28z60q2JA.webp', 'rosso-levanto-marble-swatch'),
+             ('2. Fabrication Detail', 'We plan slab size, veining, edge profiles, joints, mitred details, book-matching and how the stone works with joinery, lighting and surrounding materials.',
+              'Re2Wy18tCQmhbWWmthapsx91AM.webp', 'deep-green-marble-kitchen-concept', 'Deep Green marble kitchen concept with dark green stone island, worktops and bespoke interior detailing.', '4G7ehNKhVHuncDZwVOpNu8BKQ.jpg', 'deep-green-diabase-polished-surface'),
+             ('3. Specialist Installation', 'We coordinate fabrication and installation so the finished stonework feels integrated, considered and suitable for the space.',
+              '06fq3H77SAFSerxGlkAJ3UJCM.webp', 'burdur-beige-marble-staircase-concept', 'Burdur Beige marble staircase concept with soft beige stone steps, flooring and entrance hall detailing.', 'Vj12xA7KPd1usMMDVC1EFVZgY.webp', 'agora-beige-marble-sample')]
+    tiles = ''.join(otile('/services/' + x['Slug'], picture(x['Image'], 'service-' + x['Slug'], x['Image:alt'] or x['Title'], '(max-width:820px) 92vw, 610px'), E(x['H1'] or x['Title'])) for x in sorted(B.SERV, key=lambda x: SERV_ORDER.index(x['Slug']) if x['Slug'] in SERV_ORDER else 99))
+    scards = ''.join('<figure><span>%s%s</span><figcaption><b>%s</b><p>%s</p></figcaption></figure>' % (
+        pic(f, n, a, '(max-width:820px) 92vw, 440px'), pic(sf, sn, '', '70px', cls='sw'), t, d) for t, d, f, n, a, sf, sn in steps)
+    main = f"""{hero('WnMZyE6v5EpaCaGqJB28qh1xyI.webp', 'arabescato-marble-bathroom-vanity-london', 'Arabescato marble bathroom vanity with integrated stone basin and freestanding bath in a London interior.', 'Natural Stone Services in London', 'Slab sourcing, cut-to-size fabrication in our own workshop and specialist installation.')}
 <main>{crumbs(('Services', path))}
-{section('Stone services for interiors and outdoor spaces', 'Marla Stone supplies, selects, fabricates and installs natural stone for London homes and residential projects. Each service is built around the same approach: specific material knowledge, careful detailing and specialist installation.', ''.join(otile('/services/' + x['Slug'], picture(x['Image'], 'service-' + x['Slug'], x['Image:alt'] or x['Title'], '(max-width:820px) 92vw, 440px'), E(x['Title']), x['Short Description']) for x in B.SERV), 'pgrid tiles')}
-<div class="spec"><section class="row first"><div class="head"><h2>How a stone project runs</h2></div><div class="body">{''.join('<h3>%s</h3><p>%s</p>' % s for s in steps)}</div></section>
-{row('Stone services in London projects', '<p>See how material selection, fabrication and installation come together across residential and commercial stonework in our <a href="/projects">project portfolio</a>, from <a href="/projects/residential">private residences</a> to <a href="/projects/hotels-hospitality">hotels</a> and <a href="/projects/spa-wellness">spas</a>. Our <a href="/guides">natural stone guides</a> cover the practical questions that come up along the way.</p>')}</div>
-{help_box('Discuss your stone project', 'Share your drawings, material direction or project brief with Marla Stone. We can advise on suitable stone, slab selection, fabrication details and specialist installation for your London project.', ('/projects', 'View our projects'))}</main>'''
+{section('Stone services for interiors and outdoor spaces', 'Marla Stone supplies, selects, fabricates and installs natural stone for London homes and residential projects. Our services cover stone-led interior design, kitchen worktops, bathroom stone projects, bespoke stone furniture, slab selection, consultation and exterior stonework. Each service is built around the same approach: specific material knowledge, careful detailing and specialist installation.', tiles, 'pgrid tiles two')}
+<section class="sv-mid"><h2>Stone services in London projects</h2><p>See how material selection, fabrication and installation come together across residential and commercial stonework in our <a href="/projects">project portfolio</a>, from <a href="/projects/residential">private residences</a> to <a href="/projects/hotels-hospitality">hotels</a> and <a href="/projects/spa-wellness">spas</a>. Our <a href="/guides">natural stone guides</a> cover the practical questions along the way.</p></section>
+<section class="sv-steps">{scards}</section>
+{help_box('Discuss your stone project', 'Share your drawings, material direction or project brief with Marla Stone. We can advise on suitable stone, slab selection, fabrication details and specialist installation for your London project.', ('/projects', 'View our projects'))}</main>"""
     coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + path,
             "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x['Title'], "url": SITE + '/services/' + x['Slug']} for i, x in enumerate(B.SERV)]}}
     write(path, shell(path, title, desc, main, cur='/services', og_image=pic_url(FR + 'WnMZyE6v5EpaCaGqJB28qh1xyI.webp', 'arabescato-marble-bathroom-vanity-london'), ld=[crumb_ld(('Services', path)), coll]))

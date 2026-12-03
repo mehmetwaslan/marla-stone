@@ -404,3 +404,12 @@ p.stock.static{cursor:default}
 details.toc{margin:0 0 30px;padding:0;background:none;border-top:1px solid #ddd5c8;border-bottom:1px solid #ddd5c8}details.toc summary{padding:13px 0;cursor:pointer;list-style:none;font:540 12.5px/18px Inter,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#664d3e}
 details.toc summary::-webkit-details-marker{display:none}details.toc summary:after{content:"+";float:right;font-size:17px}details.toc[open] summary:after{content:"–"}details.toc ol{padding:0 0 16px 20px;columns:2;column-gap:40px}
 @media(max-width:820px){details.toc ol{columns:1}.prose.gd h2{font-size:21px;line-height:28px}}
+/* photo tiles: light overall dimming plus the bottom fade; arrow appears on hover (as on the live site) */
+.otile:after,.hm-tile:after{background:linear-gradient(rgba(0,0,0,.16) 0%,rgba(0,0,0,.16) 38%,rgba(0,0,0,.72) 100%)}
+.centred .otile:after{background:rgba(24,20,16,.38)}
+.otile span:after,.hm-tile h3:after{content:"→";position:absolute;z-index:3;right:0;font:300 34px/1 Figtree,sans-serif;color:#fff;opacity:0;transform:translateX(-8px);transition:.35s}
+.otile{--h:100%}.otile span{pointer-events:none}
+.otile>span:after{position:fixed;display:none}
+.otile:hover .arr,.hm-tile:hover .arr{opacity:1;transform:none}
+.otile .arr,.hm-tile .arr{position:absolute;z-index:3;right:30px;top:26px;font:300 34px/1 Figtree,sans-serif;color:#fff;opacity:0;transform:translateX(-8px);transition:.35s}
+.hm-tile h3:after{display:none}.centred .otile .arr{display:none}

@@ -59,7 +59,7 @@ def faq(title, qa):
 
 
 def otile(url, img, title, text='', tag=''):
-    return '<a class="otile" href="%s">%s%s<span><b>%s</b>%s</span></a>' % (url, img, '<small>%s</small>' % E(tag) if tag else '', title, '<i>%s</i>' % E(text) if text else '')
+    return '<a class="otile" href="%s">%s%s<em class="arr" aria-hidden="true">→</em><span><b>%s</b>%s</span></a>' % (url, img, '<small>%s</small>' % E(tag) if tag else '', title, '<i>%s</i>' % E(text) if text else '')
 
 
 

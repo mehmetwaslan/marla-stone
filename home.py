@@ -20,7 +20,7 @@ def build(P):
         return B.pcard(B.PROJ[slug])
 
     def tile(url, fid, name, alt, label, cls=''):
-        return '<a class="hm-tile %s" href="%s">%s<h3>%s</h3></a>' % (cls, url, pic(fid, name, alt, '(max-width:820px) 92vw, 544px'), label)
+        return '<a class="hm-tile %s" href="%s">%s<em class="arr" aria-hidden="true">→</em><h3>%s</h3></a>' % (cls, url, pic(fid, name, alt, '(max-width:820px) 92vw, 544px'), label)
 
     feat = ['regents-crescent', 'private-residence-dormans-park', 'private-residence-totteridge', 'victoria-road-kensington', 'peninsula-hotel', 'timothy-oulton-surfaces-showroom']
     steps = [('01.', 'Consultation', 'We understand your project, space, style and budget before recommending the right stone direction.'),
@@ -31,7 +31,7 @@ def build(P):
     guides = [('marble-kitchen-worktops-london', '14ZHll3Fdq2TCF2hiuQeQz7vH0o.webp', 'Kitchens', 'Marble Kitchen Worktops — Living With Real Marble in a London Kitchen', 'Alpin Green marble kitchen island concept with veined green stone worktop and bespoke interior detailing.'),
               ('stone-cladding-interior-exterior-london', 'B64cVxLu1E1qMhFwCCx7YeDALbM.webp', 'Cladding', 'Stone Cladding — Natural Stone Walls for Interiors and Facades', 'Drawing room interior with Bianco Lasa Vena Oro wall cladding, Dark Emperador marble fireplace and Alpin Green marble console.'),
               ('bespoke-stone-furniture-integrated-sinks-london', 'L8JHzfeNwfoUkIZuqD5CN1yltc.webp', 'Bespoke', 'Bespoke Stone Furniture and Integrated Sinks — Crafted Stone Details for London Interiors', 'Burdur Beige marble powder room vanity with integrated basin in a London home.')]
-    gt = ''.join('<a class="hm-tile hm-guide" href="/guides/%s">%s<small>%s</small><h3>%s</h3></a>' % (s, B.picture(gby[s]['Image'], 'guide-' + s, a, '(max-width:820px) 92vw, 400px') if s in gby else pic(f, 'guide-' + s, a), c, t)
+    gt = ''.join('<a class="hm-tile hm-guide" href="/guides/%s">%s<small>%s</small><em class="arr" aria-hidden="true">→</em><h3>%s</h3></a>' % (s, B.picture(gby[s]['Image'], 'guide-' + s, a, '(max-width:820px) 92vw, 400px') if s in gby else pic(f, 'guide-' + s, a), c, t)
                  for s, f, c, t, a in guides)
     SL = [('2SolvVCvJ8ZWbsJFNppto0tdJDI.webp', 'tundra-grey-marble-staircase-regents-crescent', "Tundra Grey marble staircase, Regent's Crescent, Marylebone, London"),
           ('06fq3H77SAFSerxGlkAJ3UJCM.webp', 'crema-marfil-marble-staircase-entrance-hall', 'Crema Marfil marble staircase and flooring in a London entrance hall'),

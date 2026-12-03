@@ -506,3 +506,6 @@ dialog#sent h2{margin:22px 0 12px;font:500 30px/36px "Cormorant Garamond",Georgi
 dialog#sent button{margin-top:26px;height:48px;padding:0 44px;border:0;background:#664d3e;font:400 13px/1 Jost,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#f7f5f0;cursor:pointer}
 /* gallery cards with the white strip under each photo, as on live */
 .gallery.sh button{padding-bottom:50px}.gallery.sh{max-width:1160px}
+/* phone: a long hero line must never be cut off – the hero grows with its text */
+@media(max-width:820px){.hero:not(.short){height:auto!important;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end}.hero.tall:not(.short){min-height:480px}.hero.tall.cat{min-height:520px}.hero.cover.ab-hero{min-height:420px}
+.hero:not(.short) .hero-copy{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important;transform:none!important;margin:0 20px;padding:118px 0 44px}}

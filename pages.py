@@ -94,7 +94,7 @@ LOTS = {
         h1='Rosso Levanto Red Marble Slabs in Stock', name='Rosso Levanto Red Marble',
         title='Rosso Levanto Red Marble Slabs in Stock London, 20 mm Polished | Marla Stone',
         desc='Rosso Levanto red marble slabs in UK stock: 8 polished slabs, 20 mm, 2520 × 1570 mm (31.65 m²). Deep burgundy marble with white veining. View them at Great Amwell; cut and installed in London.',
-        photos=[('ZSVwgqg503jmKqob5bpohSgnU.jpg', 'Rosso Levanto red marble slab, 2520 x 1570 mm, 20 mm polished, burgundy marble with white veining, in UK stock')],
+        photos=[('ZSVwgqg503jmKqob5bpohSgnU.jpg', 'Full Rosso Levanto red marble slab, 2520 x 1570 mm, 20 mm polished, burgundy marble with white veining, in UK stock at Great Amwell')],
         bundles=[('Lot of 8', '2520 × 1570 mm')],
         text=['Eight polished Rosso Levanto slabs are held in stock at our Great Amwell workshop in Hertfordshire. Each slab measures 2520 × 1570 mm at 20 mm thick, 31.65 m² in total, from one lot, so a kitchen island and splashback, a vanity run, a bar fascia or a feature floor border can be cut from matching material.',
               'Rosso Levanto has a deep cherry red to burgundy ground broken by a dense network of sharp white and pale green veins. No two slabs look the same, so we recommend seeing these slabs before you decide. Book a visit to Great Amwell and we will show you the full lot. As a red marble with burgundy depth, these slabs suit statement bathrooms, fireplaces, bar fronts and feature walls.',

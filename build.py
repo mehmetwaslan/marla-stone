@@ -141,15 +141,7 @@ def cdn(url, w, h=None):
 
 
 def project_cards(html_links):
-    out = ''
-    for slug in re.findall(r'href="/project/([^"]+)"', html_links):
-        p = PROJ.get(slug)
-        if not p:
-            continue
-        im = p['Hero Image'] or p['Image']
-        out += '<a class="card pcard" href="/project/%s"><img src="%s" srcset="%s 480w, %s 800w" sizes="(max-width:820px) 46vw, 320px" alt="%s" width="800" height="560" loading="lazy" decoding="async"><b>%s</b><small>%s</small></a>' % (
-            slug, cdn(im, 800, 560), cdn(im, 480, 336), cdn(im, 800, 560), E(p['Hero Image Alt Text'] or p['Alt Text'] or p['Project Name']), E(p['Project Name']), E(p['Location']))
-    return out
+    return ''.join(pcard(PROJ[slug]) for slug in re.findall(r'href="/project/([^"]+)"', html_links) if slug in PROJ)
 
 
 # phrase -> service page; first match per service is linked, text inside existing links is left alone
@@ -255,7 +247,7 @@ def material(m):
                "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": imgurl, "url": imgurl, "caption": m['Main Image:alt'] or name,
                                       "width": p[2] if p else None, "height": p[3] if p else None,
                                       "creditText": "Marla Stone London", "creator": {"@type": "Organization", "name": "Marla Stone London"}}}
-    ld = [m['MaterialSchemaJSON'], page_ld]
+    ld = [fix_ld(m['MaterialSchemaJSON'], 'material-' + slug + '-ld', imgurl), page_ld]
     write(path, shell(path, m['SEO Title'], m['SEO Description'], main, cur='/materials', og_image=imgurl, ld=ld))
     return path
 
@@ -463,6 +455,30 @@ for v in GAL.values():
 PCATS = {c['Slug']: c for c in load('project-categories.csv')}
 
 
+def fr(*vals):
+    """First Framer-hosted URL among the given CMS values."""
+    for v in vals:
+        m = re.search(r'https://framerusercontent\.com/images/[A-Za-z0-9]+\.[a-z]+', v or '')
+        if m:
+            return m.group(0)
+    return ''
+
+
+def proj_hero(p):
+    """(url, is_local) for a project's cover: Cloudinary when the CMS has it, otherwise the local copy."""
+    u = p['Hero Image'] or p['Image']
+    if 'res.cloudinary.com' in u:
+        return u
+    return fr(p['Hero Image Link'], p['Image Link'], p['Social Image']) or u
+
+
+def pimg(url, name, alt, sizes, w, h, eager=False):
+    if 'res.cloudinary.com' in url:
+        return '<img src="%s" srcset="%s 480w, %s %dw" sizes="%s" alt="%s" width="%d" height="%d"%s>' % (
+            cdn(url, w, h), cdn(url, 480, round(480 * h / w)), cdn(url, w, h), w, sizes, E(alt), w, h, ' fetchpriority="high"' if eager else ' loading="lazy" decoding="async"')
+    return picture(url, name, alt, sizes, eager=eager)
+
+
 def similar_projects(p, n=3):
     """Other visible projects ranked by shared type, shared stones and same city."""
     stones = {x.strip().lower() for x in p['Materials'].split(';') if x.strip()}
@@ -477,16 +493,22 @@ def similar_projects(p, n=3):
 
 
 def pcard(q):
-    im = q['Hero Image'] or q['Image']
-    return '<a class="card pcard" href="/project/%s"><img src="%s" srcset="%s 480w, %s 800w" sizes="(max-width:820px) 92vw, 440px" alt="%s" width="800" height="560" loading="lazy" decoding="async"><b>%s</b><small>%s</small></a>' % (
-        q['Slug'], cdn(im, 800, 560), cdn(im, 480, 336), cdn(im, 800, 560), E(q['Hero Image Alt Text'] or q['Alt Text'] or q['Project Name']), E(q['Project Name'] or q['Title']), E(' · '.join(x for x in (q['Location'], q['Project Type']) if x)))
+    return '<a class="card pcard" href="/project/%s">%s<b>%s</b><small>%s</small></a>' % (
+        q['Slug'], pimg(proj_hero(q), 'project-' + q['Slug'], q['Hero Image Alt Text'] or q['Alt Text'] or q['Project Name'], '(max-width:820px) 92vw, 440px', 800, 560),
+        E(q['Project Name'] or q['Title']), E(' · '.join(x for x in (q['Location'], q['Project Type']) if x)))
 
 
 def project(p):
     slug, name = p['Slug'], p['Project Name'] or p['Title']
     path = '/project/' + slug
-    hero = p['Hero Image'] or p['Image']
-    halt = E(p['Hero Image Alt Text'] or p['Alt Text'] or name)
+    hero = proj_hero(p)
+    halt = p['Hero Image Alt Text'] or p['Alt Text'] or name
+    if 'res.cloudinary.com' in hero:
+        hero_tag = '<img src="%s" srcset="%s 800w, %s 1400w, %s 1920w" sizes="100vw" alt="%s" width="1920" height="1080" fetchpriority="high">' % (cdn(hero, 1920), cdn(hero, 800), cdn(hero, 1400), cdn(hero, 1920), E(halt))
+        og = cdn(hero, 1200, 630)
+    else:
+        hero_tag = picture(hero, 'project-' + slug, halt, '100vw', eager=True)
+        og = pic_url(hero, 'project-' + slug)
     cslug = p['Project Type Slug'] or p['Project Category']
     cname = p['Project Type'] or cslug.title()
     used = set()
@@ -506,10 +528,17 @@ def project(p):
     gal = ''
     for g in GAL.get(slug, []):
         alt = E(g['Alt Text'] or g['Caption'] or name)
-        gal += ('<button type="button" data-full="%s" aria-label="Enlarge photo"><img src="%s" srcset="%s 480w, %s 900w" sizes="(max-width:820px) 46vw, 360px" alt="%s" width="900" height="812" loading="lazy" decoding="async"></button>'
-                % (cdn(g['Image'], 1920), cdn(g['Image'], 900, 812), cdn(g['Image'], 480, 433), cdn(g['Image'], 900, 812), alt))
+        if 'res.cloudinary.com' in g['Image']:
+            gal += ('<button type="button" data-full="%s" aria-label="Enlarge photo"><img src="%s" srcset="%s 480w, %s 900w" sizes="(max-width:820px) 46vw, 360px" alt="%s" width="900" height="812" loading="lazy" decoding="async"></button>'
+                    % (cdn(g['Image'], 1920), cdn(g['Image'], 900, 812), cdn(g['Image'], 480, 433), cdn(g['Image'], 900, 812), alt))
+        else:
+            gname = slugify((g['Image File Name'] or g['Slug']).rsplit('.', 1)[0])
+            fu = fr(g['Cloudinary URL'], g['Image Link 1'], g['Image Link 2'])
+            lp = local_pic(fu, gname) if fu else None
+            if lp:
+                gal += '<button type="button" data-full="/assets/img/%s-%d.webp" aria-label="Enlarge photo">%s</button>' % (lp[0], lp[1][-1], picture(fu, gname, g['Alt Text'] or g['Caption'] or name, '(max-width:820px) 46vw, 360px'))
     wa = '%s?text=%s' % (WA, E('Hello, I would like to discuss a project like ' + name + '.').replace(' ', '%20'))
-    main = f'''<div class="hero tall"><img src="{cdn(hero, 1920)}" srcset="{cdn(hero, 800)} 800w, {cdn(hero, 1400)} 1400w, {cdn(hero, 1920)} 1920w" sizes="100vw" alt="{halt}" width="1920" height="1080" fetchpriority="high">
+    main = f'''<div class="hero tall">{hero_tag}
 <div class="hero-copy"><h1>{E(name)}</h1><p>{E(p['Hero Subtitle'] or p['Short Description'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/projects">Projects</a><span>&gt;</span><a href="/projects/{cslug}">{E(cname)}</a><span>&gt;</span><b>{E(name)}</b></nav>
 <div class="spec">
@@ -523,7 +552,7 @@ def project(p):
 <div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
 <a class="more" href="/projects/{cslug}">More {E(cname.lower())} projects</a></section></main>
 <dialog id="lb"><button type="button" aria-label="Close">×</button><img alt=""></dialog>'''
-    write(path, shell(path, p['SEO Title'], p['SEO Description'], main, cur='/projects', og_image=cdn(hero, 1200, 630), ld=[p['ProjectSchemaJSON']]))
+    write(path, shell(path, p['SEO Title'], p['SEO Description'], main, cur='/projects', og_image=og, ld=[fix_ld(p['ProjectSchemaJSON'], 'project-' + slug + '-ld', og)]))
     return path
 
 

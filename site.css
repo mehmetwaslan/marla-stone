@@ -389,3 +389,18 @@ p.stock.static{cursor:default}
 /* gallery photos: the same soft shadow as the cards */
 .gallery.sh{gap:26px 22px;padding-bottom:26px}.gallery.sh button{background:#fff;overflow:visible;box-shadow:0 18px 40px -28px rgba(60,50,35,.5);border-radius:2px}.gallery.sh button img{display:block;border-radius:2px}.gallery.sh button:hover img{transform:none}.gallery.sh button{transition:transform .3s}.gallery.sh button:hover{transform:translateY(-3px)}
 .lot-main{box-shadow:0 18px 40px -28px rgba(60,50,35,.5)}
+
+/* guides index, as on the live page: square tiles, 1240 wide, small chip, sentence-case title */
+.tiles.sq{max-width:1320px;margin-left:auto;margin-right:auto}.tiles.sq .otile{aspect-ratio:1}.tiles.sq .otile b{font:500 22px/33px Figtree,sans-serif;letter-spacing:-.44px;text-transform:none}
+.tiles.sq .otile span{left:30px;right:30px;bottom:30px}.tiles.sq .otile small{left:30px;top:30px;padding:5px 10px;border-radius:5px;background:rgba(40,34,28,.55);font:400 11px/15.4px Figtree,sans-serif;letter-spacing:.11px;text-transform:none}
+.tiles.sq .rel-head h2{max-width:300px}
+
+/* tiles darken on hover, as on the live site */
+.otile:before,.hm-tile:before{content:"";position:absolute;z-index:1;inset:0;background:rgba(0,0,0,.34);opacity:0;transition:opacity .35s}.otile:hover:before,.hm-tile:hover:before,.otile:focus-visible:before,.hm-tile:focus-visible:before{opacity:1}
+.otile span,.otile small,.hm-tile h3,.hm-tile small{z-index:3}.otile:after,.hm-tile:after{z-index:2}
+/* guide articles: live typography (wide single column, light headings) */
+.article-wrap.one.gd{max-width:930px}.prose.gd{font-size:16px;line-height:27px;color:#222}.prose.gd h2{margin:42px 0 12px;font:500 23px/31px Figtree,sans-serif;letter-spacing:-.2px;color:#000}.prose.gd h3{margin:34px 0 10px;font:500 21px/29px Figtree,sans-serif;color:#000}
+.prose.gd ul,.prose.gd ol{padding-left:20px}.prose.gd li{margin-bottom:2px}.prose.gd li::marker{font-size:11px}.prose.gd a{color:#ad9e95;text-decoration:none}.prose.gd a:hover{color:#664d3e}
+details.toc{margin:0 0 30px;padding:0;background:none;border-top:1px solid #ddd5c8;border-bottom:1px solid #ddd5c8}details.toc summary{padding:13px 0;cursor:pointer;list-style:none;font:540 12.5px/18px Inter,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#664d3e}
+details.toc summary::-webkit-details-marker{display:none}details.toc summary:after{content:"+";float:right;font-size:17px}details.toc[open] summary:after{content:"–"}details.toc ol{padding:0 0 16px 20px;columns:2;column-gap:40px}
+@media(max-width:820px){details.toc ol{columns:1}.prose.gd h2{font-size:21px;line-height:28px}}

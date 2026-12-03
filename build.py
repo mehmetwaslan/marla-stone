@@ -63,7 +63,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=32">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css?v=2"><link rel="stylesheet" href="/site.css?v=34">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -160,7 +160,7 @@ AUTOLINK = [(re.compile(r'\b(%s)\b' % p, re.I), '/services/' + u) for p, u in AU
 
 def autolink(htm, used, limit):
     """Link the first mention of each service topic in htm (max `limit` new links). `used` carries targets already linked on the page."""
-    parts = re.split(r'(<a\b.*?</a>|<[^>]+>)', htm, flags=re.S)
+    parts = re.split(r'(<a\b.*?</a>|<h[1-6][^>]*>.*?</h[1-6]>|<[^>]+>)', htm, flags=re.S)
     for m in re.findall(r'href="(/services/[^"]+)"', htm):
         used.add(m)
     n = 0
@@ -446,7 +446,7 @@ def guide(g):
             hid = slugify(re.sub(r'<[^>]+>', '', h)) or 's%d' % i
             ids.append(hid)
             body = body.replace('<h2>%s</h2>' % h, '<h2 id="%s">%s</h2>' % (hid, h), 1)
-        toc = '<nav class="toc" aria-label="Contents"><b>Contents</b><ol>%s</ol></nav>' % ''.join(
+        toc = '<details class="toc"><summary>Contents</summary><ol>%s</ol></details>' % ''.join(
             '<li><a href="#%s">%s</a></li>' % (i, re.sub(r'<[^>]+>', '', h)) for i, h in zip(ids, heads))
     same = [o for o in GUIDES if o['Slug'] != slug and o['Category etq'] == g['Category etq']]
     rest = [o for o in GUIDES if o['Slug'] != slug and o not in same]
@@ -455,7 +455,7 @@ def guide(g):
     main = f"""<div class="hero tall">{picture(g['Image'], 'guide-' + slug, g['Image:alt'] or g['Title'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(g['Title'])}</h1><p>{E(g['Subtitle'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/guides">Guides</a><span>&gt;</span><b>{E(g['Short Title'] or g['Title'])}</b></nav>
-<div class="article-wrap one"><article class="prose">{toc}{body}</article></div>
+<div class="article-wrap one gd"><article class="prose gd">{toc}{body}</article></div>
 <section class="related"><div class="rel-head"><h2>More Guides</h2></div><div class="cards three">{more}</div></section>
 <section class="help"><h3>Need help choosing the right material?</h3><p>Share your project details and our team will help you review available slabs, finishes, quantities and pricing options.</p>
 <div class="cta"><a class="btn solid" href="{WA}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
@@ -494,7 +494,7 @@ def namelinks(htm, ms, limit=8):
         base = re.sub(r'\s+(Marble|Granite|Quartzite|Travertine|Limestone|Onyx|Quartz)$', '', m['Title']).strip()
         if len(base) < 5:
             continue
-        parts = re.split(r'(<a\b.*?</a>|<[^>]+>)', htm, flags=re.S)
+        parts = re.split(r'(<a\b.*?</a>|<h[1-6][^>]*>.*?</h[1-6]>|<[^>]+>)', htm, flags=re.S)
         for i, part in enumerate(parts):
             if not part or part.startswith('<'):
                 continue

@@ -63,7 +63,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=15">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/site.css?v=17">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -227,7 +227,7 @@ def material(m):
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/materials">Materials</a><span>&gt;</span><a href="{caturl}">{E(catname)}</a><span>&gt;</span><b>{E(name)}</b></nav>
 <p class="catline">Category: <a href="{caturl}">{E(catname)}</a></p>{stock}
 <div class="spec">
-<section class="row first"><div class="head"><h2>Overview</h2><figure class="slab"><button type="button" aria-label="Enlarge the {E(name)} reference photo">{slab}</button><figcaption>{E(name)}: reference photo. Colour and veining vary from block to block; slabs are sourced to order.</figcaption></figure></div><div class="body">{overview}</div></section>
+<section class="row first"><div class="head"><h2>Overview</h2><figure class="slab"><button type="button" aria-label="Enlarge the {E(name)} reference photo">{slab}</button><figcaption><b>{E(name)}</b>Reference photo. Colour and veining vary from block to block; slabs are sourced to order.</figcaption></figure></div><div class="body">{overview}</div></section>
 <section class="row"><div class="head"><h2>Specification</h2></div><div class="body"><dl class="facts">{spec}</dl></div></section>
 {row('Applications', appl)}
 {row('Design Notes', notes)}
@@ -464,6 +464,116 @@ def guide(g):
     return path
 
 
+# ---------------------------------------------------------------- material categories
+CAT_ROWS = load('materials.csv')
+MAIN_CATS = ['marble', 'granite', 'quartzite', 'travertine', 'limestone', 'onyx', 'semi-precious', 'speciality', 'quartz']
+
+
+def cat_materials(c):
+    col = c['Page Colour'].strip()
+    if col == 'No list':
+        return []
+    ms = [m for m in MAT if m['Material Category'] == c['Category'] and m['Visible'] != 'false']
+    if col == 'Italian':
+        ms = [m for m in ms if 'ital' in (m['Origin'] + ' ' + m['Origin Raw']).lower()]
+    elif col and col != 'No restriction':
+        ms = [m for m in ms if m['Colour Filter'].strip() == col]
+    if c['Slug'] == 'emperador-marble':
+        ms += [m for m in MAT if 'emperador' in m['Title'].lower() and m not in ms]
+    return sorted(ms, key=lambda m: (int(m['Sort Order'] or 9999), m['Title']))
+
+
+def namelinks(htm, ms, limit=8):
+    """Link the first mention of each listed stone's name inside rich text to its page."""
+    n = 0
+    for m in sorted(ms, key=lambda m: -len(m['Title'])):
+        if n >= limit:
+            break
+        base = re.sub(r'\s+(Marble|Granite|Quartzite|Travertine|Limestone|Onyx|Quartz)$', '', m['Title']).strip()
+        if len(base) < 5:
+            continue
+        parts = re.split(r'(<a\b.*?</a>|<[^>]+>)', htm, flags=re.S)
+        for i, part in enumerate(parts):
+            if not part or part.startswith('<'):
+                continue
+            new, k = re.subn(r'\b(%s)\b' % re.escape(base), r'<a href="/material/%s">\1</a>' % m['Slug'], part, count=1)
+            if k:
+                parts[i] = new
+                n += 1
+                break
+        htm = ''.join(parts)
+    return htm
+
+
+def mcard(m):
+    return '<a class="card" href="/material/%s">%s<b>%s</b></a>' % (m['Slug'], imgtag(m, '(max-width:820px) 46vw, 320px'), E(m['Title']))
+
+
+def faq_blocks(htm):
+    """h2 title + h3 question/answer rich text -> (title, details html, FAQPage json-ld)."""
+    htm = clean_rich(htm)
+    t = re.search(r'<h2>(.*?)</h2>', htm, flags=re.S)
+    title = re.sub(r'<[^>]+>', '', t.group(1)) if t else ''
+    htm = re.sub(r'<h2>.*?</h2>', '', htm, count=1, flags=re.S)
+    parts = re.split(r'<h3>(.*?)</h3>', htm, flags=re.S)
+    items, qa = [], []
+    for i in range(1, len(parts) - 1, 2):
+        q, a = re.sub(r'<[^>]+>', '', parts[i]).strip(), parts[i + 1].strip()
+        if q and a:
+            items.append('<details><summary>%s</summary><div>%s</div></details>' % (E(html.unescape(q)), a))
+            qa.append({"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r'<[^>]+>', ' ', a)).strip()}})
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa} if qa else None
+    return title, ''.join(items), ld
+
+
+def category(c):
+    slug = c['Slug']
+    path = '/materials/' + slug
+    main_slug = c['Category']
+    is_main = slug == main_slug
+    ms = cat_materials(c)
+    label = c['Category Link Label'] or main_slug.title()
+    intro = linkcats(autolink(clean_rich(c['SEO Intro Rich Text']) or '<p>%s</p>' % E(c['SEO Intro Text']), {path}, 4), {path}, 3)
+    intro = namelinks(intro, ms)
+    best = namelinks(autolink('<p>%s</p>' % E(c['Where Works Best Answer']), set(), 3), ms, 4) if c['Where Works Best Answer'].strip() else ''
+    ftitle, faq, faq_ld = faq_blocks(c['FAQ'])
+    subs = [o for o in CAT_ROWS if o['Category'] == main_slug and o['Slug'] != main_slug and o['Slug'] != slug]
+    sub_html = ''
+    if subs or not is_main:
+        links = ([] if is_main else ['<a href="/materials/%s">All %s</a>' % (main_slug, E(label.lower()))]) + ['<a href="/materials/%s">%s</a>' % (o['Slug'], E(o['Title'].title())) for o in subs]
+        sub_html = '<nav class="subcats" aria-label="%s by colour and type"><b>Browse %s</b>%s</nav>' % (E(label), E(label.lower()), ''.join(links))
+    fig = ''
+    if c['Material Page Pics'].strip():
+        fig = '<figure class="catfig">%s<figcaption><b>%s</b>%s</figcaption></figure>' % (
+            picture(c['Material Page Pics'], 'category-' + slug + '-feature', c['Material Page Pics:alt'] or c['Image Caption Title'], '(max-width:820px) 92vw, 500px'), E(c['Image Caption Title']), E(c['Image Caption']))
+    grid = ''
+    if ms:
+        grid = '<section class="related catgrid"><div class="rel-head"><h2>%s</h2><div class="rel-text"><p>%s</p></div></div><div class="cards">%s</div></section>' % (
+            E(c['Stock Section Title'] or label + ' Materials'), E(c['Stock Section Description']), ''.join(mcard(m) for m in ms))
+    crumb = '<a href="/materials/%s">%s</a><span>&gt;</span>' % (main_slug, E(label)) if not is_main else ''
+    main = f"""<div class="hero tall">{picture(c['Image'], 'category-' + slug, c['Hero Image Alt Text'] or c['Image:alt'] or c['H1'], '100vw', eager=True)}
+<div class="hero-copy"><h1>{E(c['H1'] or c['Title'].title())}</h1><p>{E(c['Hero Subtitle'])}</p></div></div>
+<main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/materials">Materials</a><span>&gt;</span>{crumb}<b>{E(c['Title'].title())}</b></nav>
+{sub_html}
+<div class="spec"><section class="row first"><div class="head"><h2>{E(c['SEO Intro Title'] or 'About ' + c['Title'].title())}</h2>{fig}</div><div class="body">{intro}</div></section>
+{row(E(c['Where Works Best']), best)}</div>
+{grid}
+{('<section class="faq"><h2>%s</h2>%s</section>' % (E(ftitle or c['Title'].title() + ' FAQs'), faq)) if faq else ''}
+<section class="help"><h3>{E(c['Bottom CTA Title'] or 'Need help choosing the right material?')}</h3><p>{E(c['Bottom CTA Text'])}</p>
+<div class="cta"><a class="btn solid" href="{WA}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
+<a class="more" href="/all-materials">Browse all materials</a></section></main>"""
+    items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Materials", "item": SITE + "/materials"}]
+    if not is_main:
+        items.append({"@type": "ListItem", "position": 3, "name": label, "item": SITE + "/materials/" + main_slug})
+    items.append({"@type": "ListItem", "position": len(items) + 1, "name": c['Title'].title(), "item": SITE + path})
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
+    coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": c['SEO Title'], "description": c['SEO Description'], "url": SITE + path,
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(ms), "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": m['Title'], "url": SITE + "/material/" + m['Slug']} for i, m in enumerate(ms[:60])]}} if ms else None
+    write(path, shell(path, c['SEO Title'], c['SEO Description'], main, cur='/materials', og_image=pic_url(c['Image'], 'category-' + slug), ld=[crumbs, coll, faq_ld]))
+    return path
+
+
 # ---------------------------------------------------------------- projects
 GAL = {}
 for g in load('projects-gallery.csv'):
@@ -585,5 +695,7 @@ if __name__ == '__main__':
     print(len(pp), 'project pages')
     sp = [service(x) for x in SERV if not only or x['Slug'] in only]
     print(len(sp), 'service pages')
+    cp = [category(c) for c in CAT_ROWS if not only or c['Slug'] in only]
+    print(len(cp), 'category pages')
     gp = [guide(g) for g in GUIDES if not only or g['Slug'] in only]
     print(len(gp), 'guide pages')

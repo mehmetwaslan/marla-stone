@@ -93,12 +93,12 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta name="google-site-verification" content="W4JkHV0FDdnaC_WBC4IsAW5QacCBZ6Pbl0Du-Vy7wUA"><meta name="msvalidate.01" content="E43BB87C475EFDAD4AA33E3E35DE82EB"><meta name="p:domain_verify" content="221f6b49d132baffc584d63f01ce99d8">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="preload" as="style" href="/fonts2.css?v=2" id="f2" fetchpriority="low"><noscript><link rel="stylesheet" href="/fonts2.css?v=2"></noscript><link rel="stylesheet" href="/site.css?v=51">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="preload" as="style" href="/fonts2.css?v=2" id="f2" fetchpriority="low"><noscript><link rel="stylesheet" href="/fonts2.css?v=2"></noscript><link rel="stylesheet" href="/site.css?v=52">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
 {FOOT}
-<script src="/site.js?v=9" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
+<script src="/site.js?v=10" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
 </body></html>'''
 
 

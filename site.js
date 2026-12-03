@@ -46,7 +46,7 @@ if(lm){document.querySelectorAll('.lot-thumbs button').forEach(b=>b.addEventList
 
 // home hero: two photos, arrows and a slow automatic change
 const hh=document.getElementById('hm-hero');
-if(hh){const im=[...hh.querySelectorAll(':scope>img')];let i=0,t;const ld=e=>{if(e&&e.dataset.src){e.srcset=e.dataset.srcset||'';e.src=e.dataset.src;delete e.dataset.src}};const near=()=>{ld(im[(i+1)%im.length]);ld(im[(i-1+im.length)%im.length])};addEventListener('load',()=>setTimeout(near,1500));const go=d=>{im[i].classList.remove('on');i=(i+d+im.length)%im.length;ld(im[i]);im[i].classList.add('on');near();clearInterval(t);t=setInterval(()=>go(1),7000)};
+if(hh){const im=[...hh.querySelectorAll(':scope>img,:scope>picture>img')];let i=0,t;const ph=matchMedia('(max-width:600px)').matches;const ld=e=>{if(e&&e.dataset.src){if(ph&&e.dataset.srcp){e.src=e.dataset.srcp}else{e.srcset=e.dataset.srcset||'';e.src=e.dataset.src}delete e.dataset.src}};const near=()=>{ld(im[(i+1)%im.length]);ld(im[(i-1+im.length)%im.length])};addEventListener('load',()=>setTimeout(near,1500));const go=d=>{im[i].classList.remove('on');i=(i+d+im.length)%im.length;ld(im[i]);im[i].classList.add('on');near();clearInterval(t);t=setInterval(()=>go(1),7000)};
 hh.querySelector('.hm-prev').addEventListener('click',()=>go(-1));hh.querySelector('.hm-next').addEventListener('click',()=>go(1));t=setInterval(()=>go(1),7000)}
 
 // category pages: filter the material cards by colour

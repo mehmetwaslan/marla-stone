@@ -44,6 +44,27 @@ def build(P):
     first, rest = slides.split('><img ', 1)
     rest = (' ' + rest).replace(' src="', ' data-src="').replace(' srcset="', ' data-srcset="').replace(' loading="lazy" decoding="async"', ' decoding="async"')
     slides = first + '><img' + rest
+    # phones show only the middle of these wide photos: give them an upright cut of the same photo (sharper and lighter)
+    import os
+    from PIL import Image
+    def upright(f, n):
+        out = os.path.join(B.IMG_OUT, 'home-hero-%s-p.webp' % n)
+        if not os.path.exists(out):
+            src = os.path.join(B.SRC, f)
+            if not os.path.exists(src):
+                src = src.rsplit('.', 1)[0] + '.webp'
+            im = Image.open(src).convert('RGB')
+            w = min(im.width, round(im.height * 0.62))
+            im = im.crop(((im.width - w) // 2, 0, (im.width - w) // 2 + w, im.height))
+            if im.height > 1300:
+                im = im.resize((round(im.width * 1300 / im.height), 1300), Image.LANCZOS)
+            im.save(out, 'WEBP', quality=72, method=6)
+        return '/assets/img/home-hero-%s-p.webp' % n
+    ups = [upright(f, n) for f, n, a in SL]
+    parts = slides.split('><img ')
+    parts = [parts[0]] + [' data-srcp="%s" %s' % (u, p) for u, p in zip(ups[1:], parts[1:])]
+    slides = '><img'.join(parts)
+    slides = '<picture><source media="(max-width:600px)" srcset="%s">%s</picture>' % (ups[0], slides.split('><img', 1)[0] + '>') + '<img' + slides.split('><img', 1)[1]
     main = f'''<div class="hm-hero" id="hm-hero">
 {slides}
 <button type="button" class="hm-prev" aria-label="Previous photo">‹</button><button type="button" class="hm-next" aria-label="Next photo">›</button>

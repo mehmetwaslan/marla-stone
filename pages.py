@@ -85,7 +85,7 @@ LOTS = {
         links=[('/materials/onyx', 'All onyx'), ('/guides/backlit-onyx-feature-walls-london', 'Backlit onyx guide'), ('/services/stone-fabrication-london', 'Cut to size')]),
     'deep-green-marble-block-m1439-20mm-polished': dict(
         h1='Deep Green Marble Slabs in Stock', name='Deep Green Marble',
-        title='Deep Green Marble Slabs in Stock London, 20 mm Polished | Marla Stone',
+        title='Deep Green Marble Block M1439, 97 Slabs in Stock | Marla Stone',
         desc='Green marble slabs in UK stock: Deep Green Marble (Diabase) from our own quarry, 97 polished slabs, 442 m², 20 mm, block M1439. Dark green marble with white veining. View the slabs at Great Amwell.',
         photos=[('Jgs0TCqOWvkNJIUlYT4BWG9qhI0.jpg', 'Deep Green Marble (Diabase) polished slab 2 from block M1439, 20 mm thick, in UK stock at Great Amwell'),
                 ('f1PaIibKFnbwFVWzMpS5vKMc.jpg', 'Deep Green Marble (Diabase) polished slab 3 from block M1439, 20 mm thick, in UK stock at Great Amwell'),
@@ -97,7 +97,7 @@ LOTS = {
         links=[('/our-quarry', 'Our quarry'), ('/materials/green-marble', 'All green marble'), ('/services/natural-stone-export', 'Trade supply and export')]),
     'rosso-levanto-20mm-polished': dict(
         h1='Rosso Levanto Red Marble Slabs in Stock', name='Rosso Levanto Red Marble',
-        title='Rosso Levanto Red Marble Slabs in Stock London, 20 mm Polished | Marla Stone',
+        title='Rosso Levanto Red Marble Lot, 8 Slabs in Stock | Marla Stone',
         desc='Rosso Levanto red marble slabs in UK stock: 8 polished slabs, 20 mm, 2520 × 1570 mm (31.65 m²). Deep burgundy marble with white veining. View them at Great Amwell; cut and installed in London.',
         photos=[('ZSVwgqg503jmKqob5bpohSgnU.jpg', 'Rosso Levanto red marble slab, 2520 x 1570 mm, 20 mm polished, burgundy marble with white veining, in UK stock')],
         bundles=[('Lot of 8', '2520 × 1570 mm')],
@@ -159,7 +159,7 @@ def stock_page(r):
 
 def stock_index():
     path = '/in-stock'
-    title = 'Marble Slabs for Sale in London, In Stock | Green & Red Marble | Marla Stone'
+    title = 'Marble Slabs for Sale in London | In Stock | Marla Stone'
     desc = 'Marble slabs for sale in UK stock at our Great Amwell workshop: green marble from our own quarry, Rosso Levanto red marble and green onyx. View the slabs, then we cut and install across London.'
     main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'Marble Slabs in Stock London', 'Slabs held at our Great Amwell workshop in Hertfordshire, ready to view, cut and install across London. Prices on request.')}
 <main>{crumbs(('Materials', '/materials'), ('In stock', path))}
@@ -208,7 +208,7 @@ ALL_ORDER = ['camouflage-green', 'pink-patagonia', 'cristallo-tiffany', 'pink-rh
 
 def all_materials():
     path = '/all-materials'
-    title = 'All Natural Stone Materials — Full Slab Library London | Marla Stone'
+    title = 'All Natural Stone Materials | Slab Library | Marla Stone'
     desc = 'The complete Marla Stone material library: marble, granite, travertine, limestone, onyx, quartzite, semi-precious and speciality surfaces available for London projects.'
     ms = sorted(B.MAT, key=lambda m: ALL_ORDER.index(m['Slug']) if m['Slug'] in ALL_ORDER else 9999)
     types = [(s, B.CATS[s]['Category Link Label'] or s.title()) for s in B.MAIN_CATS if any(m['Material Category'] == s for m in ms)]
@@ -322,7 +322,7 @@ GUIDE_ORDER = ['marble-kitchen-worktops-london', 'stone-cladding-interior-exteri
 
 def guides_index():
     path = '/guides'
-    title = 'Natural Stone Guides: Choosing, Installing & Care | Marla Stone'
+    title = 'Natural Stone Guides: Choosing & Care | Marla Stone'
     desc = 'Practical guides to choosing, installing and caring for natural stone in London interiors, written from workshop and site experience.'
     main = f'''{hero('H8y2dLqIdGGEfwbrjJ8tS3sto.webp', 'natural-stone-exterior-cladding-london', 'Natural stone exterior cladding on a contemporary London residence with textured limestone panels and architectural detailing.', 'Natural Stone Guides London', 'Practical guidance on selecting, designing and caring for marble, travertine and natural stone in London interiors.', cls='tall gd')}
 <main>{crumbs(('Guides', path))}
@@ -462,7 +462,7 @@ BUSINESS = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusin
 def contact():
     """Rebuilt to match the live page (centred column, underlined fields, file drop), 3 Dec 2026."""
     path = '/contact'
-    title = 'Contact Marla Stone London — Atelier Visits & Project Enquiries'
+    title = 'Contact Marla Stone London | Atelier Visits & Enquiries'
     desc = 'Get in touch about a natural stone project in London. Call 07423 290778, email info@marlastone.co.uk, or arrange a visit to our atelier to see materials in person.'
     soc = ''.join('<a href="%s" rel="noopener" aria-label="%s">%s</a>' % (u, E(l), i) for u, l, i in B._SOC)
     main = f"""<div class="hero cover ab-hero" style="--pos:49.5% 48.7%">{pic('y3LluqjtZUr0F8sq3knjF1eFonI.webp', 'rosso-levanto-marble-feature-wall-london', 'Rosso Levanto marble feature wall with a classic English sideboard, green velvet armchair, floor lamp and wood flooring for a luxury London natural stone interior', eager=True)}

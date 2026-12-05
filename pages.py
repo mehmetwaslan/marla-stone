@@ -624,6 +624,14 @@ Sitemap: %s/sitemap.xml
     if B.BASE:
         nf = nf.replace('="/', '="' + B.BASE + '/').replace('url(/assets/', 'url(' + B.BASE + '/assets/')
     open(os.path.join(root, '404.html'), 'w', encoding='utf-8').write(nf)
+    # Cloudflare Pages: real 301 redirects and cache rules (GitHub Pages ignores these files)
+    open(os.path.join(root, '_redirects'), 'w').write(''.join('%s %s 301\n' % (o, n) for o, n in B.REDIRECTS.items()))
+    open(os.path.join(root, '_headers'), 'w').write(
+        '/assets/*\n  Cache-Control: public, max-age=2592000\n'
+        '/site.css\n  Cache-Control: public, max-age=31536000, immutable\n'
+        '/site.js\n  Cache-Control: public, max-age=31536000, immutable\n'
+        '/fonts2.css\n  Cache-Control: public, max-age=31536000, immutable\n'
+        'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n')
     for old, new in B.REDIRECTS.items():
         f = os.path.join(root, old.strip('/') + '.html')
         os.makedirs(os.path.dirname(f), exist_ok=True)

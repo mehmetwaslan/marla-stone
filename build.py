@@ -612,7 +612,7 @@ CAT_TITLE = {c + '-marble': ('%s Marble | Slabs & Cut-to-Size | Marla Stone Lond
 CAT_TITLE.update({
     'emperador-marble': ('Emperador Marble | Dark & Light Emperador | Marla Stone London', 'Emperador Marble'),
     'italian-marble': ('Italian Marble | Calacatta & Carrara | Marla Stone London', 'Italian Marble'),
-    'marble-worktops': ('Marble Worktops | Made to Measure | Marla Stone London', 'Marble Worktops'),
+    'marble-worktops': ('Marble Worktops for Kitchens | Made to Measure | Marla Stone', 'Marble Worktops'),
 })
 
 

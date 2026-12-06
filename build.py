@@ -547,7 +547,11 @@ def cat_materials(c):
     if col == 'No list':
         return []
     ms = [m for m in MAT if m['Material Category'] == c['Category'] and m['Visible'] != 'false']
-    if col == 'Italian':
+    if col == 'Worktop':
+        ms = [m for m in ms if re.search(r'worktop|kitchen|island|counter', m['Applications'], re.I)]
+    elif col == 'Calacatta':
+        ms = [m for m in ms if 'calacatta' in m['Title'].lower()]
+    elif col == 'Italian':
         ms = [m for m in ms if 'ital' in (m['Origin'] + ' ' + m['Origin Raw']).lower()]
     elif col and col != 'No restriction':
         ms = [m for m in ms if m['Colour Filter'].strip() == col]
@@ -613,6 +617,7 @@ CAT_TITLE.update({
     'emperador-marble': ('Emperador Marble | Dark & Light Emperador | Marla Stone London', 'Emperador Marble'),
     'italian-marble': ('Italian Marble | Calacatta & Carrara | Marla Stone London', 'Italian Marble'),
     'marble-worktops': ('Marble Worktops for Kitchens | Made to Measure | Marla Stone', 'Marble Worktops'),
+    'calacatta-marble': ('Calacatta Marble | Oro, Viola & Classic Slabs | Marla Stone', 'Calacatta Marble'),
 })
 
 

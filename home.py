@@ -97,8 +97,8 @@ def build(P):
 <main class="hm">
 <div class="hm-band">{pic('4G7ehNKhVHuncDZwVOpNu8BKQ.jpg', 'deep-green-diabase-polished-surface', '', '100vw')}<div><h1>NATURAL STONE SUPPLIER, FABRICATOR &amp; INSTALLER IN LONDON</h1>
 <p>20+ years of stone expertise — supplied, fabricated and installed for hotels, residences and commercial interiors worldwide.</p></div></div>
-<section class="hm-feat v2"><a class="sv-all pj" href="/projects">All projects <span aria-hidden="true">→</span></a><div class="hm-h2"><h2>Featured Natural Stone Projects</h2><p>See our completed natural stone projects — bespoke marble bathrooms, kitchen worktops, feature walls and travertine flooring crafted and installed for refined homes, showrooms and commercial interiors across London and beyond.</p></div>
-<div class="hm-projs">{''.join(proj(s) for s in feat)}</div></section>
+<section class="hm-feat v2"><div class="hm-h2"><h2>Featured Natural Stone Projects</h2><p>See our completed natural stone projects — bespoke marble bathrooms, kitchen worktops, feature walls and travertine flooring crafted and installed for refined homes, showrooms and commercial interiors across London and beyond.</p></div>
+<div class="hm-projs">{''.join(proj(s) for s in feat)}</div><p class="sv-links c pjb"><a class="sv-all" href="/projects">All projects <span aria-hidden="true">→</span></a></p></section>
 <section class="hm-serv v2"><div class="sv-head"><div><h2>Bespoke Natural Stone Services</h2><p>Supply, fabrication and installation under one roof, from a single worktop to a full hotel fit-out. Planning to use marble in your project? Read our guide to <a href="/guides/specialist-natural-stone-installation-london">marble installation in London</a>.</p></div><a class="sv-all" href="/services">All services <span aria-hidden="true">→</span></a></div>
 <div class="sv-grid">{sv_html}</div></section>
 <div class="hm-green"><p>PLANNING A BESPOKE STONE PROJECT?</p><a class="hbtn" href="/contact">ENQUIRE NOW</a></div>

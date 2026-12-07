@@ -102,12 +102,11 @@ def build(P):
 <section class="hm-serv v2"><div class="sv-head"><div><h2>Bespoke Natural Stone Services</h2><p>Supply, fabrication and installation under one roof, from a single worktop to a full hotel fit-out. Planning to use marble in your project? Read our guide to <a href="/guides/specialist-natural-stone-installation-london">marble installation in London</a>.</p></div><a class="sv-all" href="/services">All services <span aria-hidden="true">→</span></a></div>
 <div class="sv-grid">{sv_html}</div></section>
 <div class="hm-green"><p>PLANNING A BESPOKE STONE PROJECT?</p><a class="hbtn" href="/contact">ENQUIRE NOW</a></div>
-<section class="hm-split"><div class="img">{pic('FupGhf1QKwyv3VfZZuUIeV5JzMY.webp', 'vein-cut-grey-onyx-backlit-feature-wall', 'Vein-cut Grey Onyx backlit feature wall with black marble basin, London powder room', '(max-width:820px) 92vw, 593px')}<a class="hbtn" href="/projects">OUR PORTFOLIO</a></div>
+<section class="hm-split"><div class="img">{pic('FupGhf1QKwyv3VfZZuUIeV5JzMY.webp', 'vein-cut-grey-onyx-backlit-feature-wall', 'Vein-cut Grey Onyx backlit feature wall with black marble basin, London powder room', '(max-width:820px) 92vw, 593px')}</div>
 <div class="txt"><p class="kick">Our approach</p><h2>From Our Own Quarry to Installation</h2>
 <p>Marla Stone London is part of Tasca Stone Group, with more than 25 years in luxury residential, hotel and commercial stonework. Stone is sourced worldwide and from our group’s own quarries in Safranbolu, cut to size at our factory in Istanbul and in our UK workshop in Great Amwell, Hertfordshire, then installed in London by our own team.</p>
 <ul><li>Own quarries since 2005: Deep Green Diabase, Grinette, Oreno Latte and Safran Rouge</li><li>182,400 m² certified annual cutting capacity in Istanbul, plus a UK workshop with bridge saw and 3-axis CNC</li><li>Installation led by our own UK team, from survey and templating to handover</li></ul>
-<a class="lnk" href="/our-quarry">Visit our quarry</a></div></section>
-<div class="hm-strip"></div>
+<p class="sv-links"><a class="sv-all" href="/our-quarry">Visit our quarry <span aria-hidden="true">→</span></a><a class="sv-all" href="/projects">Our portfolio <span aria-hidden="true">→</span></a></p></div></section>
 <section class="hm-banner b1">{pic('MpbGojx7kVH6aPMcALjxAZ4rNg.webp', 'crema-marfil-rosso-levanto-hotel-lobby-floor', 'Polished Crema Marfil marble flooring with Rosso Levanto inlay border for a hotel lobby and commercial hospitality interior in London', '100vw')}
 <div class="c"><h2>HOSPITALITY &amp;<br>COMMERCIAL SPACES</h2><p>Natural stone surfaces for hotels, offices, lobbies and shared architectural spaces.</p><a class="hbtn" href="/projects/hotels-hospitality">OUR PORTFOLIO</a></div>
 <p class="foot">Design-Led Stonework For Timeless Spaces</p></section>
@@ -117,15 +116,14 @@ def build(P):
 <a class="hbtn" href="/materials">EXPLORE MATERIALS</a></div></section>
 <section class="hm-banner b2">{pic('jHruHpg3E0bQFfdhVztmilW8yY.webp', 'crema-marfil-marble-spa-jacuzzi-cladding', 'Spa and wellness jacuzzi with bespoke cut-to-size Crema Marfil marble cladding, Rosso Verona inlay detailing and mosaic tile lining in a London interior', '100vw')}
 <div class="c"><h2>WELLNESS BATHROOMS, SPAS &amp; SAUNAS</h2><p>Create calm, design-led wellness spaces with natural stone surfaces for bathrooms, steam rooms, saunas, wet rooms and private spa areas.</p><a class="hbtn" href="/projects/spa-wellness">OUR PORTFOLIO</a></div>
-<div class="bar"><a href="/services/bathroom-stone-projects-london">{pic('Jc8mcCcfgOegtRfHkCFtxiMbg.jpg', 'rosso-levanto-marble-tile', '', '60px')}<b>Spa Bathrooms</b>Natural stone bathrooms →</a><a href="/projects/spa-wellness">{pic('Jc8mcCcfgOegtRfHkCFtxiMbg.jpg', 'rosso-levanto-marble-tile', '', '60px')}<b>Steam Rooms &amp; Wet Rooms</b>Stone surfaces for water spaces →</a><a href="/projects/spa-wellness">{pic('Jc8mcCcfgOegtRfHkCFtxiMbg.jpg', 'rosso-levanto-marble-tile', '', '60px')}<b>Saunas &amp; Wellness Areas</b>Warm materials for calm retreats →</a></div></section>
-<div class="hm-strip tight"></div>
+<div class="bar"><a href="/services/bathroom-stone-projects-london"><b>Spa Bathrooms</b>Natural stone bathrooms →</a><a href="/projects/spa-wellness"><b>Steam Rooms &amp; Wet Rooms</b>Stone surfaces for water spaces →</a><a href="/projects/spa-wellness"><b>Saunas &amp; Wellness Areas</b>Warm materials for calm retreats →</a></div></section>
 <section class="hm-proc">{pic('rCpQLw8Kgcdh1mu3lSmYVjEw2Q.webp', 'calacatta-marble-slab-cnc-cutting-workshop', 'Calacatta marble slab being cut to size with CNC stone cutting machinery in a London stone fabrication workshop', '100vw', cls='bgimg')}
 <div class="in"><div class="l"><div class="p"><h2>OUR<br>PROCESS</h2><p>A design-led path from material choice to expert installation.</p></div><a class="hbtn" href="/contact">START YOUR PROJECT</a></div>
 <div class="r">{''.join('<a href="/about-us"><span>%s</span><h3>%s</h3><p>%s</p></a>' % s for s in steps)}</div></div></section>
 <div class="hm-white"><section class="hm-stocksec"><div class="hm-h"><h2>Slabs in stock now</h2><p><a href="/in-stock">Slabs ready to view at our Great Amwell workshop. Open a card for the full slab photos, sizes and quantity, or see all stock →</a></p></div>
 <div class="hm-lots">{''.join(lot(r) for r in STOCK)}</div></section></div>
-<section class="hm-guides"><p class="hm-btnrow"><a class="hbtn" href="/guides">ALL NATURAL STONE GUIDES</a></p><h2>Natural Stone Guide for London Interiors</h2>
-<p class="sub">Practical guidance on selecting, designing and installing natural stone in London interiors, from marble bathrooms to feature walls.</p><div class="g">{gt}</div></section></main>'''
+<section class="hm-guides v2"><h2>Natural Stone Guide for London Interiors</h2>
+<p class="sub">Practical guidance on selecting, designing and installing natural stone in London interiors, from marble bathrooms to feature walls.</p><p class="sv-links c"><a class="sv-all" href="/guides">All natural stone guides <span aria-hidden="true">→</span></a></p><div class="g">{gt}</div></section></main>'''
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Marla Stone London", "url": SITE + "/"}
     write('/', shell('/', title, desc, main, cur='/', og_image=B.pic_url(FR + '2SolvVCvJ8ZWbsJFNppto0tdJDI.webp', 'home-hero-tundra-grey-marble-staircase-regents-crescent'), ld=[site, BUSINESS]))
     return '/'

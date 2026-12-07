@@ -554,3 +554,6 @@ body:has(.hm-news) .hm-stock{top:201px}
 .hm-banner .bar{background:rgba(30,22,16,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:2px;padding:0 40px;gap:30px;align-items:center}.hm-banner .bar a{padding:0 0 0 76px;min-height:62px}.hm-banner .bar a img{top:1px;border-radius:4px}
 .hm-guides.v2{padding-top:90px}.hm-guides.v2 h2{margin-top:0}.hm-split{margin-bottom:40px}
 @media(max-width:820px){.hm-banner .bar{padding:10px 16px;gap:0}.hm-banner .bar a{min-height:62px;padding:0 0 0 76px;margin:10px 0}.hm-guides.v2{padding-top:40px}.sv-links{gap:22px}.sv-links.c{margin:16px 0 26px}}
+.hm-strip.mid{margin:0;height:56px}
+.hm-banner h2{text-shadow:0 2px 6px rgba(0,0,0,.55),0 0 28px rgba(0,0,0,.45)}.hm-banner .c p{text-shadow:0 1px 4px rgba(0,0,0,.7),0 0 20px rgba(0,0,0,.5)}
+.hm-proc h2,.hm-proc .p p,.hm-proc .r span,.hm-proc .r h3,.hm-proc .r p{text-shadow:0 1px 4px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.35)}.hm-proc .r a,.hm-proc .p{background:rgba(40,32,26,.32);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}

@@ -99,8 +99,8 @@ def build(P):
 <p>20+ years of stone expertise — supplied, fabricated and installed for hotels, residences and commercial interiors worldwide.</p></div></div>
 <section class="hm-feat v2"><div class="hm-h2"><h2>Featured Natural Stone Projects</h2><p>See our completed natural stone projects — bespoke marble bathrooms, kitchen worktops, feature walls and travertine flooring crafted and installed for refined homes, showrooms and commercial interiors across London and beyond.</p></div>
 <div class="hm-projs">{''.join(proj(s) for s in feat)}</div><p class="sv-links c pjb"><a class="sv-all" href="/projects">All projects <span aria-hidden="true">→</span></a></p></section>
-<section class="hm-serv v2"><div class="sv-head"><div><h2>Bespoke Natural Stone Services</h2><p>Supply, fabrication and installation under one roof, from a single worktop to a full hotel fit-out. Planning to use marble in your project? Read our guide to <a href="/guides/specialist-natural-stone-installation-london">marble installation in London</a>.</p></div><a class="sv-all" href="/services">All services <span aria-hidden="true">→</span></a></div>
-<div class="sv-grid">{sv_html}</div></section>
+<section class="hm-serv v2"><div class="sv-head"><div><h2>Bespoke Natural Stone Services</h2><p>Supply, fabrication and installation under one roof, from a single worktop to a full hotel fit-out. Planning to use marble in your project? Read our guide to <a href="/guides/specialist-natural-stone-installation-london">marble installation in London</a>.</p></div></div>
+<div class="sv-grid">{sv_html}</div><p class="sv-links c pjb"><a class="sv-all" href="/services">All services <span aria-hidden="true">→</span></a></p></section>
 <div class="hm-green"><p>PLANNING A BESPOKE STONE PROJECT?</p><a class="hbtn" href="/contact">ENQUIRE NOW</a></div>
 <section class="hm-split"><div class="img">{pic('FupGhf1QKwyv3VfZZuUIeV5JzMY.webp', 'vein-cut-grey-onyx-backlit-feature-wall', 'Vein-cut Grey Onyx backlit feature wall with black marble basin, London powder room', '(max-width:820px) 92vw, 593px')}</div>
 <div class="txt"><p class="kick">Our approach</p><h2>From Our Own Quarry to Installation</h2>

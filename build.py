@@ -618,6 +618,7 @@ CAT_TITLE.update({
     'italian-marble': ('Italian Marble | Calacatta & Carrara | Marla Stone London', 'Italian Marble'),
     'marble-worktops': ('Marble Worktops for Kitchens | Made to Measure | Marla Stone', 'Marble Worktops'),
     'calacatta-marble': ('Calacatta Marble | Oro, Viola & Classic Slabs | Marla Stone', 'Calacatta Marble'),
+    'quartzite-worktops': ('Quartzite Worktops London | Made to Measure | Marla Stone', 'Quartzite Worktops'),
 })
 
 

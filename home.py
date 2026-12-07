@@ -19,6 +19,28 @@ def build(P):
         d = P.SERV_TILE.get(key, key)
         return '<a class="hm-tile band %s" href="%s">%s<h3>%s</h3><i>%s</i></a>' % (cls, url, pic(fid, name, alt, '(max-width:820px) 92vw, 544px'), label, E(d))
 
+
+    sby = {x['Slug']: x for x in B.SERV}
+    SV = [('marble-stone-installation-london', 'Marble & Stone Installation', 'Floors, walls, staircases and bathrooms fitted by our own installers.'),
+          ('natural-stone-worktops-london', 'Kitchen Worktops', 'Marble, quartzite and granite worktops, templated and made to measure.'),
+          ('bathroom-stone-projects-london', 'Bathroom Stone Projects', 'Vanities, shower walls, floors and full stone bathrooms.'),
+          ('bespoke-stone-furniture-london', 'Bespoke Stone Furniture', 'Tables, consoles, sinks and one-off pieces cut from selected slabs.'),
+          ('stone-fabrication-london', 'Fabrication & Cut to Size', 'Stone cut, edged and finished in our own workshops.'),
+          ('natural-stone-export', 'Stone Supply & Export', 'Blocks and slabs from our own quarry and factory, shipped worldwide.')]
+
+    def svc(k, t, d, cls='', img=None, sizes='(max-width:820px) 78vw, 400px'):
+        x = sby[k]
+        im = pic(*img, sizes) if img else B.picture(x['Image'], 'service-' + k, x['Image:alt'] or t, sizes)
+        return '<a class="sv-card %s" href="/services/%s"><div class="ph">%s</div><div class="tx"><h3>%s</h3><p>%s</p></div></a>' % (cls, k, im, E(t), E(d))
+
+    stair = ('dbp7X7F9emNFvoQNFGiP2CvYSPU.jpg', 'statuario-marble-staircase-verde-guatemala-border', 'Statuario marble staircase with a Verde Guatemala border, installed with a wrought iron balustrade in a London residence')
+    table = ('calacatta-turquoise-antico-dining-table-concept.png', 'calacatta-turquoise-antico-marble-dining-table-concept', 'Bespoke stone furniture: sculptural dining table concept in Calacatta Turquoise Antico marble with bronze details')
+    _lot = 'rosso-levanto-20mm-polished'
+    depot = (P.LOTS[_lot]['photos'][0][0], 'in-stock-%s-1' % _lot, 'Stone supply: Rosso Levanto marble slab in stock among slab racks')
+    sv_html = (svc(*SV[0], cls='big', img=stair, sizes='(max-width:820px) 92vw, 560px')
+               + '<div class="sv-four">' + ''.join(svc(*x, img=(table if x[0] == 'bespoke-stone-furniture-london' else None)) for x in SV[1:5]) + '</div>'
+               + svc(*SV[5], cls='wide', img=depot, sizes='(max-width:820px) 92vw, 1360px'))
+
     feat = ['regents-crescent', 'private-residence-dormans-park', 'private-residence-totteridge', 'victoria-road-kensington', 'peninsula-hotel', 'timothy-oulton-surfaces-showroom']
     steps = [('01.', 'Consultation', 'We understand your project, space, style and budget before recommending the right stone direction.'),
              ('02.', 'Material Selection', 'We review marble, granite, onyx, travertine, limestone and quartz options suited to your project.'),
@@ -75,15 +97,10 @@ def build(P):
 <main class="hm">
 <div class="hm-band">{pic('4G7ehNKhVHuncDZwVOpNu8BKQ.jpg', 'deep-green-diabase-polished-surface', '', '100vw')}<div><h1>NATURAL STONE SUPPLIER, FABRICATOR &amp; INSTALLER IN LONDON</h1>
 <p>20+ years of stone expertise — supplied, fabricated and installed for hotels, residences and commercial interiors worldwide.</p></div></div>
-<section class="hm-feat"><div class="hm-h2"><h2>Featured Natural Stone Projects</h2><p>See our completed natural stone projects — bespoke marble bathrooms, kitchen worktops, feature walls and travertine flooring crafted and installed for refined homes, showrooms and commercial interiors across London and beyond.</p></div>
-<div class="hm-projs">{''.join(proj(s) for s in feat)}</div><p class="hm-btnrow"><a class="hbtn" href="/projects">ALL PROJECTS</a></p></section>
-<section class="hm-serv"><div class="hm-h2 svc"><h2>Bespoke Natural<br>Stone Services</h2><p>Explore premium marble, granite, onyx, travertine and quartz surfaces for refined interiors in the UK — from material selection to bathrooms, kitchens, fireplaces and bespoke stone applications. Planning to use marble in your project? Read our guide to <a href="/guides/specialist-natural-stone-installation-london">marble installation in London</a>.</p></div>
-<div class="hm-tiles"><div>{tile('/services/natural-stone-interior-design-london', 'dbp7X7F9emNFvoQNFGiP2CvYSPU.jpg', 'statuario-marble-staircase-verde-guatemala-border', 'Luxury interior staircase with Statuario marble steps, Verde Guatemala marble border, ornate wrought iron railing and chandelier.', 'NATURAL STONE &amp; INTERIOR DESIGN', 't1', 'natural-stone-interior-design-london')}
-{tile('/services/bathroom-stone-projects-london', 'yzhZZH1xsYJXxO3pywUSuawcErI.png', 'travertine-bathroom-wall-cladding-london', 'Luxury travertine bathroom in London with stone wall cladding, walk-in shower, double vanity and freestanding bath.', 'BATHROOM STONE PROJECTS', 't2', 'bathroom-stone-projects-london')}</div>
-<div>{tile('/services/natural-stone-export', 'yb9ROwGz9fE6ph2HK53OBVcCU.jpg', 'deep-green-marble-block-quarry-face-safranbolu', 'Numbered Deep Green Diabase block at our own quarry in Eflani, Safranbolu, ready for export', 'STONE SUPPLY &amp; EXPORT', 't3', 'natural-stone-export')}
-{tile('/materials', 'PbbRKXZJz6HBftKiESPjjiNsE.webp', 'natural-stone-material-samples', 'Natural stone material samples including Travertine, Emperador Light, Calacatta, Rosso Levanto, Verde Guatemala and Nero Marquina marble', 'MATERIALS', 't3', 'More than 400 marbles, quartzites, travertines, limestones and onyx, shown as full slabs with origin, finishes and uses.')}</div></div>
-<p class="hm-links"><a href="/services/marble-stone-installation-london">Marble &amp; natural stone installation</a><a href="/services/natural-stone-worktops-london">Natural stone worktops</a><a href="/services/stone-fabrication-london">Fabrication &amp; cut to size</a><a href="/services/bespoke-stone-furniture-london">Bespoke stone furniture</a></p>
-<p class="hm-btnrow"><a class="hbtn" href="/services">ALL SERVICES</a></p></section>
+<section class="hm-feat v2"><a class="sv-all pj" href="/projects">All projects <span aria-hidden="true">→</span></a><div class="hm-h2"><h2>Featured Natural Stone Projects</h2><p>See our completed natural stone projects — bespoke marble bathrooms, kitchen worktops, feature walls and travertine flooring crafted and installed for refined homes, showrooms and commercial interiors across London and beyond.</p></div>
+<div class="hm-projs">{''.join(proj(s) for s in feat)}</div></section>
+<section class="hm-serv v2"><div class="sv-head"><div><h2>Bespoke Natural Stone Services</h2><p>Supply, fabrication and installation under one roof, from a single worktop to a full hotel fit-out. Planning to use marble in your project? Read our guide to <a href="/guides/specialist-natural-stone-installation-london">marble installation in London</a>.</p></div><a class="sv-all" href="/services">All services <span aria-hidden="true">→</span></a></div>
+<div class="sv-grid">{sv_html}</div></section>
 <div class="hm-green"><p>PLANNING A BESPOKE STONE PROJECT?</p><a class="hbtn" href="/contact">ENQUIRE NOW</a></div>
 <section class="hm-split"><div class="img">{pic('FupGhf1QKwyv3VfZZuUIeV5JzMY.webp', 'vein-cut-grey-onyx-backlit-feature-wall', 'Vein-cut Grey Onyx backlit feature wall with black marble basin, London powder room', '(max-width:820px) 92vw, 593px')}<a class="hbtn" href="/projects">OUR PORTFOLIO</a></div>
 <div class="txt"><p class="kick">Our approach</p><h2>From Our Own Quarry to Installation</h2>

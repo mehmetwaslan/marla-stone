@@ -551,6 +551,6 @@ body:has(.hm-news) .hm-stock{top:201px}
 /* home, lower sections: no decorative strips, text links instead of floating buttons, cleaner banner captions */
 .sv-links{display:flex;gap:34px;flex-wrap:wrap;margin-top:26px}.sv-links.c{justify-content:center;margin:22px 0 44px}
 .hm-banner .foot{background:none;text-shadow:0 2px 18px rgba(0,0,0,.55)}.hm-banner.b1:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.5));pointer-events:none;z-index:1}
-.hm-banner .bar{background:rgba(30,22,16,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:2px;padding:0 40px;gap:30px;align-items:center}.hm-banner .bar a{padding:0 0 0 22px;border-left:1px solid rgba(255,255,255,.35)}
+.hm-banner .bar{background:rgba(30,22,16,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:2px;padding:0 40px;gap:30px;align-items:center}.hm-banner .bar a{padding:0 0 0 76px;min-height:62px}.hm-banner .bar a img{top:1px;border-radius:4px}
 .hm-guides.v2{padding-top:90px}.hm-guides.v2 h2{margin-top:0}.hm-split{margin-bottom:40px}
-@media(max-width:820px){.hm-banner .bar{padding:10px 16px;gap:0}.hm-banner .bar a{min-height:0;padding:10px 0 10px 16px;margin:6px 0}.hm-guides.v2{padding-top:40px}.sv-links{gap:22px}.sv-links.c{margin:16px 0 26px}}
+@media(max-width:820px){.hm-banner .bar{padding:10px 16px;gap:0}.hm-banner .bar a{min-height:62px;padding:0 0 0 76px;margin:10px 0}.hm-guides.v2{padding-top:40px}.sv-links{gap:22px}.sv-links.c{margin:16px 0 26px}}

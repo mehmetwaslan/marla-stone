@@ -639,6 +639,9 @@ CAT_TITLE.update({
 })
 
 
+HERO_NAME = {'backlit-stones': 'backlit-onyx-bar-feature-wall'}
+
+
 def category(c):
     slug = c['Slug']
     if slug in CAT_TITLE:
@@ -675,7 +678,7 @@ def category(c):
         grid = '<section class="related catgrid mcs"><div class="rel-head"><h2><small>Our Materials</small>%s</h2><div class="rel-text"><p>%s</p></div></div>%s<div class="cards" id="mgrid">%s</div></section>' % (
             E(c['Stock Section Title'] or label + ' Materials'), E(c['Stock Section Description']), filt, ''.join(mcard_full(m) for m in ms))
     crumb = '<a href="/materials/%s">%s</a><span>&gt;</span>' % (main_slug, E(label)) if not (is_main or cross) else ''
-    main = f"""<div class="hero tall cat">{picture(c['Image'], 'category-' + slug, c['Hero Image Alt Text'] or c['Image:alt'] or c['H1'], '100vw', eager=True)}
+    main = f"""<div class="hero tall cat">{picture(c['Image'], HERO_NAME.get(slug, 'category-' + slug), c['Hero Image Alt Text'] or c['Image:alt'] or c['H1'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(c['H1'] or c['Title'].title())}</h1><p>{E(c['Hero Subtitle'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/materials">Materials</a><span>&gt;</span>{crumb}<b>{E(c['Title'].title())}</b></nav>
 {sub_html}
@@ -695,7 +698,7 @@ def category(c):
     coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": c['SEO Title'], "description": c['SEO Description'], "url": SITE + path,
             "mainEntity": {"@type": "ItemList", "numberOfItems": len(ms), "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": m['Title'], "url": SITE + "/material/" + m['Slug']} for i, m in enumerate(ms[:60])]}} if ms else None
-    write(path, shell(path, c['SEO Title'], c['SEO Description'], main, cur='/materials', og_image=pic_url(c['Image'], 'category-' + slug), ld=[crumbs, coll, faq_ld]))
+    write(path, shell(path, c['SEO Title'], c['SEO Description'], main, cur='/materials', og_image=pic_url(c['Image'], HERO_NAME.get(slug, 'category-' + slug)), ld=[crumbs, coll, faq_ld]))
     return path
 
 

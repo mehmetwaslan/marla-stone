@@ -1,3 +1,4 @@
+import re
 # -*- coding: utf-8 -*-
 """Marla Stone static site generator. Data: data/*.csv (Framer CMS export). Output: clean URLs,
 no trailing slash (GitHub Pages serves material/x.html at /material/x)."""
@@ -83,7 +84,16 @@ FOOT = '''<footer><div class="in">
 FONTS_CSS = open(os.path.join(ROOT, 'fonts.css')).read().replace('url(assets/', 'url(/assets/').replace('\n', '')
 
 
+def _tc(m):
+    t = m.group(1)
+    small = {'in', 'of', 'and', 'the', 'for', 'to', 'a', 'on', 'at'}
+    w = [x.capitalize() if i == 0 or x.lower() not in small else x.lower() for i, x in enumerate(t.lower().split(' '))]
+    return '<div class="hero-copy"><h1>%s</h1>' % ' '.join(w)
+
+
 def shell(path, title, desc, main, cur='', og_image='', ld=()):
+    fpre = '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bodoni-moda-latin-400-normal.woff2" crossorigin>' if 'class="hero ' in main or 'class="hero"' in main else ''
+    main = re.sub(r'<div class="hero-copy"><h1>([^<a-z]*[A-Z][^<a-z]*)</h1>', _tc, main)
     nav = ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == cur else '', n) for u, n in NAV)
     lds = ''.join('<script type="application/ld+json">%s</script>' % (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)) for x in ld if x)
     canon = SITE + (path if path != '/' else '/')
@@ -95,12 +105,12 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta name="google-site-verification" content="W4JkHV0FDdnaC_WBC4IsAW5QacCBZ6Pbl0Du-Vy7wUA"><meta name="msvalidate.01" content="E43BB87C475EFDAD4AA33E3E35DE82EB"><meta name="p:domain_verify" content="221f6b49d132baffc584d63f01ce99d8">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="preload" as="style" href="/fonts2.css?v=2" id="f2" fetchpriority="low"><noscript><link rel="stylesheet" href="/fonts2.css?v=2"></noscript><link rel="stylesheet" href="/site.css?v=72">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="preload" as="style" href="/fonts2.css?v=2" id="f2" fetchpriority="low"><noscript><link rel="stylesheet" href="/fonts2.css?v=2"></noscript><link rel="stylesheet" href="/site.css?v=73">{fpre}{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
 {FOOT}
-<script src="/site.js?v=16" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
+<script src="/site.js?v=17" defer></script><script>const t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');t.addEventListener('click',()=>{{const o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)}})</script>
 </body></html>'''
 
 

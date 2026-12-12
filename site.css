@@ -581,3 +581,7 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){.hm-hero>img,.hm-hero>picture>img{animation:none}}
 .hero>img{animation:kb2 12s ease-in-out infinite alternate;will-change:transform}@keyframes kb2{from{transform:scale(1)}to{transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.hero>img{animation:none}}
+@font-face{font-family:'Bodoni Moda';src:url(/assets/fonts/bodoni-moda-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+.hero h1{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;text-transform:none;font-size:clamp(36px,4.2vw,58px);line-height:1.1;letter-spacing:-.4px}
+.hero.tall.full h1{font-size:clamp(40px,5.4vw,72px);line-height:1.08}.hero.home h1{font-size:clamp(40px,4.8vw,64px)}
+@media(max-width:820px){.hero h1{font-size:clamp(32px,8.6vw,44px)}}

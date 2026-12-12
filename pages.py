@@ -383,14 +383,18 @@ def quarry():
             ('Do you supply blocks and slabs to the trade?', 'Yes. We supply blocks, slabs, tiles and cut-to-size pieces to fabricators, contractors and architects, and hold polished 2 cm slabs in the UK.'),
             ('How should Deep Green be maintained?', 'Seal it after installation, clean it with pH-neutral products and wipe acidic spills such as lemon or wine promptly. At 3.5 to 4 on the Mohs scale it is softer than granite or quartzite.')]
     qhero = hero('gaTJGIYHxqhIeCdJqrWxJRUMVU.jpg', 'oreno-stone-quarry-eflani-safranbolu-aerial', 'Aerial view of the quarry at Eflani, Safranbolu, with cut stone blocks and haul roads', 'OUR OWN QUARRY IN SAFRANBOLU', 'Deep Green Diabase and our Turkish marbles come from our own quarry in Safranbolu: selected at the quarry face, cut in our own factories and installed in London by our own team.', cls='tall svc full')
-    qvid = '<video class="hv" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="/assets/video/oreno-quarry-safranbolu-drone-1080.mp4" type="video/mp4"></video>'
+    qvid = '<video class="hv" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="/assets/video/oreno-quarry-safranbolu-drone-1080.mp4?v=2" type="video/mp4"></video>'
     qhero = qhero.replace('<div class="hero-copy">', qvid + '<div class="hero-copy">', 1)
+    qhero = qhero[:-6] + '<a class="scrl" href="#qr-start" aria-label="Scroll down"><span></span></a></div>'
+    stats = [('2005', '', 'Quarrying at Eflani since'), ('183.49', ' ha', 'Licensed quarry area'), ('20,000', ' t', 'Blocks produced a year'), ('15M', ' m³', 'Visible stone reserve'), ('97', '', 'Deep Green slabs in UK stock')]
+    qstats = '<section class="qstats" id="qr-start" aria-label="Our quarry in numbers">' + ''.join('<div><b data-n="%s">%s</b><i>%s</i><span>%s</span></div>' % (n, n, u, l) for n, u, l in stats) + '</section>'
     video_ld = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': 'Drone view of our quarry at Eflani, Safranbolu',
                 'description': 'Aerial drone footage of the Oreno Stone quarry at Eflani, Safranbolu, northern Turkey, showing the quarry faces, cut stone blocks and haul roads where Deep Green Diabase and our Turkish stones are extracted.',
                 'thumbnailUrl': pic_url(FR + 'gaTJGIYHxqhIeCdJqrWxJRUMVU.jpg', 'oreno-stone-quarry-eflani-safranbolu-aerial'),
                 'contentUrl': SITE + '/assets/video/oreno-quarry-safranbolu-drone-1080.mp4', 'uploadDate': '2026-12-12', 'duration': 'PT15S'}
     main = f"""{qhero}
 <main class="ab qr">
+{qstats}
 <section class="ab-intro"><div><p class="kick">Our quarry</p><h2>From Safranbolu to London</h2>
 <p>Marla Stone is part of Tasca Stone Group, which has quarried natural stone at Eflani, Safranbolu, 47 km from Karabük in northern Turkey, since 2005 through its quarry company Oreno Stone. The licensed site covers 183.49 hectares, with a visible reserve of around 15 million m³ and a possible reserve of up to 72 million m³.</p>
 <p>The stone formed in the Eocene, 33 to 50 million years ago. The quarry produces around 20,000 tonnes of blocks a year, and Deep Green Diabase is found only on our land, so when it is specified for a London project it comes straight from source rather than through a chain of traders.</p>

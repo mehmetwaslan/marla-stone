@@ -53,3 +53,5 @@ hh.querySelector('.hm-prev').addEventListener('click',()=>go(-1));hh.querySelect
 // category pages: filter the material cards by colour
 const mf=document.getElementById('mfilter');
 if(mf){mf.addEventListener('change',()=>{document.querySelectorAll('#mgrid .mc').forEach(c=>{c.hidden=!!mf.value&&c.dataset.c!==mf.value})})}
+
+(function(){var s=document.querySelector('.qstats');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var bs=s.querySelectorAll('b[data-n]');var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();bs.forEach(function(b){var t=b.dataset.n,m=t.match(/^([\d,.]+)(.*)$/);if(!m)return;var raw=m[1],num=parseFloat(raw.replace(/,/g,'')),dec=(raw.split('.')[1]||'').length,com=raw.indexOf(',')>-1,start=num>1900&&num<2100?1950:0,t0=performance.now();function f(n){var p=Math.min(1,(n-t0)/1600),v=start+(num-start)*(1-Math.pow(1-p,3)),x=v.toFixed(dec);if(com)x=Number(x).toLocaleString('en-GB');b.textContent=x+m[2];if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.4});io.observe(s)})();

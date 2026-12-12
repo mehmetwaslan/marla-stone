@@ -382,7 +382,14 @@ def quarry():
             ('Where is Deep Green quarried?', 'At our own quarry in Eflani, Safranbolu, northern Turkey. It is not available from any other quarry.'),
             ('Do you supply blocks and slabs to the trade?', 'Yes. We supply blocks, slabs, tiles and cut-to-size pieces to fabricators, contractors and architects, and hold polished 2 cm slabs in the UK.'),
             ('How should Deep Green be maintained?', 'Seal it after installation, clean it with pH-neutral products and wipe acidic spills such as lemon or wine promptly. At 3.5 to 4 on the Mohs scale it is softer than granite or quartzite.')]
-    main = f"""{hero('gaTJGIYHxqhIeCdJqrWxJRUMVU.jpg', 'oreno-stone-quarry-eflani-safranbolu-aerial', 'Aerial view of the quarry at Eflani, Safranbolu, with cut stone blocks and haul roads', 'OUR OWN QUARRY IN SAFRANBOLU', 'Deep Green Diabase and our Turkish marbles come from our own quarry in Safranbolu: selected at the quarry face, cut in our own factories and installed in London by our own team.', cls='tall svc')}
+    qhero = hero('gaTJGIYHxqhIeCdJqrWxJRUMVU.jpg', 'oreno-stone-quarry-eflani-safranbolu-aerial', 'Aerial view of the quarry at Eflani, Safranbolu, with cut stone blocks and haul roads', 'OUR OWN QUARRY IN SAFRANBOLU', 'Deep Green Diabase and our Turkish marbles come from our own quarry in Safranbolu: selected at the quarry face, cut in our own factories and installed in London by our own team.', cls='tall svc')
+    qvid = '<video class="hv" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="/assets/video/oreno-quarry-safranbolu-drone-1080.mp4" type="video/mp4"></video>'
+    qhero = qhero.replace('<div class="hero-copy">', qvid + '<div class="hero-copy">', 1)
+    video_ld = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': 'Drone view of our quarry at Eflani, Safranbolu',
+                'description': 'Aerial drone footage of the Oreno Stone quarry at Eflani, Safranbolu, northern Turkey, showing the quarry faces, cut stone blocks and haul roads where Deep Green Diabase and our Turkish stones are extracted.',
+                'thumbnailUrl': pic_url(FR + 'gaTJGIYHxqhIeCdJqrWxJRUMVU.jpg', 'oreno-stone-quarry-eflani-safranbolu-aerial'),
+                'contentUrl': SITE + '/assets/video/oreno-quarry-safranbolu-drone-1080.mp4', 'uploadDate': '2026-12-12', 'duration': 'PT15S'}
+    main = f"""{qhero}
 <main class="ab qr">
 <section class="ab-intro"><div><p class="kick">Our quarry</p><h2>From Safranbolu to London</h2>
 <p>Marla Stone is part of Tasca Stone Group, which has quarried natural stone at Eflani, Safranbolu, 47 km from Karabük in northern Turkey, since 2005 through its quarry company Oreno Stone. The licensed site covers 183.49 hectares, with a visible reserve of around 15 million m³ and a possible reserve of up to 72 million m³.</p>
@@ -411,7 +418,7 @@ def quarry():
 <section class="qr-sec qr-faq"><p class="kick">Questions</p><h2>Deep Green Diabase FAQ</h2>{''.join('<h3>%s</h3><p>%s</p>' % (E(q), a) for q, a in faqs)}</section>
 <section class="help"><h3>Trade supply</h3><p>We supply <a href="/material/deep-green">Deep Green Diabase</a> and our other quarry stones to fabricators, contractors, architects and developers in the UK and abroad. Polished 2 cm Deep Green slabs are held in stock in the UK, and export blocks are handled by our quarry company, <a href="https://orenostone.com/en-home/" rel="noopener">Oreno Stone</a>.</p>
 <div class="cta"><a class="btn solid" href="/contact">Request trade prices</a><a class="btn" href="{WA}" rel="noopener">Ask on WhatsApp</a></div><a class="more" href="/services/natural-stone-export">Natural stone supply and export</a></section></main>"""
-    write(path, shell(path, title, desc, main, cur='/our-quarry', og_image=pic_url(FR + 'gaTJGIYHxqhIeCdJqrWxJRUMVU.jpg', 'oreno-stone-quarry-eflani-safranbolu-aerial'), ld=[crumb_ld(('Our quarry', path)), fq_ld]))
+    write(path, shell(path, title, desc, main, cur='/our-quarry', og_image=pic_url(FR + 'gaTJGIYHxqhIeCdJqrWxJRUMVU.jpg', 'oreno-stone-quarry-eflani-safranbolu-aerial'), ld=[crumb_ld(('Our quarry', path)), fq_ld, video_ld]))
     return path
 
 

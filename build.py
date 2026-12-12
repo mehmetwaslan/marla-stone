@@ -594,7 +594,7 @@ BACKLIT = {
     'fire-onyx', 'golden-onyx', 'green-onyx', 'honey-cross-cut', 'ice-onyx', 'ivory-vein-cut', 'multicolor-pakistan', 'orange-onyx',
     'pakistan-green', 'picasso-light', 'pink-onyx', 'rainbow-onyx', 'red-onyx', 'tiger-onyx', 'vanilla-onyx', 'white-blue-onyx',
     'white-yellow-onyx', 'white-onyx',
-    'cristallo', 'cristallo-oro', 'cristallo-tiffany', 'patagonia', 'pink-patagonia', 'white-diamond',
+    'cristallo', 'cristallo-oro', 'cristallo-tiffany', 'patagonia', 'pink-patagonia', 'white-diamond', 'amazonite-quartzite',
     'amethyst', 'blue-agate', 'crystal-quartz', 'natural-agate', 'red-agate', 'rose-quartz', 'smoky-quartz', 'white-agate',
     'cast-glass', 'white-alabaster', 'honey-alabaster'}
 

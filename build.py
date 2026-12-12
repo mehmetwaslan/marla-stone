@@ -372,9 +372,7 @@ def local_pic(url, name, widths=(480, 750, 960, 1600)):
         return None
     im = Image.open(src)
     im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
-    cap = 3840 if name.startswith('home-hero-') else 1920
-    if cap > 1920: widths = tuple(widths) + (1920, 2560)
-    ws = [w for w in widths if w < im.width and w < cap] + [min(im.width, cap)]
+    ws = [w for w in widths if w < im.width] + [min(im.width, 1920)]
     for w in ws:
         f = os.path.join(IMG_OUT, '%s-%d.webp' % (name, w))
         if not os.path.exists(f):

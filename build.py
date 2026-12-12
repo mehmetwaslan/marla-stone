@@ -12,6 +12,7 @@ E = html.escape
 
 # redirects set in Framer (Settings > Redirects), kept so old addresses keep working after the move
 REDIRECTS = {
+    '/material/rosa-portogallo-extra': '/material/rose-aurora',
     '/material/silver-grey': '/material/silver',
  '/project/private-residence-istanbul-4298': '/project/private-residence-istanbul-emirgan',
  '/project/private-residence': '/project/private-residence-istanbul-pierre-yovanovitch',

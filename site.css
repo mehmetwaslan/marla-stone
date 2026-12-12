@@ -579,3 +579,5 @@ html{scroll-behavior:smooth}
 .hero.tall.full:has(.qstats):after{background:linear-gradient(180deg,rgba(28,22,18,.14) 0%,rgba(28,22,18,.22) 45%,rgba(28,22,18,.62) 100%)}
 .hm-hero>img,.hm-hero>picture>img{animation:kb 22s ease-in-out infinite alternate;will-change:transform}.hm-hero>picture:nth-of-type(even)>img,.hm-hero>img:nth-of-type(even){animation-direction:alternate-reverse}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
 @media(prefers-reduced-motion:reduce){.hm-hero>img,.hm-hero>picture>img{animation:none}}
+.hero>img{animation:kb2 24s ease-in-out infinite alternate;will-change:transform}@keyframes kb2{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.hero>img{animation:none}}

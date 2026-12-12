@@ -120,6 +120,7 @@ BY = {m['Slug']: m for m in MAT}
 SUPPLY = ('Available for international project supply. Slabs and cut-to-size pieces are fabricated in our Istanbul factory '
           'and delivered to the UK, Europe and the Gulf. Finishes to order include polished, honed, brushed, leathered, '
           'sandblasted and bush-hammered.')
+SUPPLY_Q = ('Supplied as Çimstone factory slabs, then templated, cut, edged and fitted by our own team in London.')
 
 
 from PIL import Image
@@ -266,7 +267,7 @@ def material(m):
     facts = [('Colour', m['Colour']), ('Veining / Movement', m['Veining / Movement']), ('Origin', m['Origin']),
              ('Finish Options', m['Finish Options']), ('Slab Size', cat.get('Slab Format', '')),
              ('Supply &amp; Export', None)]
-    spec = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, E(v) if v is not None else '%s <a href="%s" rel="noopener">Ask on WhatsApp</a>' % (E(SUPPLY), wa))
+    spec = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, E(v) if v is not None else '%s <a href="%s" rel="noopener">Ask on WhatsApp</a>' % (E(SUPPLY_Q if m['Material Category'] == 'quartz' else SUPPLY), wa))
                    for k, v in facts if v is None or v.strip())
     st = INSTOCK.get(slug)
     stock = ('<a class="stock" href="/in-stock/%s"><i></i>In UK stock: %s. <u>View the slabs</u></a>' % (st['Slug'], E(st['Quantity']))) if st else ''
@@ -282,7 +283,7 @@ def material(m):
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/materials">Materials</a><span>&gt;</span><a href="{caturl}">{E(catname)}</a><span>&gt;</span><b>{E(name)}</b></nav>
 <p class="catline">Category: <a href="{caturl}">{E(catname)}</a>{subcat_links(m)}</p>{stock}
 <div class="spec">
-<section class="row first"><div class="head"><h2>Overview</h2><figure class="slab"><button type="button" aria-label="Enlarge the {E(name)} reference photo">{slab}</button><figcaption><b>{E(name)}</b>Reference photo. Colour and veining vary from block to block; slabs are sourced to order.</figcaption></figure></div><div class="body">{overview}</div></section>
+<section class="row first"><div class="head"><h2>Overview</h2><figure class="slab"><button type="button" aria-label="Enlarge the {E(name)} reference photo">{slab}</button><figcaption><b>{E(name)}</b>{'Reference photo. As a manufactured surface its colour is consistent; we still check the slab batch before cutting.' if m['Material Category'] == 'quartz' else 'Reference photo. Colour and veining vary from block to block; slabs are sourced to order.'}</figcaption></figure></div><div class="body">{overview}</div></section>
 <section class="row"><div class="head"><h2>Specification</h2></div><div class="body"><dl class="facts">{spec}</dl></div></section>
 {row('Applications', appl)}
 {row('Design Notes', notes)}

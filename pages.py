@@ -585,8 +585,31 @@ def extras():
             continue
         urls.append('/' if rel == 'index' else '/' + rel)
     today = datetime.date.today().isoformat()
+    # lastmod changes only when a page's own content changes (hash of <main>, BASE prefix removed)
+    import hashlib, json
+    lm_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'lastmod.json')
+    try:
+        lm = json.load(open(lm_path))
+    except Exception:
+        lm = {}
+    base = os.environ.get('BASE', '')
+    dates = {}
+    for u in urls:
+        f = os.path.join(root, 'index.html' if u == '/' else u.lstrip('/') + '.html')
+        h = open(f, encoding='utf-8').read()
+        m = re.search(r'<main.*?</main>', h, re.S)
+        body = (m.group(0) if m else h)
+        if base:
+            body = body.replace(base + '/', '/').replace(base + '"', '/"')
+        dig = hashlib.sha1(body.encode('utf-8')).hexdigest()[:16]
+        old = lm.get(u)
+        dates[u] = old[1] if old and old[0] == dig else today
+        lm[u] = [dig, dates[u]]
+    lm = {u: lm[u] for u in urls}
+    if os.environ.get('LASTMOD_WRITE', '1') == '1':
+        json.dump(lm, open(lm_path, 'w'), indent=0, sort_keys=True)
     open(os.path.join(root, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % ''.join(
-        '<url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, today) for u in urls))
+        '<url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, dates[u]) for u in urls))
     open(os.path.join(root, 'robots.txt'), 'w').write("""# Marla Stone robots.txt
 
 User-agent: *

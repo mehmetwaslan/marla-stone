@@ -48,7 +48,7 @@ def build(P):
              ('04.', 'Installation', 'Our team completes the stone installation with careful workmanship, practical coordination and attention to detail.')]
     gby = {g['Slug']: g for g in B.GUIDES}
     guides = [('marble-kitchen-worktops-london', '14ZHll3Fdq2TCF2hiuQeQz7vH0o.webp', 'Kitchens', 'Marble Kitchen Worktops — Living With Real Marble in a London Kitchen', 'Alpin Green marble kitchen island concept with veined green stone worktop and bespoke interior detailing.'),
-              ('stone-cladding-interior-exterior-london', 'B64cVxLu1E1qMhFwCCx7YeDALbM.webp', 'Cladding', 'Stone Cladding — Natural Stone Walls for Interiors and Facades', 'Drawing room interior with Bianco Lasa Vena Oro wall cladding, Dark Emperador marble fireplace and Alpin Green marble console.'),
+              ('quartzite-kitchen-worktops-london', '', 'Quartzite', 'Quartzite Kitchen Worktops in London — Taj Mahal, Cristallo and Patagonia', 'Taj Mahal quartzite kitchen island with a waterfall edge in a London home, from our quartzite kitchen worktops guide.'),
               ('bespoke-stone-furniture-integrated-sinks-london', 'L8JHzfeNwfoUkIZuqD5CN1yltc.webp', 'Bespoke', 'Bespoke Stone Furniture and Integrated Sinks — Crafted Stone Details for London Interiors', 'Burdur Beige marble powder room vanity with integrated basin in a London home.')]
     gt = ''.join('<a class="hm-tile hm-guide" href="/guides/%s">%s<small>%s</small><em class="arr" aria-hidden="true">→</em><h3>%s</h3></a>' % (s, B.picture(gby[s]['Image'], 'guide-' + s, a, '(max-width:820px) 92vw, 400px') if s in gby else pic(f, 'guide-' + s, a), c, t)
                  for s, f, c, t, a in guides)

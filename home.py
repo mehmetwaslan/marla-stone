@@ -76,6 +76,9 @@ def build(P):
             src = os.path.join(B.SRC, f)
             if not os.path.exists(src):
                 src = src.rsplit('.', 1)[0] + '.webp'
+            portrait = os.path.join(B.SRC, f.rsplit('.', 1)[0] + '-portrait.png')
+            if os.path.exists(portrait):
+                src = portrait
             im = Image.open(src).convert('RGB')
             w = min(im.width, round(im.height * 0.62))
             im = im.crop(((im.width - w) // 2, 0, (im.width - w) // 2 + w, im.height))

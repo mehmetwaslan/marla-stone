@@ -529,6 +529,16 @@ MAIN_CATS = ['marble', 'granite', 'quartzite', 'travertine', 'limestone', 'onyx'
 
 
 _SUB = {}
+# Stones that genuinely let light through (checked against supplier data, 12 Dec 2026). Dark Black Onyx / Picasso Dark,
+# Black Agate, Taj Mahal, Perla Venata and Luce di Luna are left out on purpose; marble and granite are not backlit stones.
+BACKLIT = {
+    'blue-onyx', 'brown-onyx', 'cappuccino-onyx', 'caramel-onyx', 'cloud-onyx', 'cristallo-onyx', 'emerald-vein-cut', 'fantastico-onyx',
+    'fire-onyx', 'golden-onyx', 'green-onyx', 'honey-cross-cut', 'ice-onyx', 'ivory-vein-cut', 'multicolor-pakistan', 'orange-onyx',
+    'pakistan-green', 'picasso-light', 'pink-onyx', 'rainbow-onyx', 'red-onyx', 'tiger-onyx', 'vanilla-onyx', 'white-blue-onyx',
+    'white-yellow-onyx', 'white-onyx',
+    'cristallo', 'cristallo-oro', 'cristallo-tiffany', 'patagonia', 'pink-patagonia', 'white-diamond',
+    'amethyst', 'blue-agate', 'crystal-quartz', 'natural-agate', 'red-agate', 'rose-quartz', 'smoky-quartz', 'white-agate',
+    'cast-glass', 'white-alabaster', 'honey-alabaster'}
 
 
 def subcat_links(m):
@@ -548,6 +558,10 @@ def cat_materials(c):
     if col == 'No list':
         return []
     ms = [m for m in MAT if m['Material Category'] == c['Category'] and m['Visible'] != 'false']
+    if col == 'Backlit':
+        ms = [m for m in MAT if m['Slug'] in BACKLIT and m['Visible'] != 'false']
+        cat_order = ['onyx', 'quartzite', 'semi-precious', 'speciality']
+        return sorted(ms, key=lambda m: (cat_order.index(m['Material Category']), int(m['Sort Order'] or 9999), m['Title']))
     if col == 'Worktop':
         ms = [m for m in ms if re.search(r'worktop|kitchen|island|counter', m['Applications'], re.I)]
     elif col == 'Calacatta':
@@ -621,6 +635,7 @@ CAT_TITLE.update({
     'calacatta-marble': ('Calacatta Marble | Oro, Viola & Classic Slabs | Marla Stone', 'Calacatta Marble'),
     'quartzite-worktops': ('Quartzite Worktops London | Made to Measure | Marla Stone', 'Quartzite Worktops'),
     'granite-worktops': ('Granite Worktops London | Made to Measure | Marla Stone', 'Granite Worktops'),
+    'backlit-stones': ('Backlit Stone | Onyx, Agate & Translucent Quartzite | Marla Stone', 'Backlit Stone'),
 })
 
 
@@ -632,6 +647,7 @@ def category(c):
     path = '/materials/' + slug
     main_slug = c['Category']
     is_main = slug == main_slug
+    cross = c['Page Colour'].strip() == 'Backlit'
     ms = cat_materials(c)
     label = c['Category Link Label'] or main_slug.title()
     intro = linkcats(autolink(clean_rich(c['SEO Intro Rich Text']) or '<p>%s</p>' % E(c['SEO Intro Text']), {path}, 4), {path}, 3)
@@ -640,7 +656,10 @@ def category(c):
     ftitle, faq, faq_ld = faq_blocks(c['FAQ'])
     subs = [o for o in CAT_ROWS if o['Category'] == main_slug and o['Slug'] != main_slug and o['Slug'] != slug]
     sub_html = ''
-    if subs or not is_main:
+    if cross:
+        sub_html = '<nav class="subcats" aria-label="Backlit stone by material"><b>Browse by material</b>%s</nav>' % ''.join(
+            '<a href="/materials/%s">%s</a>' % (k, v) for k, v in (('onyx', 'Onyx'), ('quartzite', 'Quartzite'), ('semi-precious', 'Semi-Precious'), ('speciality', 'Speciality')))
+    elif subs or not is_main:
         links = ([] if is_main else ['<a href="/materials/%s">All %s</a>' % (main_slug, E(label.lower()))]) + ['<a href="/materials/%s">%s</a>' % (o['Slug'], E(o['Title'].title())) for o in subs]
         sub_html = '<nav class="subcats" aria-label="%s by colour and type"><b>Browse %s</b>%s</nav>' % (E(label), E(label.lower()), ''.join(links))
     fig = ''
@@ -651,11 +670,11 @@ def category(c):
     if ms:
         cols = sorted({m['Colour Filter'].strip() for m in ms if m['Colour Filter'].strip()})
         filt = ''
-        if is_main and len(cols) > 1:
+        if (is_main or cross) and len(cols) > 1:
             filt = '<label class="mfilter">Primary Colour<select id="mfilter"><option value="">All</option>%s</select></label>' % ''.join('<option>%s</option>' % E(x) for x in cols)
         grid = '<section class="related catgrid mcs"><div class="rel-head"><h2><small>Our Materials</small>%s</h2><div class="rel-text"><p>%s</p></div></div>%s<div class="cards" id="mgrid">%s</div></section>' % (
             E(c['Stock Section Title'] or label + ' Materials'), E(c['Stock Section Description']), filt, ''.join(mcard_full(m) for m in ms))
-    crumb = '<a href="/materials/%s">%s</a><span>&gt;</span>' % (main_slug, E(label)) if not is_main else ''
+    crumb = '<a href="/materials/%s">%s</a><span>&gt;</span>' % (main_slug, E(label)) if not (is_main or cross) else ''
     main = f"""<div class="hero tall cat">{picture(c['Image'], 'category-' + slug, c['Hero Image Alt Text'] or c['Image:alt'] or c['H1'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(c['H1'] or c['Title'].title())}</h1><p>{E(c['Hero Subtitle'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/materials">Materials</a><span>&gt;</span>{crumb}<b>{E(c['Title'].title())}</b></nav>
@@ -669,7 +688,7 @@ def category(c):
 <div class="cta"><a class="btn solid" href="{WA}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
 <a class="more" href="/all-materials">Browse all materials</a></section></main>"""
     items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Materials", "item": SITE + "/materials"}]
-    if not is_main:
+    if not (is_main or cross):
         items.append({"@type": "ListItem", "position": 3, "name": label, "item": SITE + "/materials/" + main_slug})
     items.append({"@type": "ListItem", "position": len(items) + 1, "name": c['Title'].title(), "item": SITE + path})
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}

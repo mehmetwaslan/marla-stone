@@ -383,7 +383,7 @@ def quarry():
             ('Do you supply blocks and slabs to the trade?', 'Yes. We supply blocks, slabs, tiles and cut-to-size pieces to fabricators, contractors and architects, and hold polished 2 cm slabs in the UK.'),
             ('How should Deep Green be maintained?', 'Seal it after installation, clean it with pH-neutral products and wipe acidic spills such as lemon or wine promptly. At 3.5 to 4 on the Mohs scale it is softer than granite or quartzite.')]
     qhero = hero('gaTJGIYHxqhIeCdJqrWxJRUMVU.jpg', 'oreno-stone-quarry-eflani-safranbolu-aerial', 'Aerial view of the quarry at Eflani, Safranbolu, with cut stone blocks and haul roads', 'OUR OWN QUARRY IN SAFRANBOLU', 'Deep Green Diabase and our Turkish marbles come from our own quarry in Safranbolu: selected at the quarry face, cut in our own factories and installed in London by our own team.', cls='tall svc full')
-    qvid = '<video class="hv" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="/assets/video/oreno-quarry-safranbolu-drone-1080.mp4?v=2" type="video/mp4"></video>'
+    qvid = '<video class="hv" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="/assets/video/oreno-quarry-safranbolu-drone-1080.mp4?v=3" type="video/mp4"></video>'
     qhero = qhero.replace('<div class="hero-copy">', qvid + '<div class="hero-copy">', 1)
     qhero = qhero[:-6] + '<a class="scrl" href="#qr-start" aria-label="Scroll down"><span></span></a></div>'
     stats = [('2005', '', 'Quarrying at Eflani since'), ('183.49', ' ha', 'Licensed quarry area'), ('20,000', ' t', 'Blocks produced a year'), ('15M', ' m³', 'Visible stone reserve'), ('97', '', 'Deep Green slabs in UK stock')]

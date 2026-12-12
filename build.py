@@ -302,7 +302,7 @@ def material(m):
                "about": {"@type": "Thing", "name": name, "description": m['Stone Description']},
                "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": imgurl, "url": imgurl, "caption": m['Main Image:alt'] or name,
                                       "width": p[2] if p else None, "height": p[3] if p else None,
-                                      "creditText": "Marla Stone London", "creator": {"@type": "Organization", "name": "Marla Stone London"}}}
+                                      "creditText": "Marla Stone London", "copyrightNotice": "© Marla Stone London", "acquireLicensePage": SITE + "/contact", "creator": {"@type": "Organization", "name": "Marla Stone London"}}}
     ld = [fix_ld(m['MaterialSchemaJSON'], 'material-' + slug + '-ld', imgurl), page_ld]
     write(path, shell(path, m['SEO Title'], m['SEO Description'], main, cur='/materials', og_image=imgurl, ld=ld))
     return path

@@ -689,7 +689,7 @@ CAT_TITLE = {c + '-marble': ('%s Marble | Slabs & Cut-to-Size | Marla Stone Lond
 CAT_TITLE.update({
     'emperador-marble': ('Emperador Marble | Dark & Light Emperador | Marla Stone London', 'Emperador Marble'),
     'italian-marble': ('Italian Marble | Calacatta & Carrara | Marla Stone London', 'Italian Marble'),
-    'marble-worktops': ('Marble Worktops for Kitchens | Made to Measure | Marla Stone', 'Marble Worktops'),
+    'marble-worktops': ('Marble Worktops London | Made to Measure | Marla Stone', 'Marble Worktops in London'),
     'calacatta-marble': ('Calacatta Marble | Oro, Viola & Classic Slabs | Marla Stone', 'Calacatta Marble'),
     'quartzite-worktops': ('Quartzite Worktops London | Made to Measure | Marla Stone', 'Quartzite Worktops'),
     'granite-worktops': ('Granite Worktops London | Made to Measure | Marla Stone', 'Granite Worktops'),

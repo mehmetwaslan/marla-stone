@@ -62,6 +62,7 @@ def build(P):
           ('M1VhK76ntkXB7weuIqOBJT4o3Y.webp', 'verde-guatemala-marble-bathroom', 'Verde Guatemala marble bathroom with large-format stone flooring, raised platform, freestanding bath and matching vanity top in a London home'),
           ('5hGVIABM9U8cnc3WXKM831PehNU.webp', 'rosso-alicante-marble-fireplace-surround', 'Bespoke Rosso Alicante marble fireplace surround with carved natural stone detail for a luxury London interior')]
     slides = ''.join(pic(f, 'home-hero-' + n, a, '100vw', eager=(i == 0), cls='on' if i == 0 else '') for i, (f, n, a) in enumerate(SL))
+    slides = slides.replace('<img ', '<img fetchpriority="low" decoding="async" ').replace('<img fetchpriority="low" decoding="async" ', '<img ', 1) if 'fetchpriority="high"' in slides.split('<img ', 2)[1] else slides
     # only the first photo loads with the page; the others wait (they sit in the viewport, so the browser would fetch all nine at once)
     first, rest = slides.split('><img ', 1)
     rest = (' ' + rest).replace(' src="', ' data-src="').replace(' srcset="', ' data-srcset="').replace(' loading="lazy" decoding="async"', ' decoding="async"')

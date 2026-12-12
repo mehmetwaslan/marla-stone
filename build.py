@@ -93,7 +93,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta name="google-site-verification" content="W4JkHV0FDdnaC_WBC4IsAW5QacCBZ6Pbl0Du-Vy7wUA"><meta name="msvalidate.01" content="E43BB87C475EFDAD4AA33E3E35DE82EB"><meta name="p:domain_verify" content="221f6b49d132baffc584d63f01ce99d8">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="preload" as="style" href="/fonts2.css?v=2" id="f2" fetchpriority="low"><noscript><link rel="stylesheet" href="/fonts2.css?v=2"></noscript><link rel="stylesheet" href="/site.css?v=63">{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="preload" as="style" href="/fonts2.css?v=2" id="f2" fetchpriority="low"><noscript><link rel="stylesheet" href="/fonts2.css?v=2"></noscript><link rel="stylesheet" href="/site.css?v=64">{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -490,6 +490,13 @@ def gcard(g):
         g['Slug'], picture(g['Image'], 'guide-' + g['Slug'], g['Image:alt'] or g['Title'], '(max-width:820px) 92vw, 440px'), E(g['Short Title'] or g['Title']), E(g['Category etq']))
 
 
+LASTMOD = {}
+try:
+    LASTMOD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'lastmod.json')))
+except (OSError, ValueError):
+    pass
+
+
 def guide(g):
     slug = g['Slug']
     path = '/guides/' + slug
@@ -509,9 +516,15 @@ def guide(g):
     rest = [o for o in GUIDES if o['Slug'] != slug and o not in same]
     more = ''.join(gcard(o) for o in (same + rest)[:3])
     date = g['Date'][:10]
+    upd = LASTMOD.get(path, [None, date])[1] or date
+    upd = max(upd, date)
+    fmt = lambda d: '%d %s %s' % (int(d[8:10]), ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(d[5:7]) - 1], d[:4])
+    byline = '<p class="byline">By <b>Mem Aslan</b>, founder of Marla Stone London <span>·</span> Published <time datetime="%s">%s</time>%s</p>' % (
+        date, fmt(date), (' <span>·</span> Updated <time datetime="%s">%s</time>' % (upd, fmt(upd))) if upd != date else '')
     main = f"""<div class="hero tall">{picture(g['Image'], 'guide-' + slug, g['Image:alt'] or g['Title'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(g['Title'])}</h1><p>{E(g['Subtitle'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/guides">Guides</a><span>&gt;</span><b>{E(g['Short Title'] or g['Title'])}</b></nav>
+{byline}
 <div class="article-wrap one gd"><article class="prose gd">{toc}{body}</article></div>
 <section class="related"><div class="rel-head"><h2>More Guides</h2></div><div class="cards three">{more}</div></section>
 <section class="help"><h3>Need help choosing the right material?</h3><p>Share your project details and our team will help you review available slabs, finishes, quantities and pricing options.</p>
@@ -519,6 +532,17 @@ def guide(g):
 <a class="more" href="/guides">All natural stone guides</a></section></main>"""
     hero_url = pic_url(g['Image'], 'guide-' + slug)
     ld = [fix_ld(g['GuideSchemaJSON'], 'guide-' + slug + '-ld', hero_url) if g['GuideSchemaJSON'].strip().startswith(('{', '[')) else None]
+    if ld[0]:
+        try:
+            j = json.loads(ld[0])
+            for n in (j.get('@graph') or [j]):
+                if n.get('@type') == 'Article':
+                    n['author'] = {"@type": "Person", "name": "Mem Aslan", "jobTitle": "Founder", "worksFor": {"@type": "Organization", "name": "Marla Stone London", "url": SITE}}
+                    n['datePublished'] = date
+                    n['dateModified'] = upd
+            ld = [json.dumps(j, ensure_ascii=False)]
+        except ValueError:
+            pass
     write(path, shell(path, g['SEO Title'], g['SEO Description'], main, cur='/guides', og_image=pic_url(g['Image'], 'guide-' + slug), ld=ld))
     return path
 

@@ -208,8 +208,8 @@ ALL_ORDER = ['camouflage-green', 'pink-patagonia', 'cristallo-tiffany', 'pink-rh
 
 def all_materials():
     path = '/all-materials'
-    title = 'All Natural Stone Materials | Slab Library | Marla Stone'
-    desc = 'The complete Marla Stone material library: marble, granite, travertine, limestone, onyx, quartzite, semi-precious and speciality surfaces available for London projects.'
+    title = 'Natural Stone Library London | %d Stones & Slabs | Marla Stone' % len([m for m in B.MAT if m['Visible'] != 'false'])
+    desc = 'Browse %d natural stones in one library: marble, quartzite, granite, travertine, limestone, onyx and semi-precious slabs for worktops, bathrooms and floors in London.' % len([m for m in B.MAT if m['Visible'] != 'false'])
     ms = sorted(B.MAT, key=lambda m: ALL_ORDER.index(m['Slug']) if m['Slug'] in ALL_ORDER else 9999)
     types = [(s, B.CATS[s]['Category Link Label'] or s.title()) for s in B.MAIN_CATS if any(m['Material Category'] == s for m in ms)]
     filt = '<label class="mfilter">Stone type<select id="mfilter"><option value="">All</option>%s</select></label>' % ''.join('<option value="%s">%s</option>' % (s, E(l)) for s, l in types)

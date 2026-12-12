@@ -253,6 +253,31 @@ def row(h, body):
     return '<section class="row"><div class="head"><h2>%s</h2></div><div class="body">%s</div></section>' % (h, body)
 
 
+_USES = {}
+
+
+def project_uses():
+    """Stone slug -> projects that list it (UK projects first), so every stone page links back to the jobs it was used on."""
+    if not _USES:
+        for p in PROJ.values():
+            if p.get('Visible') == 'false' or p.get(':draft') == 'true':
+                continue
+            for x in dict.fromkeys(re.findall(r'/material/([a-z0-9-]+)', p.get('materials_used_links_content', '') + p.get('Overview Link', ''))):
+                _USES.setdefault(x, []).append(p['Slug'])
+        uk = lambda x: 0 if re.search(r'London|United Kingdom|England', ' '.join(PROJ[x].get(k, '') for k in ('Location', 'Country', 'City'))) else 1
+        for k in _USES:
+            _USES[k].sort(key=uk)
+        _USES['_'] = []
+    return _USES
+
+
+MAT_FAQ = {}
+try:
+    MAT_FAQ = json.load(open(os.path.join(ROOT, 'data', 'material-faq.json')))
+except (OSError, ValueError):
+    pass
+
+
 def material(m):
     slug, name = m['Slug'], m['Title']
     path = '/material/' + slug
@@ -262,6 +287,12 @@ def material(m):
     wa = '%s?text=%s' % (WA, E('Hello, I would like to ask about ' + name + '.').replace(' ', '%20'))
     P = lambda t: '<p>%s</p>' % E(t) if t.strip() else ''
     proj = clean_rich(m['featured_projects_content']) if m['featured_projects_count'] not in ('', '0') else ''
+    extra = [x for x in project_uses().get(slug, []) if ('/project/' + x + '"') not in proj]
+    if extra:
+        links = ', '.join('<a href="/project/%s">%s</a>' % (x, E(PROJ[x].get('Project Name') or PROJ[x]['Title'])) for x in extra)
+        proj = (proj + '<p>Also used in: %s.</p>' % links) if proj else '<p>Featured in projects: %s.</p>' % links
+    faq_items = MAT_FAQ.get(slug, [])
+    faq_html = ''.join('<details><summary>%s</summary><div><p>%s</p></div></details>' % (E(q), E(a)) for q, a in faq_items)
     rel = [BY[x] for x in m['related_materials'].split(',') if x in BY]
     cards = ''.join('<a class="card" href="/material/%s">%s<b>%s</b></a>' % (r['Slug'], imgtag(r, '(max-width:820px) 46vw, 320px'), E(r['Title'])) for r in rel)
     facts = [('Colour', m['Colour']), ('Veining / Movement', m['Veining / Movement']), ('Origin', m['Origin']),
@@ -288,6 +319,7 @@ def material(m):
 {row('Applications', appl)}
 {row('Design Notes', notes)}
 </div>
+{('<section class="faq panel"><h2>%s FAQs</h2>%s</section>' % (E(name), faq_html)) if faq_html else ''}
 {('<section class="related"><div class="rel-head"><h2>Used in Our Projects</h2><div class="rel-text">%s</div></div><div class="cards">%s</div></section>' % (proj, project_cards(proj))) if proj else ''}
 <section class="related"><div class="rel-head"><h2>Related Materials</h2><div class="rel-text">{re.sub(r', selected for comparable [^.<]*', '', clean_rich(m['related_links_content']))}</div></div><div class="cards">{cards}</div></section>
 <section class="help"><h3>Need help choosing the right material?</h3><p>Share your project details and our team will help you review available slabs, finishes, quantities and pricing options.</p>
@@ -304,6 +336,8 @@ def material(m):
                                       "width": p[2] if p else None, "height": p[3] if p else None,
                                       "creditText": "Marla Stone London", "copyrightNotice": "© Marla Stone London", "acquireLicensePage": SITE + "/contact", "creator": {"@type": "Organization", "name": "Marla Stone London"}}}
     ld = [fix_ld(m['MaterialSchemaJSON'], 'material-' + slug + '-ld', imgurl), page_ld]
+    if faq_items:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_items]})
     write(path, shell(path, m['SEO Title'], m['SEO Description'], main, cur='/materials', og_image=imgurl, ld=ld))
     return path
 

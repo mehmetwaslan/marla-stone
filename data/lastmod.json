@@ -8,7 +8,7 @@
 "2026-12-13"
 ],
 "/all-materials": [
-"67fc5a478a75a467",
+"630403bbe62ae381",
 "2026-12-13"
 ],
 "/contact": [
@@ -148,7 +148,7 @@
 "2026-12-13"
 ],
 "/material/adara-beige": [
-"bee2e751863099f9",
+"d292c79d3ec21d64",
 "2026-12-13"
 ],
 "/material/agora-beige": [
@@ -212,7 +212,7 @@
 "2026-12-13"
 ],
 "/material/atlantic-grey": [
-"3ad0d5be10c08c97",
+"dbad5862b0532e80",
 "2026-12-13"
 ],
 "/material/avangarde": [
@@ -872,7 +872,7 @@
 "2026-12-13"
 ],
 "/material/crystal-emperador": [
-"ab6364d18b0a3ce0",
+"2d1abbad5afc5188",
 "2026-12-13"
 ],
 "/material/crystal-quartz": [
@@ -912,7 +912,7 @@
 "2026-12-13"
 ],
 "/material/elios-beige": [
-"acba0fdb4a7d08c2",
+"1ff1c261be4fb8f5",
 "2026-12-13"
 ],
 "/material/emerald-pearl": [
@@ -924,7 +924,7 @@
 "2026-12-13"
 ],
 "/material/emotion-grey": [
-"6bf3d0f528762bec",
+"9cfebddcd191c201",
 "2026-12-13"
 ],
 "/material/eramosa-cross-cut": [
@@ -1124,7 +1124,7 @@
 "2026-12-13"
 ],
 "/material/kemalpasa-white": [
-"9c11f1875e8bd478",
+"cbc74cc0fb3cd64c",
 "2026-12-13"
 ],
 "/material/kilkenny": [
@@ -1168,7 +1168,7 @@
 "2026-12-13"
 ],
 "/material/light-emperador-turkish": [
-"d240112d45740bc0",
+"f60d9a1cb4eee615",
 "2026-12-13"
 ],
 "/material/lightweight-honeycomb-stone-panels": [
@@ -1196,7 +1196,7 @@
 "2026-12-13"
 ],
 "/material/marmara-equator": [
-"3c02048873c78fb9",
+"e02e3bba19739497",
 "2026-12-13"
 ],
 "/material/marmara-grey": [
@@ -1276,7 +1276,7 @@
 "2026-12-13"
 ],
 "/material/nero-notre-dame": [
-"b7ba87e1a83d3657",
+"5db0b2392b3f5fed",
 "2026-12-13"
 ],
 "/material/nero-portoro": [
@@ -1352,7 +1352,7 @@
 "2026-12-13"
 ],
 "/material/orient-pink": [
-"147557c635555862",
+"09141b7d267ddc17",
 "2026-12-13"
 ],
 "/material/pakistan-green": [
@@ -1620,7 +1620,7 @@
 "2026-12-13"
 ],
 "/material/solto-white": [
-"c0a1d6532cbffc38",
+"c3210f2f91f00a9d",
 "2026-12-13"
 ],
 "/material/star-galaxy": [
@@ -1696,7 +1696,7 @@
 "2026-12-13"
 ],
 "/material/toros-emperador": [
-"2a757e5a90d0bc58",
+"434f0e65afc6882b",
 "2026-12-13"
 ],
 "/material/tundra-grey": [
@@ -1852,23 +1852,23 @@
 "2026-12-13"
 ],
 "/materials/beige-marble": [
-"6a3a6dc77f45f3ed",
-"2026-12-12"
+"c37ec17c620cfb0f",
+"2026-12-13"
 ],
 "/materials/black-granite": [
 "a3f51ce7ba2dbf67",
 "2026-12-13"
 ],
 "/materials/black-marble": [
-"bb4ea38b02ec7313",
-"2026-12-12"
+"3f67ad8f02dd45dc",
+"2026-12-13"
 ],
 "/materials/brown-granite": [
 "37db1746993906e9",
 "2026-12-13"
 ],
 "/materials/brown-marble": [
-"2fc7949d1cec3238",
+"ac31712859efb0ea",
 "2026-12-13"
 ],
 "/materials/calacatta-marble": [
@@ -1880,7 +1880,7 @@
 "2026-12-12"
 ],
 "/materials/emperador-marble": [
-"c0f0f9a173b079a4",
+"5f381766cbf3b01e",
 "2026-12-13"
 ],
 "/materials/granite": [
@@ -1904,7 +1904,7 @@
 "2026-12-13"
 ],
 "/materials/grey-marble": [
-"4f63e9f8be1ba2f0",
+"1a53ffaa2e391ec3",
 "2026-12-13"
 ],
 "/materials/italian-marble": [
@@ -1916,11 +1916,11 @@
 "2026-12-12"
 ],
 "/materials/marble": [
-"d9f1a8310ae269c2",
+"8d593f8cca6ce4cb",
 "2026-12-13"
 ],
 "/materials/marble-worktops": [
-"a57c0351d2662e9e",
+"c6aad99f4d57c015",
 "2026-12-13"
 ],
 "/materials/onyx": [
@@ -1928,8 +1928,8 @@
 "2026-12-12"
 ],
 "/materials/pink-marble": [
-"594b9d3d5104bdb1",
-"2026-12-12"
+"9d7b4ec955d3ff8b",
+"2026-12-13"
 ],
 "/materials/quartz": [
 "cb000a829b795881",
@@ -1968,8 +1968,8 @@
 "2026-12-13"
 ],
 "/materials/white-marble": [
-"3af2adcd75dc3474",
-"2026-12-12"
+"eb52fd81b1966c19",
+"2026-12-13"
 ],
 "/our-quarry": [
 "8479762e58d2ef91",

@@ -700,6 +700,8 @@ def run():
     import home as H
     out = [H.build(__import__(__name__)), materials_index(), all_materials(), projects_index(), services_index(), guides_index(), stock_index(), quarry(), about(), contact(), privacy()]
     out += [stock_page(r) for r in STOCK]
+    import tools_pages
+    out.append(tools_pages.slab_calculator())
     urls = extras()
     print(len(urls), 'URLs in sitemap')
     return out

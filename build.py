@@ -29,7 +29,7 @@ REDIRECTS = {
  '/project/camiler': '/projects',
  '/guides/marble-installation-london': '/services/marble-stone-installation-london',
  '/services/kitchen-worktops-london': '/services/natural-stone-worktops-london',
- '/materials/marble-tiles': '/services/marble-stone-installation-london',
+ '/materials/marble-tiles': '/services/stone-fabrication-london',
  '/materials/marble-slabs': '/materials/marble',
  # old addresses that still have links pointing at them (Semrush, Dec 2026)
  '/about-3': '/about-us',

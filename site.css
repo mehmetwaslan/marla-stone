@@ -616,3 +616,5 @@ html{scroll-padding-top:20px}
 .ct-strip{animation:qIn .8s cubic-bezier(.2,.7,.2,1) .5s both}.ct-strip a{opacity:0;animation:qIn .8s cubic-bezier(.2,.7,.2,1) both}.ct-strip a:nth-child(1){animation-delay:0.70s}.ct-strip a:nth-child(2){animation-delay:0.82s}.ct-strip a:nth-child(3){animation-delay:0.94s}.ct-strip a:nth-child(4){animation-delay:1.06s}.ct-strip a:nth-child(5){animation-delay:1.18s}.ct-strip a:nth-child(6){animation-delay:1.30s}.ct-strip a:nth-child(7){animation-delay:1.42s}.ct-strip a:nth-child(8){animation-delay:1.54s}.ct-strip a:nth-child(9){animation-delay:1.66s}
 @media(prefers-reduced-motion:reduce){.ct-strip,.ct-strip a{animation:none;opacity:1}}
 .mstrip a{display:flex;align-items:center;justify-content:center;white-space:nowrap;letter-spacing:1.4px;padding:15px 4px}@media(max-width:820px){.mstrip a{white-space:normal}}
+.ct-strip{animation:fadeIn .8s ease .5s both}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.ct-strip a{padding-top:10px;padding-bottom:10px}.mstrip a{padding:10px 4px;font-weight:400;font-size:11px;letter-spacing:2px}.ct-strip small{margin-bottom:3px}

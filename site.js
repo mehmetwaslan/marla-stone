@@ -63,4 +63,4 @@ document.querySelectorAll('video[data-rate]').forEach(function(v){var r=parseFlo
 
 document.querySelectorAll('.mstrip a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;document.querySelectorAll('.otile.hov').forEach(function(x){x.classList.remove('hov')});setTimeout(function(){t.classList.add('hov');setTimeout(function(){t.classList.remove('hov')},3500)},650)})});
 
-if(/[?&]nav=glass/.test(location.search))document.documentElement.classList.add('navglass');
+if(/[?&]nav=glass/.test(location.search))document.documentElement.classList.add('navglass');if(/[?&]nav=side/.test(location.search))document.documentElement.classList.add('navside');

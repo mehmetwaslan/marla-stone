@@ -8,7 +8,7 @@
 "2026-12-13"
 ],
 "/all-materials": [
-"614ab780a5fdc3ea",
+"64895fcc00678794",
 "2026-12-13"
 ],
 "/contact": [
@@ -296,7 +296,11 @@
 "2026-12-13"
 ],
 "/material/bianco-antico": [
-"31fc351b558e2f02",
+"73c69fc4fba5cefd",
+"2026-12-13"
+],
+"/material/bianco-antico-quartzite": [
+"2e62128da05ad627",
 "2026-12-13"
 ],
 "/material/bianco-carrara-c": [
@@ -320,7 +324,7 @@
 "2026-12-13"
 ],
 "/material/bianco-eclipse": [
-"9484972282af30a9",
+"869cbe8fdbd43d60",
 "2026-12-13"
 ],
 "/material/bianco-lasa": [
@@ -344,7 +348,7 @@
 "2026-12-13"
 ],
 "/material/bianco-superiore": [
-"5d48ee268bffa165",
+"624f4d548ccaf598",
 "2026-12-13"
 ],
 "/material/bianco-thassos-extra": [
@@ -484,7 +488,7 @@
 "2026-12-13"
 ],
 "/material/calacatta-macaubas": [
-"c03f00e2e1ebdf09",
+"9041fdb867b96957",
 "2026-12-13"
 ],
 "/material/calacatta-macchia-vecchia": [
@@ -856,7 +860,7 @@
 "2026-12-13"
 ],
 "/material/cristallo": [
-"f437d567c6279a61",
+"bbd76f984a0501de",
 "2026-12-13"
 ],
 "/material/cristallo-onyx": [
@@ -1076,7 +1080,7 @@
 "2026-12-13"
 ],
 "/material/infinity-white": [
-"45770eb545b90c3b",
+"c58c8796cfd03035",
 "2026-12-13"
 ],
 "/material/invisible-grey": [
@@ -1176,11 +1180,11 @@
 "2026-12-13"
 ],
 "/material/luce-di-luna": [
-"dcb3de51b23ee059",
+"5b37f99f87778487",
 "2026-12-13"
 ],
 "/material/macaubas-fantasy": [
-"143fb539b5e65960",
+"e1c8bfde1ce9951a",
 "2026-12-13"
 ],
 "/material/magma-gold": [
@@ -1644,7 +1648,7 @@
 "2026-12-13"
 ],
 "/material/super-white": [
-"7dc8fc6381dc613d",
+"a9c160b2282a5a6e",
 "2026-12-13"
 ],
 "/material/swb-beige": [
@@ -1656,7 +1660,7 @@
 "2026-12-13"
 ],
 "/material/taj-mahal": [
-"a78b26be925cec7a",
+"fd2d831190e10472",
 "2026-12-13"
 ],
 "/material/tan-brown": [
@@ -1812,7 +1816,7 @@
 "2026-12-13"
 ],
 "/material/white-macaubas": [
-"4656e0d063372a9e",
+"7c0471729770162f",
 "2026-12-13"
 ],
 "/material/white-mother-of-pearl": [
@@ -1884,11 +1888,11 @@
 "2026-12-13"
 ],
 "/materials/granite": [
-"6a78fc21516d286b",
+"0c0601892504efe9",
 "2026-12-13"
 ],
 "/materials/granite-worktops": [
-"ee02b7896bc1f2cc",
+"2bd2b17d16c32cac",
 "2026-12-13"
 ],
 "/materials/green-granite": [
@@ -1964,7 +1968,7 @@
 "2026-12-13"
 ],
 "/materials/white-granite": [
-"aeba0bfc2d29ed0e",
+"3d6c956f6e5ac55d",
 "2026-12-13"
 ],
 "/materials/white-marble": [

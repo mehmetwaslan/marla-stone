@@ -8,7 +8,7 @@
 "2026-12-13"
 ],
 "/all-materials": [
-"d9e29ac6d277352b",
+"fbb0aef937c25c06",
 "2026-12-13"
 ],
 "/contact": [
@@ -196,7 +196,7 @@
 "2026-12-13"
 ],
 "/material/arabescato-corchia": [
-"d31d0d96819f6502",
+"236995d0aee70869",
 "2026-12-13"
 ],
 "/material/arabescato-orobico-grigio": [
@@ -232,7 +232,7 @@
 "2026-12-13"
 ],
 "/material/azul-imperiale": [
-"caaaa5145d620a04",
+"7783a02b9e35f6cb",
 "2026-12-13"
 ],
 "/material/azul-macaubas": [
@@ -340,7 +340,7 @@
 "2026-12-13"
 ],
 "/material/bianco-sivec-extra": [
-"2337bf945ec3c4be",
+"76fafbb2434df73a",
 "2026-12-13"
 ],
 "/material/bianco-superiore": [
@@ -492,7 +492,7 @@
 "2026-12-13"
 ],
 "/material/calacatta-michelangelo": [
-"f0ad36b0e9bb2bf6",
+"ea5659a2db283a54",
 "2026-12-13"
 ],
 "/material/calacatta-monet": [
@@ -536,7 +536,7 @@
 "2026-12-13"
 ],
 "/material/cappuccino-onyx": [
-"b5e8fcca5f65dcc5",
+"b805130b40b9b22e",
 "2026-12-13"
 ],
 "/material/caramel-onyx": [
@@ -944,7 +944,7 @@
 "2026-12-13"
 ],
 "/material/fantastico-onyx": [
-"1286be1b9c211d9f",
+"fe40594ce7a4d6ea",
 "2026-12-13"
 ],
 "/material/fior-di-bosco": [
@@ -972,7 +972,7 @@
 "2026-12-13"
 ],
 "/material/gascogne-beige": [
-"03076e94e221c46d",
+"b3fec79cfe9365bb",
 "2026-12-13"
 ],
 "/material/ghibli": [
@@ -1236,7 +1236,7 @@
 "2026-12-13"
 ],
 "/material/moleanos-blue": [
-"e81ea92404fbc0dd",
+"3981bf01b39b6330",
 "2026-12-13"
 ],
 "/material/mont-blanc": [
@@ -1464,11 +1464,11 @@
 "2026-12-13"
 ],
 "/material/rain-forest-brown": [
-"3790748c1f16677f",
+"3ba538260117608f",
 "2026-12-13"
 ],
 "/material/rain-forest-green": [
-"f5d14325a93ca495",
+"e66e91b167a02161",
 "2026-12-13"
 ],
 "/material/rainbow-onyx": [
@@ -1512,7 +1512,7 @@
 "2026-12-13"
 ],
 "/material/rosa-egeo": [
-"dae9962dcc574c54",
+"cdde8224e8f58537",
 "2026-12-13"
 ],
 "/material/rosa-norvegia": [
@@ -1672,7 +1672,7 @@
 "2026-12-13"
 ],
 "/material/thassos-white": [
-"aa267e773fe18e42",
+"a02edc64d2c119e2",
 "2026-12-13"
 ],
 "/material/tiger-eye-blue": [
@@ -1848,7 +1848,7 @@
 "2026-12-13"
 ],
 "/materials/backlit-stones": [
-"cb23685ded277764",
+"16ca694f143ac47a",
 "2026-12-13"
 ],
 "/materials/beige-marble": [
@@ -1868,19 +1868,19 @@
 "2026-12-13"
 ],
 "/materials/brown-marble": [
-"ac31712859efb0ea",
+"feb03350a583e502",
 "2026-12-13"
 ],
 "/materials/calacatta-marble": [
-"cacabca85518ed46",
-"2026-12-12"
+"fa151221467ccb9b",
+"2026-12-13"
 ],
 "/materials/cream-marble": [
 "9f0f930c0ee4340d",
 "2026-12-12"
 ],
 "/materials/emperador-marble": [
-"5f381766cbf3b01e",
+"d6aa21cf12f27b15",
 "2026-12-13"
 ],
 "/materials/granite": [
@@ -1896,8 +1896,8 @@
 "2026-12-13"
 ],
 "/materials/green-marble": [
-"b4af9f4c9b2abaef",
-"2026-12-12"
+"dba27a5f075e0b15",
+"2026-12-13"
 ],
 "/materials/grey-granite": [
 "533623d6f170711f",
@@ -1908,27 +1908,27 @@
 "2026-12-13"
 ],
 "/materials/italian-marble": [
-"30833f67fd31cda4",
-"2026-12-12"
+"e101ef9a8d3e98ff",
+"2026-12-13"
 ],
 "/materials/limestone": [
-"b4888f5176421aa7",
+"e39cca7e74f4e804",
 "2026-12-13"
 ],
 "/materials/marble": [
-"8d593f8cca6ce4cb",
+"323f1cf35d67282f",
 "2026-12-13"
 ],
 "/materials/marble-worktops": [
-"c6aad99f4d57c015",
+"5d0455e002824d87",
 "2026-12-13"
 ],
 "/materials/onyx": [
-"06752d5bc9f146e9",
-"2026-12-12"
+"53cbc6e01e3b8240",
+"2026-12-13"
 ],
 "/materials/pink-marble": [
-"9d7b4ec955d3ff8b",
+"a9d802e9f9576765",
 "2026-12-13"
 ],
 "/materials/quartz": [
@@ -1956,7 +1956,7 @@
 "2026-12-13"
 ],
 "/materials/speciality": [
-"2525ce8a4bbe3260",
+"0d49156d8d7fcc26",
 "2026-12-13"
 ],
 "/materials/travertine": [
@@ -1968,7 +1968,7 @@
 "2026-12-13"
 ],
 "/materials/white-marble": [
-"eb52fd81b1966c19",
+"ac1fe8a2d0e63f2d",
 "2026-12-13"
 ],
 "/our-quarry": [

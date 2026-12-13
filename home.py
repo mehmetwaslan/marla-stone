@@ -8,7 +8,7 @@ FR = 'https://framerusercontent.com/images/'
 def build(P):
     pic, STOCK, LOTS, BUSINESS = P.pic, P.STOCK, P.LOTS, P.BUSINESS
     title = 'Natural Stone Supplier, Fabricator & Installer London | Marla Stone'
-    desc = 'Natural stone supplier, fabricator and installer in London: marble, quartzite, travertine, limestone and onyx for worktops, bathrooms and floors, from our own quarry and factories.'
+    desc = 'Natural stone supplier, fabricator and installer in London: marble, quartzite, travertine and onyx for worktops, bathrooms and floors, from our own quarry.'
 
     lot = P.stock_card
 

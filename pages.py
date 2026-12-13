@@ -80,7 +80,8 @@ LOTS = {
     'green-onyx-20mm-polished': dict(
         h1='Green Onyx Slabs in Stock', name='Green Onyx',
         title='Green Onyx Slabs in Stock London, 20 mm Polished | Marla Stone',
-        desc='Green Onyx slabs in UK stock: 24 polished slabs, 20 mm, in six bundles of four, 2100–2400 × 1600–1700 mm. View them at Great Amwell; cut and installed in London.',
+        desc='Green Onyx slabs in UK stock: 24 polished slabs, 20 mm, 2100–2400 × 1600–1700 mm. View them at Great Amwell; cut and installed in London.',
+        hero='Green Onyx slabs in UK stock: 24 polished slabs, 20 mm, in six bundles of four, 2100–2400 × 1600–1700 mm. View them at Great Amwell; cut and installed in London.',
         photos=[('bF6brinZiVZ3x9k5owWSjTidmn8.jpg', 'Green Onyx slabs in stock in London: lot of 24 polished 20 mm slabs in six bundles'),
                 ('XntGPQjgl9s7wykv1Tird11uRoE.jpg', 'Green Onyx polished slab, Bundle 1, c. 2400 x 1600 mm, 20 mm thick, in UK stock'),
                 ('b4ULjYurWBYh5uW2IRmEq9anQa8.jpg', 'Green Onyx polished slab, Bundle 2, c. 2400 x 1600 mm, 20 mm thick, in UK stock'),
@@ -97,7 +98,8 @@ LOTS = {
     'deep-green-marble-block-m1439-20mm-polished': dict(
         h1='Deep Green Marble Slabs in Stock', name='Deep Green Marble',
         title='Deep Green Marble Block M1439, 97 Slabs in Stock | Marla Stone',
-        desc='Green marble slabs in UK stock: Deep Green Marble (Diabase) from our own quarry, 97 polished slabs, 442 m², 20 mm, block M1439. Dark green marble with white veining. View the slabs at Great Amwell.',
+        desc='Green marble slabs in UK stock: Deep Green (Diabase) from our own quarry, 97 polished slabs, 442 m², 20 mm, block M1439. Dark green with white veins.',
+        hero='Green marble slabs in UK stock: Deep Green Marble (Diabase) from our own quarry, 97 polished slabs, 442 m², 20 mm, block M1439. Dark green marble with white veining. View the slabs at Great Amwell.',
         photos=[('Jgs0TCqOWvkNJIUlYT4BWG9qhI0.jpg', 'Deep Green Marble (Diabase) polished slab 2 from block M1439, 20 mm thick, in UK stock at Great Amwell'),
                 ('f1PaIibKFnbwFVWzMpS5vKMc.jpg', 'Deep Green Marble (Diabase) polished slab 3 from block M1439, 20 mm thick, in UK stock at Great Amwell'),
                 ('QJLr7AvEK3SGL4m68DiyaIVdAo.jpg', 'Deep Green Marble (Diabase) polished slab 6 from block M1439, 20 mm thick, in UK stock at Great Amwell')],
@@ -109,7 +111,8 @@ LOTS = {
     'rosso-levanto-20mm-polished': dict(
         h1='Rosso Levanto Red Marble Slabs in Stock', name='Rosso Levanto Red Marble',
         title='Rosso Levanto Red Marble Lot, 8 Slabs in Stock | Marla Stone',
-        desc='Rosso Levanto red marble slabs in UK stock: 8 polished slabs, 20 mm, 2520 × 1570 mm (31.65 m²). Deep burgundy marble with white veining. View them at Great Amwell; cut and installed in London.',
+        desc='Rosso Levanto red marble slabs in UK stock: 8 polished slabs, 20 mm, 2520 × 1570 mm. Burgundy with white veins. View at Great Amwell, installed in London.',
+        hero='Rosso Levanto red marble slabs in UK stock: 8 polished slabs, 20 mm, 2520 × 1570 mm (31.65 m²). Deep burgundy marble with white veining. View them at Great Amwell; cut and installed in London.',
         photos=[('ZSVwgqg503jmKqob5bpohSgnU.jpg', 'Rosso Levanto red marble slab, 2520 x 1570 mm, 20 mm polished, burgundy marble with white veining, in UK stock')],
         bundles=[('Lot of 8', '2520 × 1570 mm')],
         text=['Eight polished Rosso Levanto slabs are held in stock at our Great Amwell workshop in Hertfordshire. Each slab measures 2520 × 1570 mm at 20 mm thick, 31.65 m² in total, from one lot, so a kitchen island and splashback, a vanity run, a bar fascia or a feature floor border can be cut from matching material.',
@@ -148,7 +151,7 @@ def stock_page(r):
         E(n), E(sz), E(r['Thickness']), E(r['Finish']), WA, E("Hello, I'm interested in %s %s (%s) from your stock." % (L['name'], n, sz)).replace(' ', '%20')) for n, sz in L['bundles'])
     others = ''.join(stock_card(o) for o in STOCK if o['Slug'] != slug)
     main = f"""<div class="hero">{picture(m['Main Image'], 'in-stock-hero-' + slug, m['Main Image:alt'] or L['name'], '100vw')}
-<div class="hero-copy"><h1>{E(L['h1'])}</h1><p>{E(L['desc'])}</p></div></div>
+<div class="hero-copy"><h1>{E(L['h1'])}</h1><p>{E(L.get('hero', L['desc']))}</p></div></div>
 <main>{crumbs(('In stock', '/in-stock'), (L['name'], path))}
 <section class="lot-top"><div class="lot-photos">{big}<div class="lot-thumbs">{thumbs}</div></div>
 <div class="lot-info"><span class="lot-state"><i></i>In stock</span><p class="lot-cat">{E(cat)}</p>{spec}<p class="lot-price">Price on request</p>
@@ -171,7 +174,7 @@ def stock_page(r):
 def stock_index():
     path = '/in-stock'
     title = 'Marble Slabs for Sale in London | In Stock | Marla Stone'
-    desc = 'Marble slabs for sale in UK stock at our Great Amwell workshop: green marble from our own quarry, Rosso Levanto red marble and green onyx. View the slabs, then we cut and install across London.'
+    desc = 'Marble slabs for sale in UK stock at Great Amwell: green marble from our own quarry, Rosso Levanto red marble and green onyx. Cut and installed in London.'
     main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'Marble Slabs in Stock London', 'Slabs held at our Great Amwell workshop in Hertfordshire, ready to view, cut and install across London. Prices on request.')}
 <main>{crumbs(('Materials', '/materials'), ('In stock', path))}
 {section('Slabs in stock now', 'Each card is one lot of slabs held at our Great Amwell workshop. Open a card to see the full slabs, sizes and quantity, then call, WhatsApp or email us to reserve slabs or arrange a viewing. This page is updated as lots arrive and sell.', ''.join(stock_card(r) for r in STOCK), 'lots')}
@@ -195,7 +198,7 @@ def catcard(c):
 def materials_index():
     path = '/materials'
     title = 'Marble, Quartzite & Natural Stone Slabs London | Marla Stone'
-    desc = 'Explore over 400 natural stone materials for London interiors — marble, granite, travertine, limestone, onyx, quartzite and semi-precious surfaces, with slab selection and fabrication in-house.'
+    desc = 'Over 400 natural stones for London interiors: marble, granite, travertine, limestone, onyx, quartzite and semi-precious slabs, selected and fabricated in-house.'
     mains = [B.CATS[s] for s in B.MAIN_CATS]
     groups = ''
     for s in ('marble', 'granite'):
@@ -221,7 +224,7 @@ ALL_ORDER = ['camouflage-green', 'pink-patagonia', 'cristallo-tiffany', 'pink-rh
 def all_materials():
     path = '/all-materials'
     title = 'Natural Stone Library London | %d Stones & Slabs | Marla Stone' % len([m for m in B.MAT if m['Visible'] != 'false'])
-    desc = 'Browse %d natural stones in one library: marble, quartzite, granite, travertine, limestone, onyx and semi-precious slabs for worktops, bathrooms and floors in London.' % len([m for m in B.MAT if m['Visible'] != 'false'])
+    desc = 'Browse %d natural stones: marble, quartzite, granite, travertine, limestone, onyx and semi-precious slabs for worktops, bathrooms and floors in London.' % len([m for m in B.MAT if m['Visible'] != 'false'])
     ms = sorted(B.MAT, key=lambda m: ALL_ORDER.index(m['Slug']) if m['Slug'] in ALL_ORDER else 9999)
     types = [(s, B.CATS[s]['Category Link Label'] or s.title()) for s in B.MAIN_CATS if any(m['Material Category'] == s for m in ms)]
     filt = '<label class="mfilter">Stone type<select id="mfilter"><option value="">All</option>%s</select></label>' % ''.join('<option value="%s">%s</option>' % (s, E(l)) for s, l in types)
@@ -239,7 +242,7 @@ def all_materials():
 def projects_index():
     path = '/projects'
     title = 'Natural Stone Projects London | Homes & Hotels | Marla Stone'
-    desc = 'Selected stonework projects across residential, hospitality and commercial interiors — staircases, bathrooms, flooring, cladding and bespoke stone details delivered end to end.'
+    desc = 'Stonework projects across homes, hotels and commercial interiors: staircases, bathrooms, flooring, cladding and bespoke stone details, delivered end to end.'
     cats = sorted(B.PCATS.values(), key=lambda c: int(c['Sort Order'] or 99))
     ccards = ''.join(otile('/projects/' + c['Slug'], picture(c['Hero Image'], 'projects-' + c['Slug'], c['Hero Image Alt Text'], '(max-width:820px) 92vw, 440px'), E(c['Title']), c['Intro Text']).replace('<a class="otile"', '<a id="pc-%s" class="otile"' % c['Slug'], 1) for c in cats)
     PSHORT = {'cultural-public-spaces': 'Cultural & Public'}
@@ -312,7 +315,7 @@ SERV_ORDER = ['natural-stone-export', 'natural-stone-interior-design-london', 'm
 def services_index():
     path = '/services'
     title = 'Stone Supply, Fabrication & Installation London | Marla Stone'
-    desc = 'Stone services across London: slab sourcing and selection, cut-to-size fabrication in our own workshop, and specialist installation of worktops, bathrooms, staircases, flooring and bespoke stonework.'
+    desc = 'Stone services in London: slab sourcing and selection, cut-to-size fabrication in our own workshop, and installation of worktops, bathrooms, stairs and floors.'
     steps = [('1. Material Direction', 'We help compare <a href="/materials/marble">marble</a>, <a href="/materials/quartzite">quartzite</a>, <a href="/materials/travertine">travertine</a>, <a href="/materials/limestone">limestone</a>, <a href="/materials/onyx">onyx</a>, <a href="/materials/granite">granite</a> and <a href="/materials/quartz">quartz</a> based on the room, use, finish and design intent.',
               'z3X49JNVL12HXcXnFQ3CZPJhJoQ.webp', 'rosso-levanto-marble-bathroom-concept', 'Rosso Levanto marble bathroom concept with burgundy stone walls, vanity surfaces and shower detailing.', 'v3XDFzbtLMQknF5Xf28z60q2JA.webp', 'rosso-levanto-marble-swatch'),
              ('2. Fabrication Detail', 'We plan slab size, veining, edge profiles, joints, mitred details, book-matching and how the stone works with joinery, lighting and surrounding materials.',
@@ -355,7 +358,7 @@ def guides_index():
 def quarry():
     path = '/our-quarry'
     title = 'Our Quarry: Deep Green Marble, Safranbolu | Marla Stone'
-    desc = 'Marla Stone quarries its own stone in Safranbolu, Turkey: Deep Green marble (Diabase), Grinette and Safran Rouge. Tested data, UK stock, cut and installed in London.'
+    desc = 'Marla Stone quarries its own stone in Safranbolu, Turkey: Deep Green marble (Diabase), Grinette and Safran Rouge. Tested, UK stock, installed in London.'
     def fig(fid, name, alt):
         return '<button type="button" aria-label="Enlarge photo">%s</button>' % pic(fid, name, alt, '(max-width:820px) 46vw, 400px')
     stones = [('4G7ehNKhVHuncDZwVOpNu8BKQ.jpg', 'deep-green-diabase-polished-surface', 'Polished Deep Green Diabase marble surface with white veins, an exclusive green stone from our own Safranbolu quarry, in UK stock', 'Deep Green Diabase', 'A deep green stone with fine white veining, found only in our quarry. Tested for floors, walls, facades, pools and showers, inside and out.', '/material/deep-green'),
@@ -443,7 +446,7 @@ def about():
     """Rebuilt from measurements of the live page (1440 px), 3 Dec 2026."""
     path = '/about-us'
     title = 'About Marla Stone London | Natural Stone Atelier, 20+ Years'
-    desc = 'A London natural stone atelier with over 20 years of experience — sourcing, fabricating and installing marble, travertine, limestone, onyx and quartzite for private residences, hotels and commercial interiors.'
+    desc = 'London natural stone atelier with 20+ years of experience: sourcing, fabricating and installing marble, onyx, travertine and quartzite for homes and hotels.'
     atelier = [('Designed and Detailed In-House', 'Every project at Marla Stone is designed and detailed by our in-house architects. The work begins with the stone itself — slab selection, vein direction, book-matching and joint planning are resolved on the drawing before the first cut is made, so the finished marble, travertine or quartzite surface looks intentional rather than assembled.'),
                ('A Working Stone Library in London', 'Our curated <a href="/all-materials">stone library</a> brings together hundreds of natural stones — Calacatta and Carrara marbles, Roman travertines, onyx, quartzite, limestone and granite — as a working selection tool for clients, architects and interior designers. It is built from two decades of knowing how each material behaves in real interiors: which marbles suit a <a href="/services/natural-stone-worktops-london">kitchen worktop</a>, which travertines belong in a <a href="/services/bathroom-stone-projects-london">bathroom or spa</a>, which stones carry a staircase or a feature wall.'),
                ('Fabrication and Installation Under One Roof', '<a href="/services/stone-fabrication-london">Cut-to-size fabrication</a> and <a href="/services/marble-stone-installation-london">specialist stone installation</a> sit within the same team. That is how tolerances hold, how book-matched walls align, and how large stone packages — from a single London townhouse to a full hotel programme — stay consistent from first drawing to final polish.'),
@@ -494,7 +497,7 @@ def contact():
     """Rebuilt to match the live page (centred column, underlined fields, file drop), 3 Dec 2026."""
     path = '/contact'
     title = 'Contact Marla Stone London | Atelier Visits & Enquiries'
-    desc = 'Get in touch about a natural stone project in London. Call 07423 290778, email info@marlastone.co.uk, or arrange a visit to our atelier to see materials in person.'
+    desc = 'Contact Marla Stone about a natural stone project in London. Call 07423 290778, email info@marlastone.co.uk or visit our atelier to see materials.'
     soc = ''.join('<a href="%s" rel="noopener" aria-label="%s">%s</a>' % (u, E(l), i) for u, l, i in B._SOC)
     main = f"""<div class="hero cover ab-hero tall full" style="--pos:49.5% 48.7%">{pic('contact-video-poster.jpg', 'contact-marla-stone-london-street-night', 'Rainy night street in central London with red buses and light reflections, near the Marla Stone office on Great Portland Street', eager=True)}<video class="hv" data-rate="0.65" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="/assets/video/london-street-night-720.mp4" type="video/mp4" media="(max-width:820px)"><source src="/assets/video/london-street-night-1080.mp4" type="video/mp4"></video>
 <div class="hero-copy"><h1>CONTACT MARLA STONE LONDON</h1><p>Discuss a natural stone project, arrange slab selection or share drawings for a London interior, kitchen, bathroom, furniture or exterior stone installation.</p></div><nav class="ct-strip" aria-label="Contact options"><a href="#enquiry"><small>Email</small>info@marlastone.co.uk</a><a href="#enquiry"><small>WhatsApp</small>+44 7423 290778</a><a href="#ct-addr"><small>Studio</small>Great Portland Street, London</a><a href="#ct-addr"><small>Factory</small>Great Amwell, Hertfordshire</a><a href="#enquiry"><small>Enquiry form</small>Send drawings &amp; photos</a></nav><a class="scrl" href="#ct-start" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a></div><span id="ct-start"></span>
@@ -569,7 +572,7 @@ def privacy():
 def home():
     path = '/'
     title = 'Natural Stone Supplier, Fabricator & Installer London | Marla Stone'
-    desc = 'Natural stone supplier, fabricator and installer in London: marble, quartzite, travertine, limestone and onyx for worktops, bathrooms and floors, from our own quarry and factories.'
+    desc = 'Natural stone supplier, fabricator and installer in London: marble, quartzite, travertine and onyx for worktops, bathrooms and floors, from our own quarry.'
     feat = [('regents-crescent', '2,400 m²'), ('private-residence-dormans-park', '743 m²'), ('private-residence-totteridge', '850 m²'),
             ('victoria-road-kensington', '350 m²'), ('peninsula-hotel', '22,000 m²'), ('timothy-oulton-surfaces-showroom', '225 m²')]
     fcards = ''.join(B.pcard(B.PROJ[s]).replace('<b>', '<span class="lot-tag">%s</span><b>' % a, 1) for s, a in feat)

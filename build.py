@@ -143,6 +143,18 @@ OUT = os.path.join(ROOT, 'assets', 'stone')
 os.makedirs(OUT, exist_ok=True)
 
 
+def _built(outdir, name, widths=(480, 800)):
+    """Sizes already written for an image (used when the source originals in _src-images are not on this machine)."""
+    have = sorted(int(f[len(name) + 1:-5]) for f in os.listdir(outdir) if re.fullmatch(re.escape(name) + r'-\d+\.webp', f))
+    if not have:
+        return None
+    extra = [w for w in have if w not in widths]
+    top = min(extra) if extra else have[-1]
+    ws = [w for w in have if w in widths and w < top] + [top]
+    im = Image.open(os.path.join(outdir, '%s-%d.webp' % (name, top)))
+    return name, ws, im.width, im.height
+
+
 def seo_name(m):
     n = (m['Needed File Name'] or (m['Slug'] + '-slab.jpg')).rsplit('.', 1)[0]
     return re.sub(r'[^a-z0-9-]+', '-', n.lower()).strip('-')
@@ -151,9 +163,9 @@ def seo_name(m):
 def pics(m):
     """Write SEO-named webp sizes for a material's main image; return (name, widths, w, h) or None if source missing."""
     src = os.path.join(SRC, m['Main Image'].split('/')[-1])
-    if not os.path.exists(src):
-        return None
     name = seo_name(m)
+    if not os.path.exists(src):
+        return _built(OUT, name)
     im = Image.open(src).convert('RGB')
     ws = [w for w in (480, 800) if w < im.width] + [im.width]
     for w in ws:
@@ -189,10 +201,10 @@ def cdn(url, w, h=None):
         return url
     base = url.split('/')[-1].split('?')[0]
     src = os.path.join(PROJ_SRC, base)
-    if os.path.exists(src):
-        size = 480 if w <= 480 else 900 if w <= 900 else 1600
-        stem = base.rsplit('.', 1)[0]
-        out = os.path.join(PROJ_OUT, '%s-%d.webp' % (stem, size))
+    size = 480 if w <= 480 else 900 if w <= 900 else 1600
+    stem = base.rsplit('.', 1)[0]
+    out = os.path.join(PROJ_OUT, '%s-%d.webp' % (stem, size))
+    if os.path.exists(src) or os.path.exists(out):
         if not os.path.exists(out):
             im = Image.open(src)
             if size >= im.width:
@@ -206,7 +218,10 @@ def cdn(url, w, h=None):
 
 
 def has_local(url):
-    return 'res.cloudinary.com' in url and os.path.exists(os.path.join(PROJ_SRC, url.split('/')[-1].split('?')[0]))
+    if 'res.cloudinary.com' not in url:
+        return False
+    base = url.split('/')[-1].split('?')[0]
+    return os.path.exists(os.path.join(PROJ_SRC, base)) or bool(_built(PROJ_OUT, base.rsplit('.', 1)[0], (480, 900, 1600)))
 
 
 def project_cards(html_links):
@@ -370,7 +385,7 @@ def local_pic(url, name, widths=(480, 750, 960, 1600)):
     if not os.path.exists(src):
         src = src.rsplit('.', 1)[0] + '.webp'   # static-page images were transferred as webp
     if not os.path.exists(src):
-        return None
+        return _built(IMG_OUT, name, widths)
     im = Image.open(src)
     im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
     ws = [w for w in widths if w < im.width] + [min(im.width, 1920)]

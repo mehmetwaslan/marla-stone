@@ -654,3 +654,4 @@ html{scroll-padding-top:20px}
 .hero h1{font-size:clamp(32px,3.4vw,47px)}.hero.tall.full h1{font-size:clamp(36px,4.3vw,58px)}@media(max-width:820px){.hero h1,.hero.tall.full h1{font-size:clamp(28px,7.4vw,36px)}}
 @media(min-width:821px){nav.pill{background:rgba(247,243,235,.44);color:#f4eee4}}
 @media(min-width:821px){nav.pill{background:rgba(128,100,76,.46);border-color:rgba(255,255,255,.28);color:#f4eee4;text-shadow:none;font-weight:500}nav.pill a:hover{background:rgba(255,255,255,.16)}}
+.brand img{box-shadow:none!important}

@@ -329,7 +329,7 @@ def material(m):
     facts = [('Colour', m['Colour']), ('Veining / Movement', m['Veining / Movement']), ('Origin', m['Origin']),
              ('Finish Options', m['Finish Options']), ('Slab Size', cat.get('Slab Format', '')),
              ('Supply &amp; Export', None)]
-    spec = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, E(v) if v is not None else '%s <a href="%s" rel="noopener">Ask on WhatsApp</a>' % (E(SUPPLY_Q if m['Material Category'] == 'quartz' else SUPPLY), wa))
+    spec = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, (E(v).rstrip('.') + ('. <a href="/tools/slab-calculator">Calculate how many slabs you need</a>' if k == 'Slab Size' else '')) if v is not None else '%s <a href="%s" rel="noopener">Ask on WhatsApp</a>' % (E(SUPPLY_Q if m['Material Category'] == 'quartz' else SUPPLY), wa))
                    for k, v in facts if v is None or v.strip())
     st = INSTOCK.get(slug)
     stock = ('<a class="stock" href="/in-stock/%s"><i></i>In UK stock: %s. <u>View the slabs</u></a>' % (st['Slug'], E(st['Quantity']))) if st else ''

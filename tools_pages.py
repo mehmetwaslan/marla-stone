@@ -4,8 +4,7 @@ import pages as P
 
 CALC_CSS = '''
 .calc{max-width:1060px;margin:0 auto 60px;padding:0 20px;font-family:Figtree,Arial,sans-serif;color:#3d2f26}
-.calc h1{font:400 clamp(30px,4vw,44px)/1.15 "Bodoni Moda",Georgia,serif;margin:10px 0 14px}
-.calc .lede{font-size:17px;line-height:1.6;max-width:760px;margin:0 0 26px}
+.calc .lede{font-size:17px;line-height:1.6;max-width:760px;margin:8px 0 26px}
 .calc .box{background:#fff;border:1px solid #e6dfd3;border-radius:14px;padding:22px;margin-bottom:20px}
 .calc h2{font:500 19px/1.3 Figtree,Arial,sans-serif;margin:0 0 14px}
 .calc table{width:100%;border-collapse:collapse}
@@ -93,7 +92,6 @@ def slab_calculator():
     ]
     faq_html, faq_ld = P.faq('Slab calculator questions', faq_items)
     body = f'''<div class="calc">
-<h1>Stone Slab Calculator</h1>
 <p class="lede">Enter the pieces from your drawing and the size of the slab. The calculator lays the pieces out on the slabs and shows how many you need to order, for marble, quartzite, granite, travertine or any natural stone.</p>
 <div class="box"><h2>1. Your pieces (cm)</h2>
 <table><thead><tr><th>Piece</th><th>Length</th><th>Width</th><th>Qty</th><th></th></tr></thead><tbody id="pcs"></tbody></table>
@@ -109,11 +107,12 @@ def slab_calculator():
 <p>The result is a first estimate for budgeting and slab selection. For an exact cut plan on real slabs, including joints, bookmatching and cut-outs, see our <a href="/services/stone-fabrication-london">stone fabrication service</a> or <a href="/contact">send us your drawings</a>. You can also browse <a href="/in-stock">slabs in stock</a> at our Great Amwell workshop.</p></div>
 {faq_html}
 </div>'''
-    main = f'<div class="hero short"></div><main>{P.crumbs(("Slab calculator", path))}<style>{CALC_CSS}</style>{body}</main><script>{CALC_JS}</script>'
+    hero_html = P.hero('slab-calculator-hero.webp', 'slab-calculator-hero', 'Rosa Portogallo marble slab with a stone cutting plan marked out for worktop and vanity pieces, used for the Marla Stone slab calculator.', 'Stone Slab Calculator', 'How many marble, quartzite or granite slabs you need, with a cutting plan for each slab.')
+    main = f'{hero_html}<main>{P.crumbs(("Slab calculator", path))}<style>{CALC_CSS}</style>{body}</main><script>{CALC_JS}</script>'
     ld = [P.crumb_ld(('Slab calculator', path)), faq_ld,
           {"@context": "https://schema.org", "@type": "WebApplication", "name": "Stone Slab Calculator", "url": "https://www.marlastone.co.uk" + path,
            "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "description": desc,
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"},
            "publisher": {"@id": "https://www.marlastone.co.uk/#business"}}]
-    write(path, shell(path, title, desc, main, ld=ld))
+    write(path, shell(path, title, desc, main, og_image=P.pic_url(P.FR + 'slab-calculator-hero.webp', 'slab-calculator-hero'), ld=ld))
     return path

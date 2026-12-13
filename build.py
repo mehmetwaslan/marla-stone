@@ -233,7 +233,8 @@ def project_cards(html_links):
 # phrase -> service page; first match per service is linked, text inside existing links is left alone
 AUTOLINK = [
     (r'kitchen worktops?|worktops?|kitchen islands?|countertops?|splashbacks?', 'natural-stone-worktops-london'),
-    (r'bathrooms?|vanity tops?|vanities|vanity|shower walls?|showers?|wet rooms?', 'bathroom-stone-projects-london'),
+    (r'vanity tops?|vanity units?|vanities|vanity', 'marble-vanity-tops-london'),
+    (r'bathrooms?|shower walls?|showers?|wet rooms?', 'bathroom-stone-projects-london'),
     (r'fireplace surrounds?|fireplaces?|bespoke furniture|coffee tables?|dining tables?|console tables?|side tables?|tables?|bar tops?|bar fronts?|furniture', 'bespoke-stone-furniture-london'),
     (r'facades?|exterior cladding|cladding|terraces?|pool surrounds?|pools?|paving|garden', 'garden-paving-exterior-stone-london'),
     (r'flooring|floors?|feature walls?|wall cladding|staircases?|stairs', 'marble-stone-installation-london'),

@@ -158,7 +158,7 @@ def stock_page(r):
 <div class="cta left"><a class="btn solid" href="{TEL}">Call</a><a class="btn" href="{wa}" rel="noopener">WhatsApp</a><a class="btn" href="{mail}">Email</a></div>
 <p class="inline-links"><a href="/material/{m['Slug']}">About this stone</a>{''.join('<a href="%s">%s</a>' % x for x in L['links'])}</p></div></section>
 <div class="lot-text">{''.join('<p>%s</p>' % t for t in L['text'])}</div>
-<section class="related"><div class="rel-head"><h2>{E(L['name'])} bundles in stock</h2><div class="rel-text"><p>Sizes are approximate. Every bundle can be viewed at Great Amwell, Hertfordshire before you choose.</p></div></div>
+<section class="related"><div class="rel-head"><h2>{E(L['name'])} bundles in stock</h2><div class="rel-text"><p>Sizes are approximate. Every bundle can be viewed at Great Amwell, Hertfordshire before you choose. To see how many slabs your pieces need, use our <a href="/tools/slab-calculator">slab calculator</a>.</p></div></div>
 <div class="tablewrap"><table class="bundles"><thead><tr><th>Bundle</th><th>Slab size</th><th>Thickness and finish</th><th></th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <dialog id="lb"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
 {section('Other slabs in stock', 'Other lots held at our Great Amwell workshop.', others, 'lots', ('/in-stock', 'All slabs in stock'))}

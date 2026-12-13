@@ -8,8 +8,8 @@
 "2026-12-13"
 ],
 "/all-materials": [
-"be3b1c2e4cb5f02b",
-"2026-12-12"
+"60524bd6e7d665c7",
+"2026-12-13"
 ],
 "/contact": [
 "fe4df3f785b6b9d7",
@@ -176,7 +176,7 @@
 "2026-12-13"
 ],
 "/material/amethyst": [
-"5c1ce75bf7920750",
+"7f65f733a9ca8a57",
 "2026-12-13"
 ],
 "/material/andromeda-white": [
@@ -240,7 +240,7 @@
 "2026-12-13"
 ],
 "/material/azul-platino": [
-"b1095cfecd788360",
+"f4360c542b9c8588",
 "2026-12-13"
 ],
 "/material/baltic-brown": [
@@ -352,7 +352,7 @@
 "2026-12-13"
 ],
 "/material/black-agate": [
-"f6c34106d6df7f2d",
+"380251163f528e88",
 "2026-12-13"
 ],
 "/material/black-emperador": [
@@ -544,7 +544,7 @@
 "2026-12-13"
 ],
 "/material/carmen-red": [
-"b260e6c91df8846c",
+"cf39cdaba23b981f",
 "2026-12-13"
 ],
 "/material/cast-glass": [
@@ -876,7 +876,7 @@
 "2026-12-13"
 ],
 "/material/crystal-quartz": [
-"7c290a518746b448",
+"12aa6833600d1c28",
 "2026-12-13"
 ],
 "/material/da-vinci-quartzite": [
@@ -900,7 +900,7 @@
 "2026-12-13"
 ],
 "/material/desert-grey": [
-"15b8e0c76cbe3fa2",
+"211e1be21bd9943a",
 "2026-12-13"
 ],
 "/material/dover-white": [
@@ -932,7 +932,7 @@
 "2026-12-13"
 ],
 "/material/eramosa-vein-cut": [
-"7a317d67513f0cfd",
+"073050fd0c15bbcb",
 "2026-12-13"
 ],
 "/material/explosion-blue": [
@@ -1100,7 +1100,7 @@
 "2026-12-13"
 ],
 "/material/jasper": [
-"d2cc02cd5a6f7d32",
+"1f7a4ac595dee9e8",
 "2026-12-13"
 ],
 "/material/jerusalem-gold": [
@@ -1140,7 +1140,7 @@
 "2026-12-13"
 ],
 "/material/labradorite": [
-"00ac7dde7e4c2847",
+"a356cde25f7ccacd",
 "2026-12-13"
 ],
 "/material/labradorite-bianca": [
@@ -1524,7 +1524,7 @@
 "2026-12-13"
 ],
 "/material/rose-quartz": [
-"45118aa70754a571",
+"8837a3691bf5053b",
 "2026-12-13"
 ],
 "/material/rosso-alicante": [
@@ -1608,7 +1608,7 @@
 "2026-12-13"
 ],
 "/material/smoky-quartz": [
-"874be4ed41a63a2b",
+"c56c6f2c943ecbfa",
 "2026-12-13"
 ],
 "/material/sodalite-blue": [
@@ -1716,7 +1716,7 @@
 "2026-12-13"
 ],
 "/material/venetian-terrazzo": [
-"2575ea791bf0e6b0",
+"3c4d26c3b755cc52",
 "2026-12-13"
 ],
 "/material/verde-alpi": [
@@ -1848,8 +1848,8 @@
 "2026-12-13"
 ],
 "/materials/backlit-stones": [
-"cf36da685bfd8720",
-"2026-12-12"
+"fb56719e665a1009",
+"2026-12-13"
 ],
 "/materials/beige-marble": [
 "6a3a6dc77f45f3ed",
@@ -1868,8 +1868,8 @@
 "2026-12-12"
 ],
 "/materials/brown-marble": [
-"936307eb0d0addc3",
-"2026-12-12"
+"2fc7949d1cec3238",
+"2026-12-13"
 ],
 "/materials/calacatta-marble": [
 "cacabca85518ed46",
@@ -1880,16 +1880,16 @@
 "2026-12-12"
 ],
 "/materials/emperador-marble": [
-"af43ff1fee0062b8",
-"2026-12-12"
+"c0f0f9a173b079a4",
+"2026-12-13"
 ],
 "/materials/granite": [
-"9750f3f3cfe20104",
-"2026-12-12"
+"74d547f760b00062",
+"2026-12-13"
 ],
 "/materials/granite-worktops": [
-"f6adc4683e9ea920",
-"2026-12-12"
+"ab89cce164893dc3",
+"2026-12-13"
 ],
 "/materials/green-granite": [
 "44e81bed96aea107",
@@ -1900,12 +1900,12 @@
 "2026-12-12"
 ],
 "/materials/grey-granite": [
-"ca373f8a9e61ae61",
-"2026-12-12"
+"03a898b05d374087",
+"2026-12-13"
 ],
 "/materials/grey-marble": [
-"addf80d5435feeb5",
-"2026-12-12"
+"4f63e9f8be1ba2f0",
+"2026-12-13"
 ],
 "/materials/italian-marble": [
 "30833f67fd31cda4",
@@ -1916,12 +1916,12 @@
 "2026-12-12"
 ],
 "/materials/marble": [
-"2f1d0fefbf0ba0b8",
-"2026-12-12"
+"d9f1a8310ae269c2",
+"2026-12-13"
 ],
 "/materials/marble-worktops": [
-"a53affd59c4c47d1",
-"2026-12-12"
+"a57c0351d2662e9e",
+"2026-12-13"
 ],
 "/materials/onyx": [
 "06752d5bc9f146e9",
@@ -1944,20 +1944,20 @@
 "2026-12-12"
 ],
 "/materials/red-granite": [
-"66cd22135b4eeea6",
-"2026-12-12"
+"fa83a470f6f45bdb",
+"2026-12-13"
 ],
 "/materials/red-marble": [
 "79f350f500db0571",
 "2026-12-12"
 ],
 "/materials/semi-precious": [
-"7d26f1026ff26b9c",
-"2026-12-12"
+"0f8e7049c795476d",
+"2026-12-13"
 ],
 "/materials/speciality": [
-"7352c67808c2ee73",
-"2026-12-12"
+"bb0d3e70d574e91d",
+"2026-12-13"
 ],
 "/materials/travertine": [
 "d6e98a24dfde4030",

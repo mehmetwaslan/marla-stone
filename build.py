@@ -58,7 +58,7 @@ def clean_rich(s):
 
 NAV = [('/', 'Home'), ('/materials', 'Materials'), ('/projects', 'Projects'), ('/services', 'Services'),
        ('/guides', 'Guides'), ('/about-us', 'About'), ('/our-quarry', 'Our Quarry'), ('/contact', 'Contact')]
-LOGO = '<img src="/assets/marla-stone-logo-box.png" alt="Marla Stone London logo" width="140" height="140">'
+LOGO = '<img src="/assets/marla-stone-logo-white.png" alt="Marla Stone London logo" width="150" height="97">'
 WA = 'https://wa.me/447423290778'
 _SOC = [('https://www.instagram.com/marlalondon.co.uk/', 'Marla Stone London on Instagram', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="#fff" stroke="none"/></svg>'),
         ('https://www.facebook.com/marlalondon.co.uk/', 'Marla Stone London on Facebook', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-7.5h2.7l.5-3.3h-3.2V8.3c0-1 .4-1.7 1.8-1.7h1.6V3.7c-.5-.1-1.5-.2-2.5-.2-2.6 0-4.2 1.5-4.2 4.300v2.400H8.3v3.300h2.900V21z"/></svg>'),
@@ -105,7 +105,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta name="google-site-verification" content="W4JkHV0FDdnaC_WBC4IsAW5QacCBZ6Pbl0Du-Vy7wUA"><meta name="msvalidate.01" content="E43BB87C475EFDAD4AA33E3E35DE82EB"><meta name="p:domain_verify" content="221f6b49d132baffc584d63f01ce99d8">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="preload" as="style" href="/fonts2.css?v=2" id="f2" fetchpriority="low"><noscript><link rel="stylesheet" href="/fonts2.css?v=2"></noscript><link rel="stylesheet" href="/site.css?v=91">{fpre}{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="preload" as="style" href="/fonts2.css?v=2" id="f2" fetchpriority="low"><noscript><link rel="stylesheet" href="/fonts2.css?v=2"></noscript><link rel="stylesheet" href="/site.css?v=92">{fpre}{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}

@@ -985,3 +985,6 @@ if __name__ == '__main__':
     if not only or 'static' in only:
         import pages
         print(len(pages.run()), 'static pages')
+    if not only:
+        import feeds
+        print(sum(feeds.build().values()), 'Pinterest feed items')

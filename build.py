@@ -584,7 +584,9 @@ def guide(g):
     fmt = lambda d: '%d %s %s' % (int(d[8:10]), ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(d[5:7]) - 1], d[:4])
     byline = '<p class="byline">By <b>Mem Aslan</b>, founder of Marla Stone London <span>·</span> Published <time datetime="%s">%s</time>%s</p>' % (
         date, fmt(date), (' <span>·</span> Updated <time datetime="%s">%s</time>' % (upd, fmt(upd))) if upd != date else '')
-    main = f"""<div class="hero tall">{picture(g['Image'], 'guide-' + slug, g['Image:alt'] or g['Title'], '100vw', eager=True)}
+    vm = re.search(r'-(v\d+)\.\w+$', g['Image'])
+    gname = 'guide-' + slug + ('-' + vm.group(1) if vm else '')   # a -v2 image name gives new file names, so caches refresh
+    main = f"""<div class="hero tall">{picture(g['Image'], gname, g['Image:alt'] or g['Title'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(g['Title'])}</h1><p>{E(g['Subtitle'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/guides">Guides</a><span>&gt;</span><b>{E(g['Short Title'] or g['Title'])}</b></nav>
 {byline}
@@ -593,7 +595,7 @@ def guide(g):
 <section class="help"><h3>Need help choosing the right material?</h3><p>Share your project details and our team will help you review available slabs, finishes, quantities and pricing options.</p>
 <div class="cta"><a class="btn solid" href="{WA}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
 <a class="more" href="/guides">All natural stone guides</a></section></main>"""
-    hero_url = pic_url(g['Image'], 'guide-' + slug)
+    hero_url = pic_url(g['Image'], gname)
     ld = [fix_ld(g['GuideSchemaJSON'], 'guide-' + slug + '-ld', hero_url) if g['GuideSchemaJSON'].strip().startswith(('{', '[')) else None]
     if ld[0]:
         try:

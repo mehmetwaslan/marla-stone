@@ -58,7 +58,7 @@ def clean_rich(s):
 
 NAV = [('/', 'Home'), ('/materials', 'Materials'), ('/projects', 'Projects'), ('/services', 'Services'),
        ('/guides', 'Guides'), ('/about-us', 'About'), ('/our-quarry', 'Our Quarry'), ('/contact', 'Contact')]
-LOGO = '<img src="/assets/marla-stone-logo-white-clean.png" alt="Marla Stone London logo" width="150" height="91">'
+LOGO = '<img src="/assets/marla-stone-logo-white.svg" alt="Marla Stone London logo" width="150" height="92">'
 WA = 'https://wa.me/447423290778'
 _SOC = [('https://www.instagram.com/marlalondon.co.uk/', 'Marla Stone London on Instagram', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="#fff" stroke="none"/></svg>'),
         ('https://www.facebook.com/marlalondon.co.uk/', 'Marla Stone London on Facebook', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-7.5h2.7l.5-3.3h-3.2V8.3c0-1 .4-1.7 1.8-1.7h1.6V3.7c-.5-.1-1.5-.2-2.5-.2-2.6 0-4.2 1.5-4.2 4.300v2.400H8.3v3.300h2.900V21z"/></svg>'),
@@ -71,7 +71,7 @@ FOOT = '''<footer><div class="in">
 <div class="f-top"><div class="social">%s</div><a class="f-cta" href="/contact">Start the conversation</a></div>
 <h3 class="f-h">Discuss Your Stone Project</h3>
 <p class="f-p">Share your drawings, material direction or project brief with Marla Stone. We can advise on suitable stone, slab selection, fabrication details and specialist installation for your London project.</p>
-<div class="f-box"><div class="f-tagwrap"><a class="f-logo" href="/"><img src="/assets/marla-stone-logo-white.png" alt="Marla Stone London logo" width="130" height="84" loading="lazy"></a>
+<div class="f-box"><div class="f-tagwrap"><a class="f-logo" href="/"><img src="/assets/marla-stone-logo-white.svg" alt="Marla Stone London logo" width="130" height="79" loading="lazy"></a>
 <p class="f-tag">Natural stone atelier for marble, travertine, limestone, onyx, quartzite, granite and quartz interiors, worktops, bathrooms, gardens and bespoke stonework.</p></div><i class="f-line"></i>
 <div class="f-col"><h4>Company</h4><a href="/">Home</a><a href="/about-us">About Us</a><a href="/our-quarry">Our Quarry</a><a href="/projects">Projects</a><a href="/guides">Natural Stone Guide</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a></div>
 <div class="f-col"><h4>Materials</h4><a href="/materials">All Categories</a><a href="/materials/marble">Marble</a><a href="/materials/granite">Granite</a><a href="/materials/quartzite">Quartzite</a><a href="/materials/travertine">Travertine</a><a href="/materials/limestone">Limestone</a><a href="/materials/onyx">Onyx</a><a href="/all-materials">All Materials</a><a href="/in-stock">In Stock</a></div>

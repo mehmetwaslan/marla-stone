@@ -544,13 +544,19 @@ def service(x):
 
 
 # ---------------------------------------------------------------- guides
+
+def gimg(g):
+    """File-name stem for a guide's hero; an image named ...-v2.webp gets new file names so caches refresh."""
+    vm = re.search(r'-(v\d+)\.\w+$', g.get('Image', ''))
+    return 'guide-' + g['Slug'] + ('-' + vm.group(1) if vm else '')
+
 GUIDES = [g for g in load('guides.csv') if g.get(':draft') != 'true']
 GUIDES.sort(key=lambda g: g['Date'], reverse=True)
 
 
 def gcard(g):
     return '<a class="card pcard" href="/guides/%s">%s<b>%s</b><small>%s</small></a>' % (
-        g['Slug'], picture(g['Image'], 'guide-' + g['Slug'], g['Image:alt'] or g['Title'], '(max-width:820px) 92vw, 440px'), E(g['Short Title'] or g['Title']), E(g['Category etq']))
+        g['Slug'], picture(g['Image'], gimg(g), g['Image:alt'] or g['Title'], '(max-width:820px) 92vw, 440px'), E(g['Short Title'] or g['Title']), E(g['Category etq']))
 
 
 LASTMOD = {}
@@ -584,8 +590,7 @@ def guide(g):
     fmt = lambda d: '%d %s %s' % (int(d[8:10]), ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(d[5:7]) - 1], d[:4])
     byline = '<p class="byline">By <b>Mem Aslan</b>, founder of Marla Stone London <span>·</span> Published <time datetime="%s">%s</time>%s</p>' % (
         date, fmt(date), (' <span>·</span> Updated <time datetime="%s">%s</time>' % (upd, fmt(upd))) if upd != date else '')
-    vm = re.search(r'-(v\d+)\.\w+$', g['Image'])
-    gname = 'guide-' + slug + ('-' + vm.group(1) if vm else '')   # a -v2 image name gives new file names, so caches refresh
+    gname = gimg(g)
     main = f"""<div class="hero tall">{picture(g['Image'], gname, g['Image:alt'] or g['Title'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(g['Title'])}</h1><p>{E(g['Subtitle'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/guides">Guides</a><span>&gt;</span><b>{E(g['Short Title'] or g['Title'])}</b></nav>
@@ -608,7 +613,7 @@ def guide(g):
             ld = [json.dumps(j, ensure_ascii=False)]
         except ValueError:
             pass
-    write(path, shell(path, g['SEO Title'], g['SEO Description'], main, cur='/guides', og_image=pic_url(g['Image'], 'guide-' + slug), ld=ld))
+    write(path, shell(path, g['SEO Title'], g['SEO Description'], main, cur='/guides', og_image=pic_url(g['Image'], gname), ld=ld))
     return path
 
 

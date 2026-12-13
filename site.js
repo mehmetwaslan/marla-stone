@@ -64,3 +64,5 @@ document.querySelectorAll('video[data-rate]').forEach(function(v){var r=parseFlo
 document.querySelectorAll('.mstrip a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;document.querySelectorAll('.otile.hov').forEach(function(x){x.classList.remove('hov')});setTimeout(function(){t.classList.add('hov');setTimeout(function(){t.classList.remove('hov')},3500)},650)})});
 
 if(/[?&]nav=glass/.test(location.search))document.documentElement.classList.add('navglass');if(/[?&]nav=side/.test(location.search))document.documentElement.classList.add('navside');
+
+(function(){if(!document.documentElement.classList.contains('navside'))return;var n=document.getElementById('nav'),s=document.querySelector('.hm-stock');if(!n||!s)return;function f(){var r=n.getBoundingClientRect(),h=s.offsetParent?s.offsetParent.getBoundingClientRect().top:0;s.style.top=(r.bottom-h+14)+'px'}f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f)})();

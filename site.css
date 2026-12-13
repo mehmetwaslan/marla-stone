@@ -642,3 +642,4 @@ html{scroll-padding-top:20px}
 .hero.tall.full .scrl{position:relative;z-index:3;left:auto;bottom:auto;transform:none;margin:4px auto 0}
 .hero.tall.full .scrl svg{padding:10px}
 }
+@media(max-width:820px){.hero.tall.full{min-height:100svh!important}}

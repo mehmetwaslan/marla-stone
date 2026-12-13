@@ -29,7 +29,7 @@ REDIRECTS = {
  '/project/camiler': '/projects',
  '/guides/marble-installation-london': '/services/marble-stone-installation-london',
  '/services/kitchen-worktops-london': '/services/natural-stone-worktops-london',
- '/materials/marble-tiles': '/services/stone-fabrication-london',
+ '/materials/marble-tiles': '/services/marble-flooring-london',
  '/materials/marble-slabs': '/materials/marble',
  # old addresses that still have links pointing at them (Semrush, Dec 2026)
  '/about-3': '/about-us',
@@ -238,6 +238,7 @@ AUTOLINK = [
     (r'marble dining tables?|marble tables?|dining tables?|coffee tables?|side tables?|table tops?', 'marble-dining-tables-london'),
     (r'fireplace surrounds?|fireplaces?|bespoke furniture|console tables?|tables?|bar tops?|bar fronts?|furniture', 'bespoke-stone-furniture-london'),
     (r'facades?|exterior cladding|cladding|terraces?|pool surrounds?|pools?|paving|garden', 'garden-paving-exterior-stone-london'),
+    (r'marble flooring|marble floors?|marble floor tiles?|floor tiles?', 'marble-flooring-london'),
     (r'flooring|floors?|feature walls?|wall cladding|staircases?|stairs', 'marble-stone-installation-london'),
     (r'hotels?|lobbies|lobby|reception desks?|restaurants?|hospitality|commercial interiors?', 'commercial-hospitality-stone-london'),
     (r'resealed|sealed|sealing|sealer|etch(?:es|ing)?', 'stone-care-maintenance-london'),

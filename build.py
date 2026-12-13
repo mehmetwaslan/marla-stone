@@ -95,7 +95,7 @@ def _tc(m):
 
 def shell(path, title, desc, main, cur='', og_image='', ld=()):
     fpre = '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bodoni-moda-latin-400-normal.woff2" crossorigin>' if 'class="hero ' in main or 'class="hero"' in main else ''
-    main = re.sub(r'<div class="hero-copy"><h1>([^<a-z]*[A-Z][^<a-z]*)</h1>', _tc, main)
+    main = re.sub(r'<div class="hero-copy"><h1>((?:[^<a-z&]|&amp;)*[A-Z](?:[^<a-z&]|&amp;)*)</h1>', _tc, main)
     nav = ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == cur else '', n) for u, n in NAV)
     nav += '<a class="navstock" href="/in-stock"><i aria-hidden="true">●</i>Slabs in stock →</a>'
     lds = ''.join('<script type="application/ld+json">%s</script>' % (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)) for x in ld if x)

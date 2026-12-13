@@ -388,7 +388,9 @@ def local_pic(url, name, widths=(480, 750, 960, 1600)):
         return _built(IMG_OUT, name, widths)
     im = Image.open(src)
     im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
-    cap = 2560 if name.startswith('home-hero-') else 1920
+    cap = 2560 if name.startswith(('home-hero-', 'category-')) else 1920
+    if os.environ.get('PICMAP'):
+        open(os.environ['PICMAP'], 'a').write('%s\t%s\n' % (name, src))
     ws = [w for w in widths if w < im.width] + [min(im.width, cap)]
     for w in ws:
         f = os.path.join(IMG_OUT, '%s-%d.webp' % (name, w))

@@ -60,3 +60,5 @@ if(mf){mf.addEventListener('change',()=>{document.querySelectorAll('#mgrid .mc')
 
 
 document.querySelectorAll('video[data-rate]').forEach(function(v){var r=parseFloat(v.dataset.rate)||1;var s=function(){v.playbackRate=r};s();v.addEventListener('loadedmetadata',s);v.addEventListener('play',s)});
+
+document.querySelectorAll('.mstrip a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;document.querySelectorAll('.otile.hov').forEach(function(x){x.classList.remove('hov')});setTimeout(function(){t.classList.add('hov');setTimeout(function(){t.classList.remove('hov')},3500)},650)})});

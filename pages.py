@@ -19,6 +19,9 @@ def hero(fid, name, alt, h1, sub='', extra='', cls='tall'):
         cls, pic(fid, name, alt, eager=True), h1, '<p>%s</p>' % sub if sub else '', extra)
 
 
+SCRL = '<a class="scrl" href="#main-start" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a>'
+
+
 def crumbs(*items):
     out = ['<a href="/">Home</a>']
     for i, (name, url) in enumerate(items):
@@ -178,7 +181,7 @@ def catcard(c):
     img = picture(tile, 'category-' + c['Slug'] + '-feature', c['Material Page Pics:alt'] or c['Image Caption Title'] or c['Title'], '(max-width:820px) 92vw, 440px') if tile else \
         picture(c['Image'], 'category-' + c['Slug'], c['Hero Image Alt Text'] or c['Image:alt'] or c['Title'], '(max-width:820px) 92vw, 440px')
     return otile('/materials/' + c['Slug'], img,
-                 E(c['Title'].title()), c['Short Desc'])
+                 E(c['Title'].title()), c['Short Desc']).replace('<a class="otile"', '<a id="cat-%s" class="otile"' % c['Slug'], 1)
 
 
 def materials_index():
@@ -191,8 +194,9 @@ def materials_index():
         subs = [o for o in B.CAT_ROWS if o['Category'] == s and o['Slug'] != s]
         groups += '<nav class="subcats" aria-label="%s by colour and type"><b>%s</b>%s</nav>' % (
             s.title(), s.title(), ''.join('<a href="/materials/%s">%s</a>' % (o['Slug'], E(o['Title'].title())) for o in subs))
-    main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'Natural Stone Materials London', 'Marla Stone supplies, selects, fabricates and installs marble, travertine, limestone, onyx, quartzite, granite and quartz for London interiors, kitchens, bathrooms, furniture and exterior stone projects.')}
-<main>{crumbs(('Materials', path))}
+    MSTRIP = '<nav class="ct-strip mstrip" aria-label="Material categories">' + ''.join('<a href="#cat-%s">%s</a>' % (c['Slug'], {'semi-precious': 'Semi-Precious', 'speciality': 'Specialty'}.get(c['Slug'], c['Title'].title())) for c in mains) + '</nav>'
+    main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'Natural Stone Materials London', 'Marla Stone supplies, selects, fabricates and installs marble, travertine, limestone, onyx, quartzite, granite and quartz for London interiors, kitchens, bathrooms, furniture and exterior stone projects.').replace('class="hero tall"','class="hero tall full"',1)[:-6] + MSTRIP + SCRL + '</div>'}
+<main id="main-start">{crumbs(('Materials', path))}
 <a class="stock" href="/in-stock"><i></i>Slabs in UK stock now. <u>View the slabs</u></a>
 {section('Natural stone materials for interiors &amp; exteriors', 'Explore marble, travertine, limestone, onyx, quartzite, granite and quartz for London kitchens, bathrooms, furniture, interiors and exterior stone projects. Marla Stone supports material selection from first direction to slab viewing, fabrication and installation.', ''.join(catcard(c) for c in mains), 'pgrid tiles sq mat')}
 <section class="browse"><h2>Browse by colour and origin</h2>{groups}</section>
@@ -385,7 +389,7 @@ def quarry():
     qhero = hero('gaTJGIYHxqhIeCdJqrWxJRUMVU.jpg', 'oreno-stone-quarry-eflani-safranbolu-aerial', 'Aerial view of the quarry at Eflani, Safranbolu, with cut stone blocks and haul roads', 'OUR OWN QUARRY IN SAFRANBOLU', 'Deep Green Diabase and our Turkish marbles come from our own quarry in Safranbolu: selected at the quarry face, cut in our own factories and installed in London by our own team.', cls='tall svc full')
     qvid = '<video class="hv" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="/assets/video/oreno-quarry-safranbolu-drone-1080.mp4?v=3" type="video/mp4"></video>'
     qhero = qhero.replace('<div class="hero-copy">', qvid + '<div class="hero-copy">', 1)
-    stats = [('2005', '', 'Quarrying at Eflani since'), ('183.49', ' ha', 'Licensed quarry area'), ('20,000', ' t', 'Blocks produced a year'), ('15M', ' m³', 'Visible stone reserve'), ('97', '', 'Deep Green slabs in UK stock')]
+    stats = [('2005', '', 'Quarrying since'), ('183.49', ' ha', 'Licensed area'), ('20,000', ' t', 'Blocks a year'), ('15M', ' m³', 'Visible reserve'), ('97', '', 'Slabs in UK stock')]
     qstats = '<div class="qstats" aria-label="Our quarry in numbers">' + ''.join('<div><b data-n="%s">%s</b><i>%s</i><span>%s</span></div>' % (n, n, u, l) for n, u, l in stats) + '</div>'
     qhero = qhero[:-6] + qstats + '<a class="scrl" href="#qr-start" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a></div>'
     video_ld = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': 'Drone view of our quarry at Eflani, Safranbolu',

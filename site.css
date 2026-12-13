@@ -672,3 +672,4 @@ nav.pill a[aria-current]{text-underline-offset:5px}
 .brand img{width:112px}
 }
 @media(max-width:820px){.brand img{width:76px}}
+@media(min-width:821px){.hm-stock{right:44px}}

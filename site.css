@@ -628,3 +628,4 @@ html{scroll-padding-top:20px}
 .tiles.mat .otile.hov b{background:rgba(92,72,56,0);top:37%}
 .tiles.mat .otile.hov i{max-height:none;margin:0;opacity:1;transform:none}
 .tiles.sq:not(.mat) .otile.hov i{max-height:90px;margin-top:8px;opacity:1}
+@media(min-width:821px){html.navglass nav.pill{background:rgba(247,243,235,.62);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 34px -20px rgba(0,0,0,.55);color:#4a372b}html.navglass nav.pill a:hover{background:rgba(255,255,255,.45)}}

@@ -54,7 +54,7 @@ def build(P):
                  for s, f, c, t, a in guides)
     SL = [('2SolvVCvJ8ZWbsJFNppto0tdJDI.webp', 'tundra-grey-marble-staircase-regents-crescent', "Tundra Grey marble staircase, Regent's Crescent, Marylebone, London"),
           ('06fq3H77SAFSerxGlkAJ3UJCM.webp', 'crema-marfil-marble-staircase-entrance-hall', 'Crema Marfil marble staircase and flooring in a London entrance hall'),
-          ('hall-hero-v2.jpg', 'calacatta-marble-floor-verde-guatemala-inlay-border', 'Calacatta marble flooring with Verde Guatemala inlay border in a luxury London interior'),
+          ('hall-hero-v3.jpg', 'calacatta-marble-floor-verde-guatemala-inlay-borders', 'Calacatta marble flooring with Verde Guatemala inlay border in a luxury London interior'),
           ('4w4g2P5wI53V7pSOnQWY8w34S4.webp', 'calacatta-viola-marble-fireplace', 'Calacatta Viola marble fireplace with bold veining in a bright London living room with matching stone coffee table'),
           ('NXOobCjR3orlPUEGKQkLUWWcM.webp', 'calacatta-viola-marble-kitchen-island', 'Calacatta Viola marble kitchen island with bold purple veining and waterfall edge in a modern London kitchen'),
           ('igbMUmXQmoHVq47BeIbAGHekfRY.webp', 'statuario-marble-curved-staircase', 'Curved staircase clad in Statuario marble with white stone steps and decorative wrought iron railing in a London residence'),

@@ -65,4 +65,4 @@ document.querySelectorAll('.mstrip a[href^="#"]').forEach(function(a){a.addEvent
 
 if(/[?&]nav=glass/.test(location.search))document.documentElement.classList.add('navglass');if(/[?&]nav=side/.test(location.search))document.documentElement.classList.add('navside');
 
-(function(){if(!document.documentElement.classList.contains('navside'))return;var n=document.getElementById('nav'),s=document.querySelector('.hm-stock');if(!n||!s)return;function f(){var r=n.getBoundingClientRect(),h=s.offsetParent?s.offsetParent.getBoundingClientRect().top:0;s.style.top=(r.bottom-h+14)+'px'}f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f)})();
+(function(){if(matchMedia('(max-width:820px)').matches)return;var n=document.getElementById('nav'),s=document.querySelector('.hm-stock');if(!n||!s)return;function f(){var r=n.getBoundingClientRect(),h=s.offsetParent?s.offsetParent.getBoundingClientRect().top:0;s.style.top=(r.bottom-h+14)+'px'}f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f)})();

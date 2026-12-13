@@ -490,7 +490,7 @@ BUSINESS = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusin
             "areaServed": [{"@type": "City", "name": "London"}, {"@type": "Country", "name": "United Kingdom"}],
             "parentOrganization": {"@type": "Organization", "name": "Tasca Stone Group"},
             "sameAs": ["https://www.instagram.com/marlalondon.co.uk/", "https://www.facebook.com/marlalondon.co.uk/", "https://www.linkedin.com/company/marla-stone-london",
-                       "https://www.threads.com/@marlalondon.co.uk", "https://uk.pinterest.com/marlastonelondon/", "https://www.houzz.co.uk/professionals/tiles-stone-and-worktops/marla-stone-london-pfvwgb-pf~156507323"]}
+                       "https://www.threads.com/@marlalondon.co.uk", "https://uk.pinterest.com/marlastonelondon/", "https://www.wikidata.org/wiki/Q142555043", "https://www.houzz.co.uk/professionals/tiles-stone-and-worktops/marla-stone-london-pfvwgb-pf~156507323"]}
 
 
 def contact():

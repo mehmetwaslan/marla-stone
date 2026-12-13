@@ -36,6 +36,8 @@ REDIRECTS = {
  '/contact-8': '/contact',
  '/copy-of-restaurants': '/projects/restaurants-bars',
  '/offices-1': '/projects/commercial-offices',
+ # same stone as /material/bianco-antico (identical title and H1), merged so the two pages stop competing
+ '/material/bianco-antico-quartzite': '/material/bianco-antico',
 }
 FIXLINKS = dict(REDIRECTS)  # links inside the pages go straight to the final address
 
@@ -127,7 +129,7 @@ def write(path, content):
 
 
 # ---------------------------------------------------------------- materials
-MAT = load('material-list.csv')
+MAT = [m for m in load('material-list.csv') if '/material/' + m['Slug'] not in REDIRECTS]
 CATS = {c['Slug']: c for c in load('materials.csv')}
 BY = {m['Slug']: m for m in MAT}
 SUPPLY = ('Available for international project supply. Slabs and cut-to-size pieces are fabricated in our Istanbul factory '

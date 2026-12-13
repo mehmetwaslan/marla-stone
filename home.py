@@ -52,8 +52,8 @@ def build(P):
               ('bespoke-stone-furniture-integrated-sinks-london', 'L8JHzfeNwfoUkIZuqD5CN1yltc.webp', 'Bespoke', 'Bespoke Stone Furniture and Integrated Sinks — Crafted Stone Details for London Interiors', 'Burdur Beige marble powder room vanity with integrated basin in a London home.')]
     gt = ''.join('<a class="hm-tile hm-guide" href="/guides/%s">%s<small>%s</small><em class="arr" aria-hidden="true">→</em><h3>%s</h3></a>' % (s, B.picture(gby[s]['Image'], B.gimg(gby[s]), a, '(max-width:820px) 92vw, 400px') if s in gby else pic(f, 'guide-' + s, a), c, t)
                  for s, f, c, t, a in guides)
-    SL = [('hero-home-pink-marble.jpg', 'rosa-portogallo-pink-marble-bathroom', 'Rosa Portogallo pink marble bathroom with marble wall cladding, niche and double vanity in a London townhouse'),
-          ('2SolvVCvJ8ZWbsJFNppto0tdJDI.webp', 'tundra-grey-marble-staircase-regents-crescent', "Tundra Grey marble staircase, Regent's Crescent, Marylebone, London"),
+    SL = [('2SolvVCvJ8ZWbsJFNppto0tdJDI.webp', 'tundra-grey-marble-staircase-regents-crescent', "Tundra Grey marble staircase, Regent's Crescent, Marylebone, London"),
+          ('hero-home-pink-marble.jpg', 'rosa-portogallo-pink-marble-bathroom', 'Rosa Portogallo pink marble bathroom with marble wall cladding, niche and double vanity in a London townhouse'),
           ('06fq3H77SAFSerxGlkAJ3UJCM.webp', 'crema-marfil-marble-staircase-entrance-hall', 'Crema Marfil marble staircase and flooring in a London entrance hall'),
           ('hall-hero-v3.jpg', 'calacatta-marble-floor-verde-guatemala-inlay-borders', 'Calacatta marble flooring with Verde Guatemala inlay border in a luxury London interior'),
           ('4w4g2P5wI53V7pSOnQWY8w34S4.webp', 'calacatta-viola-marble-fireplace', 'Calacatta Viola marble fireplace with bold veining in a bright London living room with matching stone coffee table'),

@@ -823,6 +823,13 @@ def fr(*vals):
     return ''
 
 
+PROJ_PIC_VER = {'private-residence-dormans-park': '-v2'}   # bump to change a project's cover files (assets are cached 30 days)
+
+
+def pname(slug):
+    return 'project-' + slug + PROJ_PIC_VER.get(slug, '')
+
+
 def proj_hero(p):
     """(url, is_local) for a project's cover: Cloudinary when the CMS has it, otherwise the local copy."""
     u = p['Hero Image'] or p['Image']
@@ -856,7 +863,7 @@ def pcard(q):
     chips = ''.join('<i>%s</i>' % E(x.strip()) for x in q['Applications'].split(';') if x.strip())
     area = '<em>%s</em>' % E(q['Stoneworks']) if q['Stoneworks'].strip() else ''
     return '<a class="hm-proj" href="/project/%s"><span class="hm-ph">%s%s</span><div><h3>%s</h3><p class="loc">%s</p><p class="st">%s</p><p class="ch">%s</p></div></a>' % (
-        q['Slug'], pimg(proj_hero(q), 'project-' + q['Slug'], q['Hero Image Alt Text'] or q['Alt Text'] or q['Project Name'], '(max-width:820px) 92vw, 440px', 880, 660),
+        q['Slug'], pimg(proj_hero(q), pname(q['Slug']), q['Hero Image Alt Text'] or q['Alt Text'] or q['Project Name'], '(max-width:820px) 92vw, 440px', 880, 660),
         area, E(q['Project Name'] or q['Title']), E(q['Location']), E(q['Materials']), chips)
 
 
@@ -869,8 +876,8 @@ def project(p):
         hero_tag = '<img src="%s" srcset="%s 800w, %s 1400w, %s 1920w" sizes="100vw" alt="%s" width="1920" height="1080" fetchpriority="high">' % (cdn(hero, 1920), cdn(hero, 800), cdn(hero, 1400), cdn(hero, 1920), E(halt))
         og = cdn(hero, 1200, 630)
     else:
-        hero_tag = picture(hero, 'project-' + slug, halt, '100vw', eager=True)
-        og = pic_url(hero, 'project-' + slug)
+        hero_tag = picture(hero, pname(slug), halt, '100vw', eager=True)
+        og = pic_url(hero, pname(slug))
     cslug = p['Project Type Slug'] or p['Project Category']
     cname = p['Project Type'] or cslug.title()
     used = set()

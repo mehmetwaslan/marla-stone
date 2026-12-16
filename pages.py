@@ -175,7 +175,7 @@ def stock_page(r):
     rows = ''.join('<tr><th scope="row">%s</th><td>%s</td><td>%s · %s</td><td><a href="%s?text=%s" rel="noopener">Enquire</a></td></tr>' % (
         E(n), E(sz), E(r['Thickness']), E(r['Finish']), WA, E("Hello, I'm interested in %s %s (%s) from your stock." % (L['name'], n, sz)).replace(' ', '%20')) for n, sz in L['bundles'])
     others = ''.join(stock_card(o) for o in STOCK if o['Slug'] != slug)
-    main = f"""<div class="hero">{picture(m['Main Image'], 'in-stock-hero-' + slug, m['Main Image:alt'] or L['name'], '100vw')}
+    main = f"""<div class="hero">{picture(FR + L['hero_img'] if L.get('hero_img') else m['Main Image'], 'in-stock-hero-' + slug, L.get('hero_alt') or m['Main Image:alt'] or L['name'], '100vw')}
 <div class="hero-copy"><h1>{E(L['h1'])}</h1><p>{E(L.get('hero', L['desc']))}</p></div></div>
 <main>{crumbs(('In stock', '/in-stock'), (L['name'], path))}
 <section class="lot-top"><div class="lot-photos">{big}<div class="lot-thumbs">{thumbs}</div></div>

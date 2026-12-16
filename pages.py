@@ -121,14 +121,14 @@ LOTS = {
         links=[('/materials/red-marble', 'All red marble'), ('/materials/italian-marble', 'Italian marble'), ('/services/stone-fabrication-london', 'Cut to size')]),
     'dark-emperador-bookmatched-pair-20mm-polished': dict(
         h1='Dark Emperador Bookmatched Slabs in Stock', name='Dark Emperador Marble',
-        title='Dark Emperador Bookmatched Pair, Slabs in Stock | Marla Stone',
-        desc='Dark Emperador brown marble in UK stock: a bookmatched pair of polished slabs, 2700 × 1700 mm, 20 mm. View the pair at Great Amwell, installed in London.',
-        hero='Dark Emperador brown marble in UK stock: a bookmatched pair of polished slabs, 2700 × 1700 mm, 20 mm (9.18 m²). View the pair at Great Amwell; cut and installed in London.',
-        photos=[('dark-emperador-bookmatched-pair-stock.jpg', 'Dark Emperador marble bookmatched pair in stock, two polished 20 mm slabs of 2700 x 1700 mm opened side by side with mirrored veining')],
-        bundles=[('Bookmatched pair', '2700 × 1700 mm')],
-        text=['A bookmatched pair of polished Dark Emperador slabs is held in stock at our Great Amwell workshop in Hertfordshire. Each slab measures 2700 × 1700 mm at 20 mm thick, 9.18 m² in total. The two slabs were cut one after the other from the same block, so when they are opened side by side the veining mirrors along the joint, as the photograph shows.',
-              'Dark Emperador is a Spanish marble from Murcia with a deep espresso to chocolate-brown ground, broken into fragments by a web of cream and pale beige calcite veins. In this pair the darker bands sweep down towards the joint and meet in a mirrored V. Opened together the faces cover about 5.4 × 1.7 m, enough for a feature wall behind a bath or a bed, a fireplace chimney breast, a bar front or a reception desk.',
-              'View the pair at Great Amwell before you decide. We cut, edge and finish in our UK workshop and install across London, keeping the bookmatch aligned at the joint. Prices are given on request, based on the work required.'],
+        title='Dark Emperador Marble, 9 Bookmatched Slabs in Stock | Marla Stone',
+        desc='Dark Emperador brown marble in UK stock: 9 bookmatched polished slabs, 2700 × 1700 mm, 20 mm, 41.31 m². View them at Great Amwell, installed in London.',
+        hero='Dark Emperador brown marble in UK stock: 9 bookmatched polished slabs, 2700 × 1700 mm, 20 mm (41.31 m²). View them at Great Amwell; cut and installed in London.',
+        photos=[('dark-emperador-bookmatched-pair-stock.jpg', 'Dark Emperador marble slabs in stock, two polished 20 mm slabs of 2700 x 1700 mm opened as a bookmatch with mirrored veining')],
+        bundles=[('Lot of 9, bookmatched', '2700 × 1700 mm')],
+        text=['Nine polished Dark Emperador slabs are held in stock at our Great Amwell workshop in Hertfordshire. Each slab measures 2700 × 1700 mm at 20 mm thick, 41.31 m² in total. The slabs were cut one after another from the same block, so neighbouring slabs open as bookmatched pairs and the veining mirrors along the joint, as the photograph shows.',
+              'Dark Emperador is a Spanish marble from Murcia with a deep espresso to chocolate-brown ground, broken into fragments by a web of cream and pale beige calcite veins. Opened as a pair, two slabs cover about 5.4 × 1.7 m with a mirrored pattern, enough for a feature wall behind a bath or a bed, a fireplace chimney breast, a bar front or a reception desk. The full lot of nine can clad a bathroom or a larger wall with matching stone from one block.',
+              'View the slabs at Great Amwell before you decide. We cut, edge and finish in our UK workshop and install across London, keeping the bookmatch aligned at every joint. Prices are given on request, based on the number of slabs and the work required.'],
         links=[('/materials/emperador-marble', 'All Emperador marble'), ('/materials/brown-marble', 'All brown marble'), ('/guides/bookmatched-marble-walls-london', 'Bookmatched walls guide')]),
 }
 
@@ -185,7 +185,7 @@ def stock_page(r):
 def stock_index():
     path = '/in-stock'
     title = 'Marble Slabs for Sale in London | In Stock | Marla Stone'
-    desc = 'Marble slabs for sale in UK stock at Great Amwell: green marble from our own quarry, Rosso Levanto, a Dark Emperador bookmatched pair and green onyx.'
+    desc = 'Marble slabs for sale in UK stock at Great Amwell: green marble from our own quarry, Rosso Levanto, bookmatched Dark Emperador and green onyx.'
     main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'Marble Slabs in Stock London', 'Slabs held at our Great Amwell workshop in Hertfordshire, ready to view, cut and install across London. Prices on request.')}
 <main>{crumbs(('Materials', '/materials'), ('In stock', path))}
 {section('Slabs in stock now', 'Each card is one lot of slabs held at our Great Amwell workshop. Open a card to see the full slabs, sizes and quantity, then call, WhatsApp or email us to reserve slabs or arrange a viewing. This page is updated as lots arrive and sell.', ''.join(stock_card(r) for r in STOCK), 'lots')}

@@ -130,6 +130,19 @@ LOTS = {
               'Dark Emperador is a Spanish marble from Murcia with a deep espresso to chocolate-brown ground, broken into fragments by a web of cream and pale beige calcite veins. Opened as a pair, two slabs cover about 5.4 × 1.7 m with a mirrored pattern, enough for a feature wall behind a bath or a bed, a fireplace chimney breast, a bar front or a reception desk. The full lot of nine can clad a bathroom or a larger wall with matching stone from one block.',
               'View the slabs at Great Amwell before you decide. We cut, edge and finish in our UK workshop and install across London, keeping the bookmatch aligned at every joint. Prices are given on request, based on the number of slabs and the work required.'],
         links=[('/materials/emperador-marble', 'All Emperador marble'), ('/materials/brown-marble', 'All brown marble'), ('/guides/bookmatched-marble-walls-london', 'Bookmatched walls guide')]),
+    'emperador-white-marble-20mm-polished': dict(
+        h1='Emperador White Marble Slabs in Stock', name='Emperador White Marble',
+        title='Emperador White Marble Slabs in Stock, 20 mm | Marla Stone',
+        desc='Emperador White marble in UK stock: about 10 large polished slabs, 20 mm. Milky white with soft grey clouding. View at Great Amwell, installed in London.',
+        hero='Emperador White marble in UK stock: about 10 large polished slabs, 20 mm. A milky white marble with soft grey clouding. View them at Great Amwell; cut and installed in London.',
+        hero_img='emperador-white-slab-surface.jpg', hero_alt='Emperador White marble surface, polished milky white stone with soft grey cloudy veining',
+        about=('/materials/white-marble', 'All white marble'),
+        photos=[('emperador-white-stock-slab.png', 'Emperador White marble slab in stock, large polished 20 mm white marble slab with soft grey clouding')],
+        bundles=[('Lot of c. 10', 'c. 3000 × 1850 mm')],
+        text=['A lot of about ten polished Emperador White slabs is held in stock at our Great Amwell workshop in Hertfordshire. The slabs are 20 mm thick and large format, at roughly 3000 × 1850 mm each. They come from one lot, so a bathroom, a floor or a run of wall cladding can be cut from matching stone.',
+              'Emperador White is a Turkish marble with a milky white to off-white ground and soft grey and pale beige clouding, crossed here and there by fine darker threads. The pattern is calm and even rather than strongly veined, which keeps large surfaces quiet: full bathroom walls, floors, vanity tops and wet-room linings. Polished, it brightens a room; it can also be honed for floors.',
+              'Like any marble it is softer than granite or quartzite and reacts to acids, so it is sealed after installation. View the slabs at Great Amwell before you decide. We cut, edge and finish in our UK workshop and install across London. Prices are given on request, based on the number of slabs and the work required.'],
+        links=[('/materials/emperador-marble', 'All Emperador marble'), ('/guides/marble-bathrooms-london', 'Marble bathrooms guide'), ('/services/stone-fabrication-london', 'Cut to size')]),
 }
 
 
@@ -145,7 +158,8 @@ def stock_page(r):
     slug = r['Slug']
     L = LOTS[slug]
     path = '/in-stock/' + slug
-    m = B.BY[r['Material List']]
+    m = B.BY.get(r['Material List']) or dict(Slug='', **{'Main Image': FR + L['hero_img'], 'Main Image:alt': L['hero_alt']})
+    about = ('/material/' + m['Slug'], 'About this stone') if m['Slug'] else L['about']
     wa = '%s?text=%s' % (WA, E("Hello, I'm interested in the %s slabs in stock (%s, %s)." % (L['name'], r['Thickness'], r['Finish'].lower())).replace(' ', '%20'))
     mail = 'mailto:%s?subject=%s' % (MAIL, E('Stock enquiry: %s %s %s' % (L['name'], r['Thickness'], r['Finish'].lower())).replace(' ', '%20'))
     cat = r['Category'] + (' · Block ' + r['Block'] if r['Block'] else '')
@@ -167,7 +181,7 @@ def stock_page(r):
 <section class="lot-top"><div class="lot-photos">{big}<div class="lot-thumbs">{thumbs}</div></div>
 <div class="lot-info"><span class="lot-state"><i></i>In stock</span><p class="lot-cat">{E(cat)}</p>{spec}<p class="lot-price">Price on request</p>
 <div class="cta left"><a class="btn solid" href="{TEL}">Call</a><a class="btn" href="{wa}" rel="noopener">WhatsApp</a><a class="btn" href="{mail}">Email</a></div>
-<p class="inline-links"><a href="/material/{m['Slug']}">About this stone</a>{''.join('<a href="%s">%s</a>' % x for x in L['links'])}</p></div></section>
+<p class="inline-links"><a href="{about[0]}">{about[1]}</a>{''.join('<a href="%s">%s</a>' % x for x in L['links'])}</p></div></section>
 <div class="lot-text">{''.join('<p>%s</p>' % t for t in L['text'])}</div>
 <section class="related"><div class="rel-head"><h2>{E(L['name'])} bundles in stock</h2><div class="rel-text"><p>Sizes are approximate. Every bundle can be viewed at Great Amwell, Hertfordshire before you choose. To see how many slabs your pieces need, use our <a href="/tools/slab-calculator">slab calculator</a>.</p></div></div>
 <div class="tablewrap"><table class="bundles"><thead><tr><th>Bundle</th><th>Slab size</th><th>Thickness and finish</th><th></th></tr></thead><tbody>{rows}</tbody></table></div></section>
@@ -175,7 +189,7 @@ def stock_page(r):
 {section('Other slabs in stock', 'Other lots held at our Great Amwell workshop.', others, 'lots', ('/in-stock', 'All slabs in stock'))}
 {help_box('Discuss your stone project', 'Share your drawings, material direction or project brief. We can advise on suitable stone, slab selection, fabrication details and specialist installation for your London project.')}</main>"""
     page = {"@context": "https://schema.org", "@type": "ItemPage", "name": L['title'], "description": L['desc'], "url": SITE + path,
-            "about": {"@type": "Thing", "name": L['name'], "url": SITE + '/material/' + m['Slug']},
+            "about": {"@type": "Thing", "name": L['name'], "url": SITE + about[0]},
             "image": [pic_url(FR + f, 'in-stock-%s-%d' % (slug, i + 1)) for i, (f, a) in enumerate(L['photos'])]}
     write(path, shell(path, L['title'], L['desc'], main, cur='/materials', og_image=pic_url(r['Photo'], 'in-stock-' + slug),
                       ld=[crumb_ld(('In stock', '/in-stock'), (L['name'], path)), page]))
@@ -185,7 +199,7 @@ def stock_page(r):
 def stock_index():
     path = '/in-stock'
     title = 'Marble Slabs for Sale in London | In Stock | Marla Stone'
-    desc = 'Marble slabs for sale in UK stock at Great Amwell: green marble from our own quarry, Rosso Levanto, bookmatched Dark Emperador and green onyx.'
+    desc = 'Marble slabs for sale in UK stock at Great Amwell: green marble from our own quarry, Rosso Levanto, Dark Emperador, Emperador White and green onyx.'
     main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'Marble Slabs in Stock London', 'Slabs held at our Great Amwell workshop in Hertfordshire, ready to view, cut and install across London. Prices on request.')}
 <main>{crumbs(('Materials', '/materials'), ('In stock', path))}
 {section('Slabs in stock now', 'Each card is one lot of slabs held at our Great Amwell workshop. Open a card to see the full slabs, sizes and quantity, then call, WhatsApp or email us to reserve slabs or arrange a viewing. This page is updated as lots arrive and sell.', ''.join(stock_card(r) for r in STOCK), 'lots')}

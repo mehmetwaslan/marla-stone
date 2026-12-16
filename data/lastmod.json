@@ -1,6 +1,6 @@
 {
 "/": [
-"9ce67877269a5fe1",
+"b29dd5157683fd6f",
 "2026-12-16"
 ],
 "/about-us": [
@@ -8,7 +8,7 @@
 "2026-12-13"
 ],
 "/all-materials": [
-"facff44ea7a6de2a",
+"6855cea24cf936a1",
 "2026-12-16"
 ],
 "/contact": [
@@ -132,27 +132,31 @@
 "2026-12-13"
 ],
 "/in-stock": [
-"c0e7eebb12c83851",
+"e9c1db915468d22f",
 "2026-12-16"
 ],
 "/in-stock/dark-emperador-bookmatched-pair-20mm-polished": [
-"fffeff0e56bbab73",
+"9f107a0755598958",
 "2026-12-16"
 ],
 "/in-stock/deep-green-marble-block-m1439-20mm-polished": [
-"dbdf20e4ef70d758",
+"24de08f7d4f06e95",
 "2026-12-16"
 ],
 "/in-stock/emperador-white-marble-20mm-polished": [
-"cedac57e0b5e9481",
+"d132b4c4c9a46d04",
 "2026-12-16"
 ],
 "/in-stock/green-onyx-20mm-polished": [
-"6789f065e4d53449",
+"528624476434d400",
+"2026-12-16"
+],
+"/in-stock/miami-beige-marble-20mm-polished": [
+"40569957227f5897",
 "2026-12-16"
 ],
 "/in-stock/rosso-levanto-20mm-polished": [
-"404ef17ee1a0d520",
+"d79a258287b558d6",
 "2026-12-16"
 ],
 "/material/absolute-black": [
@@ -1231,6 +1235,10 @@
 "6a54a30ec8c7652e",
 "2026-12-13"
 ],
+"/material/miami-beige": [
+"236adccb92bfd0ed",
+"2026-12-16"
+],
 "/material/milas-lilac": [
 "06a7ff2f9d6c236e",
 "2026-12-13"
@@ -1864,8 +1872,8 @@
 "2026-12-13"
 ],
 "/materials/beige-marble": [
-"0d06052f89457574",
-"2026-12-13"
+"1a201622388f7367",
+"2026-12-16"
 ],
 "/materials/black-granite": [
 "6207f5cea6e25b10",
@@ -1928,7 +1936,7 @@
 "2026-12-13"
 ],
 "/materials/marble": [
-"4e495dc0f0d0399f",
+"e36d392a5b412482",
 "2026-12-16"
 ],
 "/materials/marble-worktops": [

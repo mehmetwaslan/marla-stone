@@ -143,6 +143,18 @@ LOTS = {
               'Emperador White is a Turkish marble with a milky white to off-white ground and soft grey and pale beige clouding, crossed here and there by fine darker threads. The pattern is calm and even rather than strongly veined, which keeps large surfaces quiet: full bathroom walls, floors, vanity tops and wet-room linings. Polished, it brightens a room; it can also be honed for floors.',
               'Like any marble it is softer than granite or quartzite and reacts to acids, so it is sealed after installation. View the slabs at Great Amwell before you decide. We cut, edge and finish in our UK workshop and install across London. Prices are given on request, based on the number of slabs and the work required.'],
         links=[('/materials/emperador-marble', 'All Emperador marble'), ('/guides/marble-bathrooms-london', 'Marble bathrooms guide'), ('/services/stone-fabrication-london', 'Cut to size')]),
+    'miami-beige-marble-20mm-polished': dict(
+        h1='Miami Beige Marble Slabs in Stock', name='Miami Beige Marble',
+        title='Miami Beige Marble Slabs in Stock, 20 mm | Marla Stone',
+        desc='Miami Beige marble in UK stock: 6 polished slabs, 20 mm, c. 2700 × 1700 mm. Warm beige with fine brown veins. View at Great Amwell, installed in London.',
+        hero='Miami Beige marble in UK stock: 6 polished slabs, 20 mm, roughly 2700 × 1700 mm. A warm beige marble with taupe clouding and fine brown veins. View them at Great Amwell; cut and installed in London.',
+        hero_img='miami-beige-slab-surface.jpg', hero_alt='Miami Beige marble surface close-up, polished warm beige stone with fine brown veins',
+        photos=[('miami-beige-stock-slab.png', 'Miami Beige marble slab in stock, large polished 20 mm beige marble slab with taupe clouding and fine brown veins')],
+        bundles=[('Lot of 6', 'c. 2700 × 1700 mm')],
+        text=['Six polished Miami Beige slabs are held in stock at our Great Amwell workshop in Hertfordshire. The slabs are 20 mm thick and roughly 2700 × 1700 mm each, from one lot, so a bathroom, a floor or a fireplace wall can be cut from matching stone.',
+              'Miami Beige is a warm beige marble with a soft, cloudy ground in sand, taupe and pale cream. Fine brown and dark threads cross the surface in irregular, map-like shapes, and paler streaks drift diagonally across the slab. The effect is calm and warm rather than boldly veined, which suits bathroom walls and floors, vanity tops, fireplace surrounds and stair treads.',
+              'Like any marble it is softer than granite or quartzite and reacts to acids, so it is sealed after installation. View the slabs at Great Amwell before you decide. We cut, edge and finish in our UK workshop and install across London. Prices are given on request, based on the number of slabs and the work required.'],
+        links=[('/materials/beige-marble', 'All beige marble'), ('/guides/marble-bathrooms-london', 'Marble bathrooms guide'), ('/services/stone-fabrication-london', 'Cut to size')]),
 }
 
 
@@ -199,7 +211,7 @@ def stock_page(r):
 def stock_index():
     path = '/in-stock'
     title = 'Marble Slabs for Sale in London | In Stock | Marla Stone'
-    desc = 'Marble slabs for sale in UK stock at Great Amwell: green marble from our own quarry, Rosso Levanto, Dark Emperador, Emperador White and green onyx.'
+    desc = 'Marble slabs for sale in UK stock at Great Amwell: our own Deep Green, Rosso Levanto, Dark Emperador, Emperador White, Miami Beige and green onyx.'
     main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'Marble Slabs in Stock London', 'Slabs held at our Great Amwell workshop in Hertfordshire, ready to view, cut and install across London. Prices on request.')}
 <main>{crumbs(('Materials', '/materials'), ('In stock', path))}
 {section('Slabs in stock now', 'Each card is one lot of slabs held at our Great Amwell workshop. Open a card to see the full slabs, sizes and quantity, then call, WhatsApp or email us to reserve slabs or arrange a viewing. This page is updated as lots arrive and sell.', ''.join(stock_card(r) for r in STOCK), 'lots')}

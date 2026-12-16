@@ -120,6 +120,7 @@ LOTS = {
               'We cut, edge and finish the slabs in our UK workshop and install across London. Prices are given on request, based on the number of slabs and the work required.'],
         links=[('/materials/red-marble', 'All red marble'), ('/materials/italian-marble', 'Italian marble'), ('/services/stone-fabrication-london', 'Cut to size')]),
     'dark-emperador-bookmatched-pair-20mm-polished': dict(
+        cv='-closeup',
         h1='Dark Emperador Bookmatched Slabs in Stock', name='Dark Emperador Marble',
         title='Dark Emperador Marble, 9 Bookmatched Slabs in Stock | Marla Stone',
         desc='Dark Emperador brown marble in UK stock: 9 bookmatched polished slabs, 2700 × 1700 mm, 20 mm, 41.31 m². View them at Great Amwell, installed in London.',
@@ -131,6 +132,7 @@ LOTS = {
               'View the slabs at Great Amwell before you decide. We cut, edge and finish in our UK workshop and install across London, keeping the bookmatch aligned at every joint. Prices are given on request, based on the number of slabs and the work required.'],
         links=[('/materials/emperador-marble', 'All Emperador marble'), ('/materials/brown-marble', 'All brown marble'), ('/guides/bookmatched-marble-walls-london', 'Bookmatched walls guide')]),
     'emperador-white-marble-20mm-polished': dict(
+        cv='-closeup',
         h1='Emperador White Marble Slabs in Stock', name='Emperador White Marble',
         title='Emperador White Marble Slabs in Stock, 20 mm | Marla Stone',
         desc='Emperador White marble in UK stock: 13 large polished slabs, 20 mm. Milky white with soft grey clouding. View at Great Amwell, installed in London.',
@@ -144,6 +146,7 @@ LOTS = {
               'Like any marble it is softer than granite or quartzite and reacts to acids, so it is sealed after installation. View the slabs at Great Amwell before you decide. We cut, edge and finish in our UK workshop and install across London. Prices are given on request, based on the number of slabs and the work required.'],
         links=[('/materials/emperador-marble', 'All Emperador marble'), ('/guides/marble-bathrooms-london', 'Marble bathrooms guide'), ('/services/stone-fabrication-london', 'Cut to size')]),
     'miami-beige-marble-20mm-polished': dict(
+        cv='-closeup',
         h1='Miami Beige Marble Slabs in Stock', name='Miami Beige Marble',
         title='Miami Beige Marble Slabs in Stock, 20 mm | Marla Stone',
         desc='Miami Beige marble in UK stock: 6 polished slabs, 20 mm, c. 2700 × 1700 mm. Warm beige with fine brown veins. View at Great Amwell, installed in London.',
@@ -162,7 +165,7 @@ def stock_card(r):
     """Stock card as on the live site."""
     cat = r['Category'] + (' · Block ' + r['Block'] if r['Block'] else '')
     return '''<a class="hm-lot" href="/in-stock/%s">%s<div><mark>In stock</mark><b>%s</b><span>%s</span><span>%s · %s</span><span>%s</span><span>%s</span><span>%s</span><span>Price on request</span><u>View slabs →</u></div></a>''' % (
-        r['Slug'], pic(LOTS[r['Slug']]['photos'][0][0], 'in-stock-%s-1%s' % (r['Slug'], LOTS[r['Slug']].get('v', '')), LOTS[r['Slug']]['photos'][0][1], '(max-width:820px) 92vw, 400px'), E(LOTS[r['Slug']]['name']), E(cat),
+        r['Slug'], picture(r['Photo'], 'in-stock-%s%s' % (r['Slug'], LOTS[r['Slug']].get('cv', '')), r['Photo:alt'], '(max-width:820px) 92vw, 400px'), E(LOTS[r['Slug']]['name']), E(cat),
         E(r['Thickness']), E(r['Finish']), E(r['Slab Size']), E(r['Quantity']), E(r['Location']))
 
 

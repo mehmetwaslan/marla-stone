@@ -137,7 +137,7 @@ LOTS = {
         hero='Emperador White marble in UK stock: 13 large polished slabs, 20 mm. A milky white marble with soft grey clouding. View them at Great Amwell; cut and installed in London.',
         hero_img='emperador-white-slab-surface.jpg', hero_alt='Emperador White marble surface, polished milky white stone with soft grey cloudy veining',
         about=('/materials/white-marble', 'All white marble'),
-        photos=[('emperador-white-stock-slab.png', 'Emperador White marble slab in stock, large polished 20 mm white marble slab with soft grey clouding')],
+        v='-v2', photos=[('emperador-white-stock-slab-v2.png', 'Emperador White marble slab in stock, large polished 20 mm white marble slab with soft grey clouding')],
         bundles=[('Lot of 13', 'c. 3000 × 1850 mm')],
         text=['Thirteen polished Emperador White slabs are held in stock at our Great Amwell workshop in Hertfordshire. The slabs are 20 mm thick and large format, at roughly 3000 × 1850 mm each. They come from one lot, so a bathroom, a floor or a run of wall cladding can be cut from matching stone.',
               'Emperador White is a Turkish marble with a milky white to off-white ground and soft grey and pale beige clouding, crossed here and there by fine darker threads. The pattern is calm and even rather than strongly veined, which keeps large surfaces quiet: full bathroom walls, floors, vanity tops and wet-room linings. Polished, it brightens a room; it can also be honed for floors.',
@@ -162,7 +162,7 @@ def stock_card(r):
     """Stock card as on the live site."""
     cat = r['Category'] + (' · Block ' + r['Block'] if r['Block'] else '')
     return '''<a class="hm-lot" href="/in-stock/%s">%s<div><mark>In stock</mark><b>%s</b><span>%s</span><span>%s · %s</span><span>%s</span><span>%s</span><span>%s</span><span>Price on request</span><u>View slabs →</u></div></a>''' % (
-        r['Slug'], picture(r['Photo'], 'in-stock-' + r['Slug'], r['Photo:alt'], '(max-width:820px) 92vw, 400px'), E(LOTS[r['Slug']]['name']), E(cat),
+        r['Slug'], pic(LOTS[r['Slug']]['photos'][0][0], 'in-stock-%s-1%s' % (r['Slug'], LOTS[r['Slug']].get('v', '')), LOTS[r['Slug']]['photos'][0][1], '(max-width:820px) 92vw, 400px'), E(LOTS[r['Slug']]['name']), E(cat),
         E(r['Thickness']), E(r['Finish']), E(r['Slab Size']), E(r['Quantity']), E(r['Location']))
 
 
@@ -179,8 +179,8 @@ def stock_page(r):
              ('Quantity', r['Quantity']), ('Location', r['Location']), ('Price', 'On request')]
     spec = '<dl class="facts">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, E(v)) for k, v in facts)
     ph = L['photos']
-    big = '<button type="button" class="lot-main" aria-label="Enlarge photo">%s</button>' % pic(ph[0][0], 'in-stock-%s-1' % slug, ph[0][1], '(max-width:820px) 100vw, 58vw', eager=True)
-    thumbs = ''.join('<button type="button"%s aria-label="Show photo %d">%s</button>' % (' aria-current="true"' if i == 0 else '', i + 1, pic(f, 'in-stock-%s-%d' % (slug, i + 1), a, '160px'))
+    big = '<button type="button" class="lot-main" aria-label="Enlarge photo">%s</button>' % pic(ph[0][0], 'in-stock-%s-1%s' % (slug, L.get('v', '')), ph[0][1], '(max-width:820px) 100vw, 58vw', eager=True)
+    thumbs = ''.join('<button type="button"%s aria-label="Show photo %d">%s</button>' % (' aria-current="true"' if i == 0 else '', i + 1, pic(f, 'in-stock-%s-%d%s' % (slug, i + 1, L.get('v', '') if i == 0 else ''), a, '160px'))
                      for i, (f, a) in enumerate(ph))
     grid = [('Thickness', r['Thickness']), ('Finish', r['Finish']), ('Slab size', r['Slab Size']), ('Quantity', r['Quantity']), ('Location', r['Location'])]
     spec = '<dl class="lot-grid">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, E(v)) for k, v in grid)
@@ -202,8 +202,8 @@ def stock_page(r):
 {help_box('Discuss your stone project', 'Share your drawings, material direction or project brief. We can advise on suitable stone, slab selection, fabrication details and specialist installation for your London project.')}</main>"""
     page = {"@context": "https://schema.org", "@type": "ItemPage", "name": L['title'], "description": L['desc'], "url": SITE + path,
             "about": {"@type": "Thing", "name": L['name'], "url": SITE + about[0]},
-            "image": [pic_url(FR + f, 'in-stock-%s-%d' % (slug, i + 1)) for i, (f, a) in enumerate(L['photos'])]}
-    write(path, shell(path, L['title'], L['desc'], main, cur='/materials', og_image=pic_url(r['Photo'], 'in-stock-' + slug),
+            "image": [pic_url(FR + f, 'in-stock-%s-%d%s' % (slug, i + 1, L.get('v', '') if i == 0 else '')) for i, (f, a) in enumerate(L['photos'])]}
+    write(path, shell(path, L['title'], L['desc'], main, cur='/materials', og_image=pic_url(FR + L['photos'][0][0], 'in-stock-%s-1%s' % (slug, L.get('v', ''))),
                       ld=[crumb_ld(('In stock', '/in-stock'), (L['name'], path)), page]))
     return path
 

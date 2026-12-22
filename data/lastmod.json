@@ -8,8 +8,8 @@
 "2026-12-13"
 ],
 "/all-materials": [
-"a3b76d2eed26d521",
-"2026-12-21"
+"74cd791d18be730d",
+"2026-12-22"
 ],
 "/contact": [
 "fe4df3f785b6b9d7",
@@ -1591,13 +1591,17 @@
 "ddf21c086f3f0380",
 "2026-12-13"
 ],
+"/material/serpeggiante": [
+"49f9e6f17842a483",
+"2026-12-22"
+],
 "/material/silver": [
 "23927756efe4c01c",
 "2026-12-13"
 ],
 "/material/silver-serpeggiante": [
-"50b7f67ce65e6ef8",
-"2026-12-13"
+"523138e72c98b564",
+"2026-12-22"
 ],
 "/material/silver-shadow": [
 "88fec5e5e2ef2adf",
@@ -1872,8 +1876,8 @@
 "2026-12-13"
 ],
 "/materials/beige-marble": [
-"ee2f33576dd479be",
-"2026-12-16"
+"7a21addefac2e5e3",
+"2026-12-22"
 ],
 "/materials/black-granite": [
 "6207f5cea6e25b10",
@@ -1928,16 +1932,16 @@
 "2026-12-13"
 ],
 "/materials/italian-marble": [
-"31fb429acad87a45",
-"2026-12-21"
+"a81c2869ed4e7be0",
+"2026-12-22"
 ],
 "/materials/limestone": [
 "c4b9c4e1a963c011",
 "2026-12-13"
 ],
 "/materials/marble": [
-"504af21429fc5d52",
-"2026-12-21"
+"7fd79f78df407530",
+"2026-12-22"
 ],
 "/materials/marble-worktops": [
 "8048e014c099b85f",

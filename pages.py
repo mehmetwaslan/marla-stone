@@ -161,12 +161,28 @@ LOTS = {
 }
 
 
+PRICE = {'deep-green-marble-block-m1439-20mm-polished': (90, False), 'rosso-levanto-20mm-polished': (175, True), 'green-onyx-20mm-polished': (300, False),
+         'dark-emperador-bookmatched-pair-20mm-polished': (170, False), 'emperador-white-marble-20mm-polished': (270, True), 'miami-beige-marble-20mm-polished': (120, False)}
+PRICE_OLD = 'Prices are given on request, based on the number of slabs and the work required.'
+
+
+def price_tag(slug):
+    p, prem = PRICE[slug]
+    return ('Premium selection · ' if prem else '') + '£%d/m² + VAT' % p
+
+
+def price_text(slug):
+    p, prem = PRICE[slug]
+    return ('These are premium slabs, large and clean, chosen for feature work. ' if prem else '') + \
+        'The price is £%d per m² plus VAT for full slabs at Great Amwell; cutting, edging, delivery and installation are quoted separately.' % p
+
+
 def stock_card(r):
     """Stock card as on the live site."""
     cat = r['Category'] + (' · Block ' + r['Block'] if r['Block'] else '')
-    return '''<a class="hm-lot" href="/in-stock/%s">%s<div><mark>In stock</mark><b>%s</b><span>%s</span><span>%s · %s</span><span>%s</span><span>%s</span><span>%s</span><span>Price on request</span><u>View slabs →</u></div></a>''' % (
+    return '''<a class="hm-lot" href="/in-stock/%s">%s<div><mark>In stock</mark><b>%s</b><span>%s</span><span>%s · %s</span><span>%s</span><span>%s</span><span>%s</span><span>%s</span><u>View slabs →</u></div></a>''' % (
         r['Slug'], picture(r['Photo'], 'in-stock-%s%s' % (r['Slug'], LOTS[r['Slug']].get('cv', '')), r['Photo:alt'], '(max-width:820px) 92vw, 400px'), E(LOTS[r['Slug']]['name']), E(cat),
-        E(r['Thickness']), E(r['Finish']), E(r['Slab Size']), E(r['Quantity']), E(r['Location']))
+        E(r['Thickness']), E(r['Finish']), E(r['Slab Size']), E(r['Quantity']), E(r['Location']), E(price_tag(r['Slug'])))
 
 
 def stock_page(r):
@@ -179,7 +195,7 @@ def stock_page(r):
     mail = 'mailto:%s?subject=%s' % (MAIL, E('Stock enquiry: %s %s %s' % (L['name'], r['Thickness'], r['Finish'].lower())).replace(' ', '%20'))
     cat = r['Category'] + (' · Block ' + r['Block'] if r['Block'] else '')
     facts = [('Stone', '%s (%s)' % (L['name'], cat)), ('Thickness', r['Thickness']), ('Finish', r['Finish']), ('Slab size', r['Slab Size']),
-             ('Quantity', r['Quantity']), ('Location', r['Location']), ('Price', 'On request')]
+             ('Quantity', r['Quantity']), ('Location', r['Location']), ('Price', price_tag(slug))]
     spec = '<dl class="facts">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, E(v)) for k, v in facts)
     ph = L['photos']
     big = '<button type="button" class="lot-main" aria-label="Enlarge photo">%s</button>' % pic(ph[0][0], 'in-stock-%s-1%s' % (slug, L.get('v', '')), ph[0][1], '(max-width:820px) 100vw, 58vw', eager=True)
@@ -194,10 +210,10 @@ def stock_page(r):
 <div class="hero-copy"><h1>{E(L['h1'])}</h1><p>{E(L.get('hero', L['desc']))}</p></div></div>
 <main>{crumbs(('In stock', '/in-stock'), (L['name'], path))}
 <section class="lot-top"><div class="lot-photos">{big}<div class="lot-thumbs">{thumbs}</div></div>
-<div class="lot-info"><span class="lot-state"><i></i>In stock</span><p class="lot-cat">{E(cat)}</p>{spec}<p class="lot-price">Price on request</p>
+<div class="lot-info"><span class="lot-state"><i></i>In stock</span><p class="lot-cat">{E(cat)}</p>{spec}<p class="lot-price">{E(price_tag(slug))}</p>
 <div class="cta left"><a class="btn solid" href="{TEL}">Call</a><a class="btn" href="{wa}" rel="noopener">WhatsApp</a><a class="btn" href="{mail}">Email</a></div>
 <p class="inline-links"><a href="{about[0]}">{about[1]}</a>{''.join('<a href="%s">%s</a>' % x for x in L['links'])}</p></div></section>
-<div class="lot-text">{''.join('<p>%s</p>' % t for t in L['text'])}</div>
+<div class="lot-text">{''.join('<p>%s</p>' % t.replace(PRICE_OLD, price_text(slug)) for t in L['text'])}</div>
 <section class="related"><div class="rel-head"><h2>{E(L['name'])} bundles in stock</h2><div class="rel-text"><p>Sizes are approximate. Every bundle can be viewed at Great Amwell, Hertfordshire before you choose. To see how many slabs your pieces need, use our <a href="/tools/slab-calculator">slab calculator</a>.</p></div></div>
 <div class="tablewrap"><table class="bundles"><thead><tr><th>Bundle</th><th>Slab size</th><th>Thickness and finish</th><th></th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <dialog id="lb"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
@@ -206,8 +222,14 @@ def stock_page(r):
     page = {"@context": "https://schema.org", "@type": "ItemPage", "name": L['title'], "description": L['desc'], "url": SITE + path,
             "about": {"@type": "Thing", "name": L['name'], "url": SITE + about[0]},
             "image": [pic_url(FR + f, 'in-stock-%s-%d%s' % (slug, i + 1, L.get('v', '') if i == 0 else '')) for i, (f, a) in enumerate(L['photos'])]}
+    pr = '%d.00' % PRICE[slug][0]
+    product = {"@context": "https://schema.org", "@type": "Product", "name": '%s slabs, %s %s' % (L['name'], r['Thickness'], r['Finish'].lower()),
+               "description": L['desc'], "image": page["image"], "url": SITE + path, "brand": {"@type": "Brand", "name": "Marla Stone London"},
+               "offers": {"@type": "Offer", "url": SITE + path, "price": pr, "priceCurrency": "GBP", "availability": "https://schema.org/InStock",
+                          "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "Marla Stone London"},
+                          "priceSpecification": {"@type": "UnitPriceSpecification", "price": pr, "priceCurrency": "GBP", "unitCode": "MTK", "valueAddedTaxIncluded": False}}}
     write(path, shell(path, L['title'], L['desc'], main, cur='/materials', og_image=pic_url(FR + L['photos'][0][0], 'in-stock-%s-1%s' % (slug, L.get('v', ''))),
-                      ld=[crumb_ld(('In stock', '/in-stock'), (L['name'], path)), page]))
+                      ld=[crumb_ld(('In stock', '/in-stock'), (L['name'], path)), page, product]))
     return path
 
 
@@ -215,7 +237,7 @@ def stock_index():
     path = '/in-stock'
     title = 'Marble Slabs for Sale in London | In Stock | Marla Stone'
     desc = 'Marble slabs for sale in UK stock at Great Amwell: our own Deep Green, Rosso Levanto, Dark Emperador, Emperador White, Miami Beige and green onyx.'
-    main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'Marble Slabs in Stock London', 'Slabs held at our Great Amwell workshop in Hertfordshire, ready to view, cut and install across London. Prices on request.')}
+    main = f'''{hero('tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london', 'Natural stone slabs displayed for selection, including marble, travertine, onyx, limestone and quartzite', 'Marble Slabs in Stock London', 'Slabs held at our Great Amwell workshop in Hertfordshire, ready to view, cut and install across London. Prices from £%d per m² plus VAT.' % min(p for p, _ in PRICE.values()))}
 <main>{crumbs(('Materials', '/materials'), ('In stock', path))}
 {section('Slabs in stock now', 'Each card is one lot of slabs held at our Great Amwell workshop. Open a card to see the full slabs, sizes and quantity, then call, WhatsApp or email us to reserve slabs or arrange a viewing. This page is updated as lots arrive and sell.', ''.join(stock_card(r) for r in STOCK), 'lots')}
 <div class="spec">{row('Looking for another stone?', '<p>Stock is only part of what we supply. Our <a href="/all-materials">material library</a> covers more than 400 stones sourced to order, including <a href="/materials/marble">marble</a>, <a href="/materials/quartzite">quartzite</a>, <a href="/materials/travertine">travertine</a>, <a href="/materials/onyx">onyx</a> and <a href="/materials/granite">granite</a>, and Deep Green comes from <a href="/our-quarry">our own quarry</a>. Slabs are <a href="/services/stone-fabrication-london">cut to size</a> in our workshop and <a href="/services/marble-stone-installation-london">installed</a> by our own team.</p>')}</div>

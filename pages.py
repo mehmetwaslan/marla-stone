@@ -193,6 +193,11 @@ def stock_page(r):
     about = ('/material/' + m['Slug'], 'About this stone') if m['Slug'] else L['about']
     wa = '%s?text=%s' % (WA, E("Hello, I'm interested in the %s slabs in stock (%s, %s)." % (L['name'], r['Thickness'], r['Finish'].lower())).replace(' ', '%20'))
     mail = 'mailto:%s?subject=%s' % (MAIL, E('Stock enquiry: %s %s %s' % (L['name'], r['Thickness'], r['Finish'].lower())).replace(' ', '%20'))
+    from urllib.parse import quote as _q
+    ref = L['name'] + (' \u2014 Block ' + r['Block'] if r['Block'] else ' (%s %s)' % (r['Thickness'], r['Finish'].lower()))
+    wa_view = '%s?text=%s' % (WA, _q("Hi Marla Stone, I'd like to book a slab viewing for %s." % ref))
+    wa_quote = '%s?text=%s' % (WA, _q("Hi Marla Stone, I'd like a cut-and-fit quote for %s." % ref))
+    mail = 'mailto:%s?subject=%s' % (MAIL, _q('Stock enquiry: ' + ref))
     cat = r['Category'] + (' · Block ' + r['Block'] if r['Block'] else '')
     facts = [('Stone', '%s (%s)' % (L['name'], cat)), ('Thickness', r['Thickness']), ('Finish', r['Finish']), ('Slab size', r['Slab Size']),
              ('Quantity', r['Quantity']), ('Location', r['Location']), ('Price', price_tag(slug))]
@@ -210,8 +215,9 @@ def stock_page(r):
 <div class="hero-copy"><h1>{E(L['h1'])}</h1><p>{E(L.get('hero', L['desc']))}</p></div></div>
 <main>{crumbs(('In stock', '/in-stock'), (L['name'], path))}
 <section class="lot-top"><div class="lot-photos">{big}<div class="lot-thumbs">{thumbs}</div></div>
-<div class="lot-info"><span class="lot-state"><i></i>In stock</span><p class="lot-cat">{E(cat)}</p>{spec}<p class="lot-price">{E(price_tag(slug))}</p>
-<div class="cta left"><a class="btn solid" href="{TEL}">Call</a><a class="btn" href="{wa}" rel="noopener">WhatsApp</a><a class="btn" href="{mail}">Email</a></div>
+<div class="lot-info"><span class="lot-state"><i></i>In stock</span><p class="lot-cat">{E(cat)}</p>{spec}<p class="lot-price">{E(price_tag(slug))}</p><p class="lot-note">Price shown is for the material only.</p>
+<div class="cta left lot-cta"><a class="btn solid" href="{E(wa_view)}" rel="noopener">Book a slab viewing</a><a class="btn" href="{E(wa_quote)}" rel="noopener">Get a cut-and-fit quote</a></div>
+<p class="lot-alt">Or call <a href="{TEL}">+44 7423 290778</a> or <a href="{E(mail)}">email us</a></p>
 <p class="inline-links"><a href="{about[0]}">{about[1]}</a>{''.join('<a href="%s">%s</a>' % x for x in L['links'])}</p></div></section>
 <div class="lot-text">{''.join('<p>%s</p>' % t.replace(PRICE_OLD, price_text(slug)) for t in L['text'])}</div>
 <section class="related"><div class="rel-head"><h2>{E(L['name'])} bundles in stock</h2><div class="rel-text"><p>Sizes are approximate. Every bundle can be viewed at Great Amwell, Hertfordshire before you choose. To see how many slabs your pieces need, use our <a href="/tools/slab-calculator">slab calculator</a>.</p></div></div>

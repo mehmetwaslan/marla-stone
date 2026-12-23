@@ -715,29 +715,10 @@ def extras():
     open(os.path.join(root, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % ''.join(
         '<url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, dates[u]) for u in urls))
     open(os.path.join(root, 'robots.txt'), 'w').write("""# Marla Stone robots.txt
+# All crawlers are welcome: search engines, AI search and AI training bots alike.
 
 User-agent: *
 Allow: /
-
-# Allow AI search and citation bots
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-# Block AI training bots
-User-agent: GPTBot
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
-User-agent: ClaudeBot
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
 
 Sitemap: %s/sitemap.xml
 """ % SITE)

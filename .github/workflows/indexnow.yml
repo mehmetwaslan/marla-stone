@@ -1,0 +1,25 @@
+name: IndexNow
+# After each live build is pushed to the cf branch, tell Bing/IndexNow which pages changed.
+on:
+  push:
+    branches: [cf]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit changed URLs
+        run: |
+          [ -s indexnow-urls.txt ] || { echo "No changed pages"; exit 0; }
+          sleep 180   # let Cloudflare Pages publish the new build first
+          python3 - <<'PY'
+          import json, urllib.request
+          urls = [u.strip() for u in open('indexnow-urls.txt') if u.strip()][:10000]
+          key = '29244266656d76ca373e7b2ca7cf6c9e'
+          body = json.dumps({'host': 'www.marlastone.co.uk', 'key': key,
+                             'keyLocation': 'https://www.marlastone.co.uk/%s.txt' % key, 'urlList': urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body,
+                                       headers={'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(req) as r:
+              print('IndexNow', r.status, len(urls), 'URLs')
+          PY

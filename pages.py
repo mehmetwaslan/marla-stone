@@ -82,13 +82,14 @@ LOTS = {
         title='Green Onyx Slabs in Stock London, 20 mm Polished | Marla Stone',
         desc='Green Onyx slabs in UK stock: 24 polished slabs, 20 mm, 2100–2400 × 1600–1700 mm. View them at Great Amwell; cut and installed in London.',
         hero='Green Onyx slabs in UK stock: 24 polished slabs, 20 mm, in six bundles of four, 2100–2400 × 1600–1700 mm. View them at Great Amwell; cut and installed in London.',
-        photos=[('bF6brinZiVZ3x9k5owWSjTidmn8.jpg', 'Green Onyx slabs in stock in London: lot of 24 polished 20 mm slabs in six bundles'),
+        pv='-b6',
+        photos=[('vokeVzEzd8ayxZHqsckhuMKHvY.jpg', 'Green Onyx slabs in stock in London: polished 20 mm slab from Bundle 6, c. 2400 x 1600 mm, lot of 24 slabs'),
+                ('bF6brinZiVZ3x9k5owWSjTidmn8.jpg', 'Green Onyx slabs in stock in London: lot of 24 polished 20 mm slabs in six bundles'),
                 ('XntGPQjgl9s7wykv1Tird11uRoE.jpg', 'Green Onyx polished slab, Bundle 1, c. 2400 x 1600 mm, 20 mm thick, in UK stock'),
                 ('b4ULjYurWBYh5uW2IRmEq9anQa8.jpg', 'Green Onyx polished slab, Bundle 2, c. 2400 x 1600 mm, 20 mm thick, in UK stock'),
                 ('sH1BJDotPBVmo1ay2d4QVxIIOm8.jpg', 'Green Onyx polished slab, Bundle 3, c. 2110 x 1650 mm, 20 mm thick, in UK stock'),
                 ('sszfTUC9G0Uwrp0vzaQwAc3vym0.jpg', 'Green Onyx polished slab, Bundle 4, c. 2100 x 1700 mm, 20 mm thick, in UK stock'),
-                ('itH5aWDnty1McX11kBTHNFJZDMQ.jpg', 'Green Onyx polished slab, Bundle 5, c. 2100 x 1700 mm, 20 mm thick, in UK stock'),
-                ('vokeVzEzd8ayxZHqsckhuMKHvY.jpg', 'Green Onyx polished slab, Bundle 6, c. 2400 x 1600 mm, 20 mm thick, in UK stock')],
+                ('itH5aWDnty1McX11kBTHNFJZDMQ.jpg', 'Green Onyx polished slab, Bundle 5, c. 2100 x 1700 mm, 20 mm thick, in UK stock')],
         bundles=[('Bundle 1', 'c. 2400 × 1600 mm'), ('Bundle 2', 'c. 2400 × 1600 mm'), ('Bundle 3', 'c. 2110 × 1650 mm'),
                  ('Bundle 4', 'c. 2100 × 1700 mm'), ('Bundle 5', 'c. 2100 × 1700 mm'), ('Bundle 6', 'c. 2400 × 1600 mm')],
         text=['Twenty-four polished Green Onyx slabs are held in stock at our Great Amwell workshop in Hertfordshire. They are 20 mm thick and kept in six bundles of four, with slabs from 2100 to 2400 mm long and 1600 to 1700 mm high. Each bundle has its own colour and veining, so we can show you which slabs work together for a wall, a bar front or a vanity.',
@@ -203,8 +204,8 @@ def stock_page(r):
              ('Quantity', r['Quantity']), ('Location', r['Location']), ('Price', price_tag(slug))]
     spec = '<dl class="facts">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, E(v)) for k, v in facts)
     ph = L['photos']
-    big = '<button type="button" class="lot-main" aria-label="Enlarge photo">%s</button>' % pic(ph[0][0], 'in-stock-%s-1%s' % (slug, L.get('v', '')), ph[0][1], '(max-width:820px) 100vw, 58vw', eager=True)
-    thumbs = ''.join('<button type="button"%s aria-label="Show photo %d">%s</button>' % (' aria-current="true"' if i == 0 else '', i + 1, pic(f, 'in-stock-%s-%d%s' % (slug, i + 1, L.get('v', '') if i == 0 else ''), a, '160px'))
+    big = '<button type="button" class="lot-main" aria-label="Enlarge photo">%s</button>' % pic(ph[0][0], 'in-stock-%s-1%s%s' % (slug, L.get('pv', ''), L.get('v', '')), ph[0][1], '(max-width:820px) 100vw, 58vw', eager=True)
+    thumbs = ''.join('<button type="button"%s aria-label="Show photo %d">%s</button>' % (' aria-current="true"' if i == 0 else '', i + 1, pic(f, 'in-stock-%s-%d%s%s' % (slug, i + 1, L.get('pv', ''), L.get('v', '') if i == 0 else ''), a, '160px'))
                      for i, (f, a) in enumerate(ph))
     grid = [('Thickness', r['Thickness']), ('Finish', r['Finish']), ('Slab size', r['Slab Size']), ('Quantity', r['Quantity']), ('Location', r['Location'])]
     spec = '<dl class="lot-grid">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, E(v)) for k, v in grid)
@@ -227,14 +228,14 @@ def stock_page(r):
 {help_box('Discuss your stone project', 'Share your drawings, material direction or project brief. We can advise on suitable stone, slab selection, fabrication details and specialist installation for your London project.')}</main>"""
     page = {"@context": "https://schema.org", "@type": "ItemPage", "name": L['title'], "description": L['desc'], "url": SITE + path,
             "about": {"@type": "Thing", "name": L['name'], "url": SITE + about[0]},
-            "image": [pic_url(FR + f, 'in-stock-%s-%d%s' % (slug, i + 1, L.get('v', '') if i == 0 else '')) for i, (f, a) in enumerate(L['photos'])]}
+            "image": [pic_url(FR + f, 'in-stock-%s-%d%s%s' % (slug, i + 1, L.get('pv', ''), L.get('v', '') if i == 0 else '')) for i, (f, a) in enumerate(L['photos'])]}
     pr = '%d.00' % PRICE[slug][0]
     product = {"@context": "https://schema.org", "@type": "Product", "name": '%s slabs, %s %s' % (L['name'], r['Thickness'], r['Finish'].lower()),
                "description": L['desc'], "image": page["image"], "url": SITE + path, "brand": {"@type": "Brand", "name": "Marla Stone London"},
                "offers": {"@type": "Offer", "url": SITE + path, "price": pr, "priceCurrency": "GBP", "availability": "https://schema.org/InStock",
                           "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "Marla Stone London"},
                           "priceSpecification": {"@type": "UnitPriceSpecification", "price": pr, "priceCurrency": "GBP", "unitCode": "MTK", "valueAddedTaxIncluded": False}}}
-    write(path, shell(path, L['title'], L['desc'], main, cur='/materials', og_image=pic_url(FR + L['photos'][0][0], 'in-stock-%s-1%s' % (slug, L.get('v', ''))),
+    write(path, shell(path, L['title'], L['desc'], main, cur='/materials', og_image=pic_url(FR + L['photos'][0][0], 'in-stock-%s-1%s%s' % (slug, L.get('pv', ''), L.get('v', ''))),
                       ld=[crumb_ld(('In stock', '/in-stock'), (L['name'], path)), page, product]))
     return path
 

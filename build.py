@@ -108,7 +108,7 @@ def shell(path, title, desc, main, cur='', og_image='', ld=()):
 <meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="{canon}">
 <meta name="google-site-verification" content="W4JkHV0FDdnaC_WBC4IsAW5QacCBZ6Pbl0Du-Vy7wUA"><meta name="msvalidate.01" content="E43BB87C475EFDAD4AA33E3E35DE82EB"><meta name="p:domain_verify" content="221f6b49d132baffc584d63f01ce99d8">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marla Stone London"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">{og}
-<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="preload" as="style" href="/fonts2.css?v=2" id="f2" fetchpriority="low"><noscript><link rel="stylesheet" href="/fonts2.css?v=2"></noscript><link rel="stylesheet" href="/site.css?v=110">{fpre}{lds}</head><body>
+<link rel="icon" href="/assets/favicon.png"><style>{FONTS_CSS}</style><link rel="preload" as="style" href="/fonts2.css?v=2" id="f2" fetchpriority="low"><noscript><link rel="stylesheet" href="/fonts2.css?v=2"></noscript><link rel="stylesheet" href="/site.css?v=111">{fpre}{lds}</head><body>
 <header class="site-header"><a class="brand" href="/" aria-label="Marla Stone London home">{LOGO}</a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button><nav class="pill" id="nav" aria-label="Main menu">{nav}</nav></header>
 {main}
@@ -568,7 +568,7 @@ def service(x):
                % ' · '.join('<a href="/guides/%s">%s</a>' % (g['Slug'], E(g['Short Title'] or g['Title'])) for g in reads)) if reads else ''
     main = f"""<div class="hero tall svc">{picture(x['Image'], 'service-' + slug, x['Hero Image Alt Text'] or x['Image:alt'] or x['Title'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(x['H1'] or x['Title'])}</h1><p>{E(x['Subtitle'] or x['Short Description'])}</p></div></div>
-<main><div class="svc-cta"><a class="hbtn" href="/contact">REQUEST A QUOTE</a><a class="hbtn" href="{wa}" rel="noopener">CALL OR WHATSAPP +44 7423 290778</a></div>
+<main><div class="svc-cta"><a class="hbtn" href="/contact">REQUEST A QUOTE</a><a class="hbtn" href="{wa}" rel="noopener">CALL OR WHATSAPP +44 7423 290778</a><p class="svc-reply">We reply within one working day.</p></div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/services">Services</a><span>&gt;</span><b>{E(x['Title'])}</b></nav>
 {('<section class="intro"><h2>%s</h2><p>%s</p></section>' % (E(x['SEO Intro Title']), E(x['SEO Intro Text']))) if x['SEO Intro Title'].strip() else ''}
 <div class="article-wrap svc"><article class="prose gd">{content}</article>
@@ -577,7 +577,7 @@ def service(x):
 {('<section class="related"><div class="rel-head"><h2>Related Materials</h2><div class="rel-text">%s</div></div></section>' % rel) if rel else ''}
 {further}
 <section class="related"><div class="rel-head"><h2>Other Services</h2></div><div class="cards three">{others}</div></section>
-<section class="help"><h3>{E(x['Bottom CTA Title'] or 'Discuss your project')}</h3><p>{E(x['Bottom CTA Text'])}</p>{('<p>%s</p>' % SERVICE_HELP_NOTE[slug]) if slug in SERVICE_HELP_NOTE else ''}
+<section class="help"><h3>{E(x['Bottom CTA Title'] or 'Discuss your project')}</h3><p>{E(x['Bottom CTA Text'])}</p>{('<p>%s</p>' % SERVICE_HELP_NOTE[slug]) if slug in SERVICE_HELP_NOTE else ''}<p>Our fabrication and installation work carries a 12-month workmanship guarantee, covering defects that are not caused by misuse. This is in addition to your statutory rights.</p>
 <div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">{E((x['Bottom CTA Button'] or 'Start the conversation').capitalize())}</a></div></section></main>"""
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},

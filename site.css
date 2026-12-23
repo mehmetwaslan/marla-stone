@@ -708,3 +708,5 @@ nav.pill a.navstock i{font-style:normal;color:#2e9e5b;font-size:10px}
 .lot-note{margin:6px 0 0;font-size:14px;color:var(--link)}.lot-cta{flex-wrap:wrap}.lot-cta{flex-direction:column;gap:10px}.lot-info .lot-cta .btn{flex:none;width:100%;white-space:nowrap;text-align:center}.lot-alt{margin:14px 0 0;font-size:14.5px;color:var(--link)}.lot-alt a{color:var(--brown);border-bottom:1px solid #cdbfb3}
 .hero.day:after{background:linear-gradient(180deg,rgba(28,22,18,.12) 0%,rgba(28,22,18,.34) 45%,rgba(28,22,18,.58) 100%)}
 nav.pill a.navstock:hover,nav.pill a.navstock:focus-visible{background:#fff!important;color:#1a1a1a!important;opacity:1!important}
+
+.svc-reply{flex-basis:100%;text-align:center;margin:4px 0 0;font-size:14px;color:var(--link)}

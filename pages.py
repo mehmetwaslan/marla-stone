@@ -381,6 +381,11 @@ GUIDE_TILE = {
 SERV_ORDER = ['natural-stone-export', 'natural-stone-interior-design-london', 'marble-stone-installation-london', 'natural-stone-worktops-london', 'bathroom-stone-projects-london', 'bespoke-stone-furniture-london', 'commercial-hospitality-stone-london', 'architects-designers-london', 'garden-paving-exterior-stone-london', 'stone-care-maintenance-london', 'natural-stone-consultation-london', 'stone-fabrication-london']
 
 
+SWATCH_ALT = {'rosso-levanto-marble-swatch': 'Rosso Levanto marble sample, deep burgundy with white veining',
+              'deep-green-diabase-polished-surface': 'Deep Green marble sample, polished, from our own quarry',
+              'agora-beige-marble-sample': 'Agora Beige marble sample, warm cream-beige tone'}
+
+
 def services_index():
     path = '/services'
     title = 'Stone Supply, Fabrication & Installation London | Marla Stone'
@@ -393,7 +398,7 @@ def services_index():
               '06fq3H77SAFSerxGlkAJ3UJCM.webp', 'burdur-beige-marble-staircase-concept', 'Burdur Beige marble staircase concept with soft beige stone steps, flooring and entrance hall detailing.', 'Vj12xA7KPd1usMMDVC1EFVZgY.webp', 'agora-beige-marble-sample')]
     tiles = ''.join(otile('/services/' + x['Slug'], picture(x['Image'], 'service-' + x['Slug'], x['Image:alt'] or x['Title'], '(max-width:820px) 92vw, 610px'), E(SERV_SHORT.get(x['Slug'], x['Title'])), SERV_TILE.get(x['Slug'], x['Short Description'])).replace('<a class="otile"', '<a id="sv-%s" class="otile"' % x['Slug'], 1) for x in sorted(B.SERV, key=lambda x: SERV_ORDER.index(x['Slug']) if x['Slug'] in SERV_ORDER else 99))
     scards = ''.join('<figure><span>%s%s</span><figcaption><b>%s</b><p>%s</p></figcaption></figure>' % (
-        pic(f, n, a, '(max-width:820px) 92vw, 440px'), pic(sf, sn, '', '70px', cls='sw'), t, d) for t, d, f, n, a, sf, sn in steps)
+        pic(f, n, a, '(max-width:820px) 92vw, 440px'), pic(sf, sn, SWATCH_ALT.get(sn, ''), '70px', cls='sw'), t, d) for t, d, f, n, a, sf, sn in steps)
     main = f"""{full(hero('WnMZyE6v5EpaCaGqJB28qh1xyI.webp', 'arabescato-marble-bathroom-vanity-london', 'Arabescato marble bathroom vanity with integrated stone basin and freestanding bath in a London interior.', 'Natural Stone Services in London', 'Slab sourcing, cut-to-size fabrication in our own workshop and specialist installation.'), strip('Services', [('sv-marble-stone-installation-london', 'Installation'), ('sv-natural-stone-worktops-london', 'Kitchen Worktops'), ('sv-bathroom-stone-projects-london', 'Bathrooms'), ('sv-bespoke-stone-furniture-london', 'Furniture'), ('sv-stone-fabrication-london', 'Fabrication'), ('sv-garden-paving-exterior-stone-london', 'Exterior'), ('sv-natural-stone-export', 'Supply & Export'), ('sv-all', 'All services')]))}
 <main id="main-start">{crumbs(('Services', path))}
 <span id="sv-all"></span>{section('Stone services for interiors and outdoor spaces', 'Marla Stone supplies, selects, fabricates and installs natural stone for London homes and residential projects. Our services cover stone-led interior design, kitchen worktops, bathroom stone projects, bespoke stone furniture, slab selection, consultation and exterior stonework. Each service is built around the same approach: specific material knowledge, careful detailing and specialist installation.', tiles, 'pgrid tiles sq mat sv')}

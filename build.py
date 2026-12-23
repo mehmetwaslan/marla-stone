@@ -425,6 +425,22 @@ def pic_url(url, name):
 FILLER = ('Project-specific finish',)
 
 
+def drop_ld_keys(js, keys):
+    """Remove JSON-LD properties that are invalid for the item's type (e.g. additionalProperty on Project/CreativeWork)."""
+    try:
+        data = json.loads(js)
+    except Exception:
+        return js
+
+    def walk(o):
+        if isinstance(o, dict):
+            return {k: walk(v) for k, v in o.items() if k not in keys}
+        if isinstance(o, list):
+            return [walk(v) for v in o]
+        return o
+    return json.dumps(walk(data), ensure_ascii=False)
+
+
 def strip_filler(js):
     """Drop JSON-LD properties whose value is a CMS placeholder."""
     try:
@@ -543,7 +559,8 @@ def service(x):
         {"@type": "ListItem", "position": 2, "name": "Services", "item": SITE + "/services"},
         {"@type": "ListItem", "position": 3, "name": x['Title'], "item": SITE + path}]}
     svc = {"@context": "https://schema.org", "@type": "Service", "name": x['Title'], "description": x['SEO Description'], "url": SITE + path,
-           "areaServed": {"@type": "City", "name": "London"}, "provider": {"@type": "LocalBusiness", "name": "Marla Stone London", "url": SITE + "/", "telephone": "+44 7423 290778"},
+           "areaServed": {"@type": "City", "name": "London"}, "provider": {"@type": "HomeAndConstructionBusiness", "@id": SITE + "/#business", "name": "Marla Stone London", "url": SITE + "/", "telephone": "+44 7423 290778",
+                        "address": {"@type": "PostalAddress", "streetAddress": "167-169 Great Portland Street, 5th Floor", "addressLocality": "London", "postalCode": "W1W 5PF", "addressCountry": "GB"}},
            "image": pic_url(x['Image'], 'service-' + slug)}
     write(path, shell(path, x['SEO Title'], x['SEO Description'], main, cur='/services', og_image=pic_url(x['Image'], 'service-' + slug),
                       ld=[crumbs, svc, x['FAQSchemaJSON'] if x['FAQSchemaJSON'].strip().startswith('{') else None]))
@@ -922,7 +939,7 @@ def project(p):
 <div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
 <a class="more" href="/projects/{cslug}">More {E(cname.lower())} projects</a></section></main>
 <dialog id="lb"><button type="button" aria-label="Close">×</button><img alt=""></dialog>'''
-    write(path, shell(path, p['SEO Title'], p['SEO Description'], main, cur='/projects', og_image=og, ld=[strip_filler(fix_ld(p['ProjectSchemaJSON'], 'project-' + slug + '-ld', og))]))
+    write(path, shell(path, p['SEO Title'], p['SEO Description'], main, cur='/projects', og_image=og, ld=[drop_ld_keys(strip_filler(fix_ld(p['ProjectSchemaJSON'], 'project-' + slug + '-ld', og)), {'additionalProperty'})]))
     return path
 
 

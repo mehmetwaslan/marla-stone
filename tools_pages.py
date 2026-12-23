@@ -83,7 +83,7 @@ document.getElementById('go').onclick=function(){
 def slab_calculator():
     path = '/tools/slab-calculator'
     title = 'How Many Stone Slabs Do I Need? Slab Calculator | Marla Stone London'
-    desc = 'Free slab calculator for marble, quartzite, granite and travertine: enter your worktop, vanity or wall pieces and see how many slabs to order and how they are cut.'
+    desc = 'Free slab calculator for marble, quartzite and granite: enter your worktop, vanity or wall pieces and see how many slabs to order.'
     faq_items = [
         ('Why does the calculator leave 10 cm around each slab?', 'Slab edges are often chipped, uneven or slightly out of square after quarrying and transport, so we do not plan finished pieces right up to the edge. The calculator keeps a 10 cm margin on every side and allows 4 mm for each saw cut.'),
         ('Should I let pieces rotate?', 'Only if the stone has no strong direction. In veined marble, vein-cut travertine or quartzite with movement, rotating a piece turns its veins the other way, so it will not match the pieces next to it. Leave rotation off for these stones.'),

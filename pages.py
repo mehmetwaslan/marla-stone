@@ -550,7 +550,7 @@ def about():
 
 
 # ---------------------------------------------------------------- contact
-BUSINESS = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": SITE + "/#business", "name": "Marla Stone London", "url": SITE + "/",
+BUSINESS = {"@context": "https://schema.org", "@type": ["HomeAndConstructionBusiness", "Organization"], "@id": SITE + "/#business", "name": "Marla Stone London", "url": SITE + "/",
             "description": "Natural stone supplier, fabricator and installer in London: marble, quartzite, travertine, limestone and onyx for worktops, bathrooms and floors.",
             "telephone": "+44 7423 290778", "email": MAIL, "logo": SITE + "/assets/marla-stone-logo-box.png",
             "address": {"@type": "PostalAddress", "streetAddress": "167-169 Great Portland Street, 5th Floor", "addressLocality": "London", "postalCode": "W1W 5PF", "addressCountry": "GB"},
@@ -632,7 +632,7 @@ def privacy():
 <h2>Children</h2><p>Our services are aimed at adults. We do not knowingly collect personal data from children under 16.</p>
 <h2>Changes to this policy</h2><p>We may update this policy from time to time. The date at the top shows when it last changed.</p>'''
     main = f'<div class="hero short"></div><main>{crumbs(("Privacy policy", path))}<div class="article-wrap one"><article class="prose legal">{body}</article></div></main>'
-    write(path, shell(path, title, desc, main, ld=[crumb_ld(('Privacy policy', path))]))
+    write(path, shell(path, title, desc, main, og_image=SITE + '/assets/marla-stone-logo-box.png', ld=[crumb_ld(('Privacy policy', path))]))
     return path
 
 

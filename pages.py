@@ -161,7 +161,7 @@ LOTS = {
 }
 
 
-PRICE = {'deep-green-marble-block-m1439-20mm-polished': (90, False), 'rosso-levanto-20mm-polished': (175, True), 'green-onyx-20mm-polished': (300, False),
+PRICE = {'deep-green-marble-block-m1439-20mm-polished': (90, False), 'rosso-levanto-20mm-polished': (295, True), 'green-onyx-20mm-polished': (300, False),
          'dark-emperador-bookmatched-pair-20mm-polished': (170, False), 'emperador-white-marble-20mm-polished': (270, True), 'miami-beige-marble-20mm-polished': (120, False)}
 PRICE_OLD = 'Prices are given on request, based on the number of slabs and the work required.'
 

@@ -215,7 +215,7 @@ def stock_page(r):
 <div class="hero-copy"><h1>{E(L['h1'])}</h1><p>{E(L.get('hero', L['desc']))}</p></div></div>
 <main>{crumbs(('In stock', '/in-stock'), (L['name'], path))}
 <section class="lot-top"><div class="lot-photos">{big}<div class="lot-thumbs">{thumbs}</div></div>
-<div class="lot-info"><span class="lot-state"><i></i>In stock</span><p class="lot-cat">{E(cat)}</p>{spec}<p class="lot-price">{E(price_tag(slug))}</p><p class="lot-note">Price shown is for the material only.</p>
+<div class="lot-info"><span class="lot-state"><i></i>In stock</span><p class="lot-cat">{E(cat)}</p>{spec}<p class="lot-price">{E(price_tag(slug))}</p><p class="lot-note">Price is for full slabs, material only. Cutting, delivery and installation are quoted separately.</p>
 <div class="cta left lot-cta"><a class="btn solid" href="{E(wa_view)}" rel="noopener">Book a slab viewing</a><a class="btn" href="{E(wa_quote)}" rel="noopener">Get a cut-and-fit quote</a></div>
 <p class="lot-alt">Or call <a href="{TEL}">+44 7423 290778</a> or <a href="{E(mail)}">email us</a></p>
 <p class="inline-links"><a href="{about[0]}">{about[1]}</a>{''.join('<a href="%s">%s</a>' % x for x in L['links'])}</p></div></section>
@@ -577,7 +577,7 @@ def contact():
 <form class="ct-form" id="enquiry" novalidate>
 <label><span>Name</span><input name="name" autocomplete="name" required maxlength="100"></label>
 <label><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-<label><span>I am a</span><select name="role" required><option value="">Select…</option><option>Private client</option><option>Architect / Designer</option><option>Developer / Contractor</option><option>Other</option></select></label>
+<label><span>I am a</span><select name="role" required><option value="">Select…</option><option>Private client</option><option>Architect / Designer</option><option>Developer / Contractor</option><option>Fabricator / Stone yard</option><option>Overseas / export buyer</option><option>Other</option></select></label>
 <label><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
 <label><span>Project location (optional)</span><input name="location" autocomplete="address-level2" maxlength="120"></label>
 <label><span>Your project</span><textarea name="message" rows="3" required maxlength="5000" placeholder="Rooms, approximate sizes, materials you have in mind. Anything helps."></textarea></label>

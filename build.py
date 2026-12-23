@@ -536,6 +536,12 @@ SERVICE_GUIDES = {
     'garden-paving-exterior-stone-london': ['natural-stone-garden-paving-steps-london', 'indoor-outdoor-natural-stone-guide-london'],
 }
 
+# Extra line in the bottom help box of selected service pages
+SERVICE_HELP_NOTE = {
+    'marble-stone-installation-london': 'Already bought your stone elsewhere? We also cut and install customer-supplied slabs. Send photos of the slabs, your drawings and your postcode.',
+    'stone-fabrication-london': 'Already bought your stone elsewhere? We also cut and install customer-supplied slabs. Send photos of the slabs, your drawings and your postcode.',
+}
+
 # One contextual line on selected project pages pointing to the matching service
 PROJECT_SERVICE_NOTE = {
     'one-only-hotel': 'Sourcing stone for a project outside the UK? See our <a href="/services/natural-stone-export">natural stone export service</a>, supplied from our own quarry and Istanbul factory.',
@@ -571,7 +577,7 @@ def service(x):
 {('<section class="related"><div class="rel-head"><h2>Related Materials</h2><div class="rel-text">%s</div></div></section>' % rel) if rel else ''}
 {further}
 <section class="related"><div class="rel-head"><h2>Other Services</h2></div><div class="cards three">{others}</div></section>
-<section class="help"><h3>{E(x['Bottom CTA Title'] or 'Discuss your project')}</h3><p>{E(x['Bottom CTA Text'])}</p>
+<section class="help"><h3>{E(x['Bottom CTA Title'] or 'Discuss your project')}</h3><p>{E(x['Bottom CTA Text'])}</p>{('<p>%s</p>' % SERVICE_HELP_NOTE[slug]) if slug in SERVICE_HELP_NOTE else ''}
 <div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">{E((x['Bottom CTA Button'] or 'Start the conversation').capitalize())}</a></div></section></main>"""
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},

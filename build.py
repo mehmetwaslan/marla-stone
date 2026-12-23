@@ -530,6 +530,20 @@ def faq_html(htm):
     return title, ''.join(items)
 
 
+# Guides that a service page links to in a "Further Reading" row (guides with few internal links)
+SERVICE_GUIDES = {
+    'marble-flooring-london': ['natural-stone-flooring-london', 'indoor-outdoor-natural-stone-guide-london'],
+    'garden-paving-exterior-stone-london': ['natural-stone-garden-paving-steps-london', 'indoor-outdoor-natural-stone-guide-london'],
+}
+
+# One contextual line on selected project pages pointing to the matching service
+PROJECT_SERVICE_NOTE = {
+    'one-only-hotel': 'Sourcing stone for a project outside the UK? See our <a href="/services/natural-stone-export">natural stone export service</a>, supplied from our own quarry and Istanbul factory.',
+    'chenot-spa': 'Sourcing stone for a project outside the UK? See our <a href="/services/natural-stone-export">natural stone export service</a>, supplied from our own quarry and Istanbul factory.',
+    'timothy-oulton-surfaces-showroom': 'Specifying stone for a scheme? See <a href="/services/architects-designers-london">how we work with architects and designers</a>, from slab selection to installation.',
+}
+
+
 def service(x):
     slug = x['Slug']
     path = '/services/' + slug
@@ -542,6 +556,10 @@ def service(x):
     others = ''.join(scard(o) for o in SERV if o['Slug'] != slug)
     wa = '%s?text=%s' % (WA, E('Hello, I would like to ask about ' + x['Title'] + '.').replace(' ', '%20'))
     side = clean_rich(x['Sidebar'])
+    gby = {g['Slug']: g for g in GUIDES}
+    reads = [gby[s] for s in SERVICE_GUIDES.get(slug, ()) if s in gby]
+    further = ('<section class="related"><div class="rel-head"><h2>Further Reading</h2><div class="rel-text"><p>%s</p></div></div></section>'
+               % ' · '.join('<a href="/guides/%s">%s</a>' % (g['Slug'], E(g['Short Title'] or g['Title'])) for g in reads)) if reads else ''
     main = f"""<div class="hero tall svc">{picture(x['Image'], 'service-' + slug, x['Hero Image Alt Text'] or x['Image:alt'] or x['Title'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(x['H1'] or x['Title'])}</h1><p>{E(x['Subtitle'] or x['Short Description'])}</p></div></div>
 <main><div class="svc-cta"><a class="hbtn" href="/contact">REQUEST A QUOTE</a><a class="hbtn" href="{wa}" rel="noopener">CALL OR WHATSAPP +44 7423 290778</a></div>
@@ -551,6 +569,7 @@ def service(x):
 <aside class="side">{side}<div class="side-cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div></aside></div>
 {('<section class="faq panel"><h2>%s</h2>%s</section>' % (ftitle or 'Frequently asked questions', faq)) if faq else ''}
 {('<section class="related"><div class="rel-head"><h2>Related Materials</h2><div class="rel-text">%s</div></div></section>' % rel) if rel else ''}
+{further}
 <section class="related"><div class="rel-head"><h2>Other Services</h2></div><div class="cards three">{others}</div></section>
 <section class="help"><h3>{E(x['Bottom CTA Title'] or 'Discuss your project')}</h3><p>{E(x['Bottom CTA Text'])}</p>
 <div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">{E((x['Bottom CTA Button'] or 'Start the conversation').capitalize())}</a></div></section></main>"""
@@ -935,7 +954,7 @@ def project(p):
 {('<section class="gallery%s" aria-label="Project photographs">%s</section>' % (' sh', gal)) if gal else ''}
 {('<section class="related"><div class="rel-head"><h2>Materials Used</h2><div class="rel-text">%s</div></div><div class="cards">%s</div></section>' % (mats, mcards)) if mats else ''}
 <section class="related"><div class="rel-head"><h2>Similar Projects</h2></div><div class="cards three">{''.join(pcard(q) for q in similar_projects(p))}</div></section>
-<section class="help"><h3>Planning a similar project?</h3><p>Share your drawings or brief and we will advise on stone selection, fabrication and installation.</p>
+<section class="help"><h3>Planning a similar project?</h3><p>Share your drawings or brief and we will advise on stone selection, fabrication and installation.</p>{('<p>%s</p>' % PROJECT_SERVICE_NOTE[slug]) if slug in PROJECT_SERVICE_NOTE else ''}
 <div class="cta"><a class="btn solid" href="{wa}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
 <a class="more" href="/projects/{cslug}">More {E(cname.lower())} projects</a></section></main>
 <dialog id="lb"><button type="button" aria-label="Close">×</button><img alt=""></dialog>'''

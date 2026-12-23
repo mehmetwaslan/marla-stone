@@ -604,7 +604,7 @@ def privacy():
     path = '/privacy-policy'
     title = 'Privacy Policy | Marla Stone London'
     desc = 'How Marla London Ltd collects, uses and protects your personal data when you visit our website or enquire about a natural stone project.'
-    body = f'''<h1>Privacy Policy</h1><p>Last updated: 3 December 2026</p>
+    body = f'''<h1>Privacy Policy</h1><p>Last updated: 23 December 2026</p>
 <p>This policy explains how Marla Stone London collects and uses your personal information when you visit marlastone.co.uk, send us an enquiry, or work with us on a project.</p>
 <h2>Who we are</h2><p>Marla Stone London is the trading name of Marla London Ltd, a company registered in England and Wales (company number 13726639). We are the “controller” of your personal data under the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
 <p>Address: 167-169 Great Portland Street, 5th Floor, London W1W 5PF<br>Email: <a href="mailto:{MAIL}">{MAIL}</a><br>Phone: <a href="{TEL}">+44 7423 290778</a></p>
@@ -613,7 +613,7 @@ def privacy():
 <ul><li>your name</li><li>your email address</li><li>your phone number (optional)</li><li>your project location (optional)</li><li>your message and project details</li><li>any files you choose to upload, such as photos, drawings or plans</li></ul>
 <p>When you contact us by email, phone, WhatsApp or social media, we collect the information you choose to share with us.</p>
 <p>When you become a client, we also collect what we need to deliver your project: site address, billing details, project specifications, and photographs of the site and finished work.</p>
-<p>When you browse our website, we do not run analytics that identify you and we do not set cookies. Our hosting provider keeps short-term technical logs, which include IP addresses, for security and to keep the site running.</p>
+<p>When you browse our website, we do not run analytics that identify you and we do not set cookies. Our hosting provider, Cloudflare, counts visits anonymously (page views and load times) without cookies or personal identifiers. Our hosting provider keeps short-term technical logs, which include IP addresses, for security and to keep the site running.</p>
 <h2>How we use your information and our legal basis</h2>
 <ul><li>Replying to your enquiry and preparing a quote — taking steps at your request before entering into a contract</li><li>Carrying out your project, arranging site visits, supply and installation — performance of a contract</li><li>Keeping business, tax and accounting records — legal obligation</li><li>Keeping our website secure and understanding how it is used — our legitimate interests</li><li>Showing photographs of completed projects in our portfolio — your consent (we never publish photos showing people or identifying a private address without asking you first)</li></ul>
 <p>We do not send marketing emails unless you have asked us to, and you can opt out at any time.</p>

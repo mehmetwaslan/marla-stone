@@ -98,15 +98,15 @@ LOTS = {
         links=[('/materials/onyx', 'All onyx'), ('/guides/backlit-onyx-feature-walls-london', 'Backlit onyx guide'), ('/services/stone-fabrication-london', 'Cut to size')]),
     'deep-green-marble-block-m1439-20mm-polished': dict(
         h1='Deep Green Marble Slabs in Stock', name='Deep Green Marble',
-        title='Deep Green Marble Block M1439, 97 Slabs in Stock | Marla Stone',
-        desc='Green marble slabs in UK stock: Deep Green (Diabase) from our own quarry, 97 polished slabs, 442 m², 20 mm, block M1439. Dark green with white veins.',
-        hero='Green marble slabs in UK stock: Deep Green Marble (Diabase) from our own quarry, 97 polished slabs, 442 m², 20 mm, block M1439. Dark green marble with white veining. View the slabs at Great Amwell.',
-        photos=[('Jgs0TCqOWvkNJIUlYT4BWG9qhI0.jpg', 'Deep Green Marble (Diabase) polished slab 2 from block M1439, 20 mm thick, in UK stock at Great Amwell'),
-                ('f1PaIibKFnbwFVWzMpS5vKMc.jpg', 'Deep Green Marble (Diabase) polished slab 3 from block M1439, 20 mm thick, in UK stock at Great Amwell'),
-                ('QJLr7AvEK3SGL4m68DiyaIVdAo.jpg', 'Deep Green Marble (Diabase) polished slab 6 from block M1439, 20 mm thick, in UK stock at Great Amwell')],
-        bundles=[('Block M1439', '2520–2820 × 1440–1790 mm')],
-        text=['Block M1439 has given us 97 polished slabs of Deep Green Marble, 442 m² in total, held in stock at our Great Amwell workshop in Hertfordshire. The slabs are 20 mm thick and range from 2520 to 2820 mm in length and 1440 to 1790 mm in height. The photographs show slabs from this block.',
-              'Deep Green Marble (Deep Green Diabase) comes from <a href="/our-quarry">our own quarry in Safranbolu, Turkey</a>. It is a dense, deep green stone with fine white veining, used for floors, walls, bathrooms, pools and exterior facades. With the whole quantity cut from one block, a large floor, wall or facade can be laid in consistent material. For anyone looking for green marble slabs in London, this is a dark green marble with real depth, cut from a single block and ready to view.',
+        title='Deep Green Marble Slabs, 97 in UK Stock | Marla Stone',
+        desc='Green marble slabs in UK stock: Deep Green (Diabase) from our own quarry, 97 polished slabs, 442 m², 20 mm. Dark green with white veins.',
+        hero='Green marble slabs in UK stock: Deep Green Marble (Diabase) from our own quarry, 97 polished slabs, 442 m², 20 mm. Dark green marble with white veining. View the slabs at Great Amwell.',
+        photos=[('Jgs0TCqOWvkNJIUlYT4BWG9qhI0.jpg', 'Deep Green Marble (Diabase) polished slab 2, 20 mm thick, in UK stock at Great Amwell'),
+                ('f1PaIibKFnbwFVWzMpS5vKMc.jpg', 'Deep Green Marble (Diabase) polished slab 3, 20 mm thick, in UK stock at Great Amwell'),
+                ('QJLr7AvEK3SGL4m68DiyaIVdAo.jpg', 'Deep Green Marble (Diabase) polished slab 6, 20 mm thick, in UK stock at Great Amwell')],
+        bundles=[('Deep Green Marble', '2520–2820 × 1440–1790 mm')],
+        text=['We hold 97 polished slabs of Deep Green Marble, 442 m² in total, in stock at our Great Amwell workshop in Hertfordshire. The slabs are 20 mm thick and range from 2520 to 2820 mm in length and 1440 to 1790 mm in height. The photographs show slabs from this stock.',
+              'Deep Green Marble (Deep Green Diabase) comes from <a href="/our-quarry">our own quarry in Safranbolu, Turkey</a>. It is a dense, deep green stone with fine white veining, used for floors, walls, bathrooms, pools and exterior facades. With 442 m² in the UK, there is enough for a large floor, wall or facade, and we choose the slabs together so the tone and veining work across the area. For anyone looking for green marble slabs in London, this is a dark green marble with real depth, in UK stock and ready to view.',
               'Visit Great Amwell to see the slabs before you decide. We cut, edge and finish in our UK workshop and install across London. Prices are given on request, based on the number of slabs and the work required.'],
         links=[('/our-quarry', 'Our quarry'), ('/materials/green-marble', 'All green marble'), ('/services/natural-stone-export', 'Trade supply and export')]),
     'rosso-levanto-20mm-polished': dict(
@@ -162,7 +162,7 @@ LOTS = {
 }
 
 
-PRICE = {'deep-green-marble-block-m1439-20mm-polished': (90, False), 'rosso-levanto-20mm-polished': (295, True), 'green-onyx-20mm-polished': (300, False),
+PRICE = {'deep-green-marble-block-m1439-20mm-polished': (110, False), 'rosso-levanto-20mm-polished': (295, True), 'green-onyx-20mm-polished': (300, False),
          'dark-emperador-bookmatched-pair-20mm-polished': (170, False), 'emperador-white-marble-20mm-polished': (270, True), 'miami-beige-marble-20mm-polished': (120, False)}
 PRICE_OLD = 'Prices are given on request, based on the number of slabs and the work required.'
 

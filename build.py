@@ -782,7 +782,7 @@ CAT_TITLE.update({
 })
 
 
-HERO_NAME = {'backlit-stones': 'backlit-onyx-bar-feature-wall'}
+HERO_NAME = {'backlit-stones': 'backlit-onyx-bar-feature-wall', 'quartzite': 'quartzite-amazonite-bar-hero'}
 
 
 def category(c):

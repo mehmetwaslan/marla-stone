@@ -8,7 +8,7 @@
 "2026-12-23"
 ],
 "/all-materials": [
-"1b03ef5c44dc283a",
+"4a67f6ea30697c83",
 "2026-12-26"
 ],
 "/contact": [
@@ -248,7 +248,7 @@
 "2026-12-13"
 ],
 "/material/azul-imperiale": [
-"98a33c1cec3aa1d1",
+"767df4aa46abb3d7",
 "2026-12-26"
 ],
 "/material/azul-macaubas": [
@@ -304,8 +304,8 @@
 "2026-12-13"
 ],
 "/material/bespoke-marble-mosaic-waterjet-inlay": [
-"9a8a2ec158ee147b",
-"2026-12-13"
+"e81356530b2df851",
+"2026-12-26"
 ],
 "/material/bianco-antico": [
 "4f52e7dedba029c7",
@@ -560,8 +560,8 @@
 "2026-12-13"
 ],
 "/material/cast-glass": [
-"fad65a22e1b5c608",
-"2026-12-13"
+"55050954d4436eb1",
+"2026-12-26"
 ],
 "/material/cimstone-100-hierapolis": [
 "6823c8ccfc3d6782",
@@ -1072,8 +1072,8 @@
 "2026-12-13"
 ],
 "/material/honey-alabaster": [
-"9d94168635f62f90",
-"2026-12-13"
+"a3ce9f244a048dbb",
+"2026-12-26"
 ],
 "/material/honey-cross-cut": [
 "55eab78213e6e327",
@@ -1188,8 +1188,8 @@
 "2026-12-13"
 ],
 "/material/lightweight-honeycomb-stone-panels": [
-"7f8e2ecab459cc9c",
-"2026-12-13"
+"6a1acdab36efdd27",
+"2026-12-26"
 ],
 "/material/luce-di-luna": [
 "11a3bb138612412c",
@@ -1388,8 +1388,8 @@
 "2026-12-13"
 ],
 "/material/palladiana-terrazzo": [
-"7cefc152814c0dfd",
-"2026-12-13"
+"3f73d10a3bae7b5e",
+"2026-12-26"
 ],
 "/material/panda-white": [
 "bc136734f6022b6c",
@@ -1636,11 +1636,7 @@
 "2026-12-13"
 ],
 "/material/sodalite-blue": [
-"1057d370e63245d8",
-"2026-12-13"
-],
-"/material/sodalite-blue-extra": [
-"191e94a70292b7d5",
+"adb929717b79bfe8",
 "2026-12-26"
 ],
 "/material/solto-white": [
@@ -1824,8 +1820,8 @@
 "2026-12-13"
 ],
 "/material/white-alabaster": [
-"4fad0b99bbd6f8d8",
-"2026-12-13"
+"1007e15c3630d8c7",
+"2026-12-26"
 ],
 "/material/white-blue-onyx": [
 "5514fa6a49bfac8b",
@@ -1852,8 +1848,8 @@
 "2026-12-13"
 ],
 "/material/white-resin-terrazzo": [
-"2ac80188c7dbceaa",
-"2026-12-13"
+"778513578f9fa8be",
+"2026-12-26"
 ],
 "/material/white-wood": [
 "da4ff5418b8cd91f",
@@ -1976,7 +1972,7 @@
 "2026-12-13"
 ],
 "/materials/semi-precious": [
-"06016524f68da6df",
+"52d0005beb3b7d14",
 "2026-12-26"
 ],
 "/materials/speciality": [

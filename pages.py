@@ -418,13 +418,13 @@ def guides_index():
     path = '/guides'
     title = 'Natural Stone Guides: Choosing & Care | Marla Stone'
     desc = 'Practical guides to choosing, installing and caring for natural stone in London interiors, written from workshop and site experience.'
-    main = f'''{full(hero('H8y2dLqIdGGEfwbrjJ8tS3sto.webp', 'natural-stone-exterior-cladding-london', 'Natural stone exterior cladding on a contemporary London residence with textured limestone panels and architectural detailing.', 'Natural Stone Guides London', 'Practical guidance on selecting, designing and caring for marble, travertine and natural stone in London interiors.', cls='tall gd'), strip('Guides', [('gd-marble-kitchen-worktops-london', 'Kitchen Worktops'), ('gd-marble-bathrooms-london', 'Bathrooms'), ('gd-natural-stone-flooring-london', 'Flooring'), ('gd-marble-fireplaces-london', 'Fireplaces'), ('gd-natural-stone-staircases-london', 'Staircases'), ('gd-how-much-does-marble-cost-london', 'Marble Cost'), ('gd-natural-stone-aftercare-london', 'Aftercare'), ('gd-all', 'All guides')]))}
+    main = f'''{full(hero('marla-travertine-herringbone-bathroom-hero.png', 'travertine-bathroom-herringbone-shower-wall-stone-vanity', 'Travertine bathroom with a herringbone mosaic shower wall, floating travertine vanity with integrated basin and a solid stone bath.', 'Natural Stone Guides London', 'Practical guidance on selecting, designing and caring for marble, travertine and natural stone in London interiors.', cls='tall gd'), strip('Guides', [('gd-marble-kitchen-worktops-london', 'Kitchen Worktops'), ('gd-marble-bathrooms-london', 'Bathrooms'), ('gd-natural-stone-flooring-london', 'Flooring'), ('gd-marble-fireplaces-london', 'Fireplaces'), ('gd-natural-stone-staircases-london', 'Staircases'), ('gd-how-much-does-marble-cost-london', 'Marble Cost'), ('gd-natural-stone-aftercare-london', 'Aftercare'), ('gd-all', 'All guides')]))}
 <main id="main-start">{crumbs(('Guides', path))}
 <span id="gd-all"></span>{section('Natural Stone Guides', 'Practical guidance on selecting, designing and caring for natural stone in London interiors, from marble bathrooms and quartzite worktops to feature walls, paving and specialist installation.', ''.join(otile('/guides/' + g['Slug'], picture(g['Image'], B.gimg(g), g['Image:alt'] or g['Title'], '(max-width:820px) 92vw, 440px'), E(g['Short Title'] or g['Title']), GUIDE_TILE.get(g['Slug'], g['Subtitle']), tag=g['Category etq']).replace('<a class="otile"', '<a id="gd-%s" class="otile"' % g['Slug'], 1) for g in sorted(B.GUIDES, key=lambda g: GUIDE_ORDER.index(g['Slug']) if g['Slug'] in GUIDE_ORDER else 999)), 'pgrid tiles sq')}
 {help_box('Have a question about your own project?', 'Send us your drawings or photos and we will tell you which stone, finish and detail suit the room.', ('/services', 'See our services'))}</main>'''
     coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + path,
             "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g['Title'], "url": SITE + '/guides/' + g['Slug']} for i, g in enumerate(B.GUIDES)]}}
-    write(path, shell(path, title, desc, main, cur='/guides', og_image=pic_url(FR + 'H8y2dLqIdGGEfwbrjJ8tS3sto.webp', 'natural-stone-exterior-cladding-london'), ld=[crumb_ld(('Guides', path)), coll]))
+    write(path, shell(path, title, desc, main, cur='/guides', og_image=pic_url(FR + 'marla-travertine-herringbone-bathroom-hero.png', 'travertine-bathroom-herringbone-shower-wall-stone-vanity'), ld=[crumb_ld(('Guides', path)), coll]))
     return path
 
 
@@ -532,7 +532,7 @@ def about():
 <ul class="netlist"><li><b>Safranbolu, Turkey</b>Our quarries and factory</li><li><b>Beykoz, Istanbul</b>Fabrication and cut-to-size</li><li><b>Great Amwell, Hertfordshire</b>UK factory and slab stock</li><li><b>London</b>Office, studio and installation team</li></ul></div>
 <div class="netmapwrap">''' + open('assets/netmap-inline.svg').read() + '''</div></section>
 '''
-    main = f"""<div class="hero cover ab-hero tall full" style="--pos:51.1% 77.3%">{pic('nRdZ9eQeFlMtkKEx09BTv1xD45c.png', 'agora-beige-marble-bathroom-vanity', 'Luxury bathroom vanity with Agora Beige marble wall cladding, Bianco Carrara marble basin and bespoke stone detailing.', eager=True)}
+    main = f"""<div class="hero cover ab-hero tall full" style="--pos:50% 52%">{pic('marla-travertine-pool-villa-hero.png', 'travertine-facade-cladding-villa-pool-terrace', 'Contemporary villa with vein-cut travertine facade cladding, travertine pool terrace paving and a curved stone garden wall.', eager=True)}
 <div class="hero-copy"><h1>ABOUT MARLA STONE LONDON</h1><p>A London-based natural stone atelier specialising in stone-led interiors, bespoke furniture, slab selection, fabrication and specialist installation.</p></div><div class="qstats" aria-label="Marla Stone in numbers"><div><b data-n="25">25</b><i>+</i><span>Years of experience</span></div><div><b data-n="12">12</b><i></i><span>Countries</span></div><div><b data-n="123">123</b><i></i><span>Projects</span></div><div><b data-n="3">3</b><i></i><span>Own factories</span></div><div><b data-n="3">3</b><i></i><span>Own quarries</span></div></div><a class="scrl" href="#ab-start" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></a></div>
 <main class="ab" id="ab-start">
 <section class="ab-intro"><div><p class="kick">Our journey</p><h2>About Marla Stone</h2>
@@ -552,7 +552,7 @@ def about():
 <a class="hbtn" href="/contact">START THE CONVERSATION</a>
 <p class="sig">{B.LOGO}<span>Marla Stone London is a London-based atelier specialising in natural stone interiors, bespoke furniture and architectural stonework.</span></p></section></main>"""
     org = {"@context": "https://schema.org", "@type": "AboutPage", "name": title, "description": desc, "url": SITE + path, "mainEntity": {"@id": SITE + "/#business"}}
-    write(path, shell(path, title, desc, main, cur='/about-us', og_image=pic_url(FR + 'nRdZ9eQeFlMtkKEx09BTv1xD45c.png', 'agora-beige-marble-bathroom-vanity'), ld=[crumb_ld(('About', path)), org]))
+    write(path, shell(path, title, desc, main, cur='/about-us', og_image=pic_url(FR + 'marla-travertine-pool-villa-hero.png', 'travertine-facade-cladding-villa-pool-terrace'), ld=[crumb_ld(('About', path)), org]))
     return path
 
 

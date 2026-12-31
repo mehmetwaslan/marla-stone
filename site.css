@@ -717,3 +717,6 @@ nav.pill a.navstock:hover,nav.pill a.navstock:focus-visible{background:#fff!impo
 .ct-strip a+a:before{background:rgba(248,237,222,.42)}
 .ct-strip a:hover{background:rgba(239,221,193,.18);color:#fff}
 .ct-strip small{color:rgba(248,241,229,.8)}
+.scrl svg{background:rgba(146,112,78,.26);backdrop-filter:blur(11px) saturate(105%);-webkit-backdrop-filter:blur(11px) saturate(105%);border-color:rgba(246,236,218,.6);stroke:#f8f1e5}
+.scrl:hover svg{background:rgba(239,221,193,.22);border-color:#f8f1e5}
+.scrl:before{color:rgba(248,241,229,.9)}

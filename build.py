@@ -544,6 +544,37 @@ SERVICE_HELP_NOTE = {
 }
 
 # One contextual line on selected project pages pointing to the matching service
+# Project pages whose CMS title ran the project name and work type together ("Hotel Hotel flooring").
+PROJECT_TITLE = {
+    'aghdam-city-hotel': 'Aghdam City Hotel | Hotel Stone Flooring | Marla Stone',
+    'allium-bodrum-spa': 'Allium Bodrum Spa | Spa Stonework | Marla Stone',
+    'allium-bodrum': 'Allium Bodrum | Stone Wall Cladding | Marla Stone',
+    'club-mea': 'Club Mea Istanbul | Nightclub Stone Flooring | Marla Stone',
+    'curio-collection-by-hilton': 'Curio Collection by Hilton | Hotel Stone Flooring',
+    'divan-hotel-spa': 'Divan Hotel Spa | Spa Stonework | Marla Stone',
+    'karakoy-gulluoglu': 'Karakoy Gulluoglu | Restaurant Stone Flooring | Marla Stone',
+    'kasibeyaz': 'Kasibeyaz Restaurant | Stone Flooring | Marla Stone',
+    'lokanta-yogurt': 'Lokanta Yogurt | Restaurant Stone Flooring | Marla Stone',
+    'mandarin-oriental-istanbul': 'Mandarin Oriental Istanbul | Spa Stonework | Marla Stone',
+    'menzere-susha': 'Menzere Susha | Restaurant Stone Flooring | Marla Stone',
+    'taksim-hill': 'Taksim Hill Istanbul | Stone Wall Cladding | Marla Stone',
+    'tekfen-tower': 'Tekfen Tower Istanbul | Commercial Stone Flooring | Marla Stone',
+}
+# Project category descriptions that were cut off mid-sentence in the CMS export.
+PCAT_DESC = {
+    'hotels-hospitality': 'Natural stone supply, fabrication and installation for hotels, resorts, lobbies, bathrooms and spas. View selected hospitality projects by Marla Stone.',
+    'residential': 'Residential marble, travertine, limestone and natural stone installation for private homes, apartments and villas. View selected residential projects.',
+    'restaurants-bars': 'Stone flooring, bar fronts, wall cladding and bespoke stonework for restaurants and bars. View selected projects by Marla Stone London.',
+    'spa-wellness': 'Natural stone installation for spas, hammams, pools, wet rooms and wellness interiors. View selected spa projects by Marla Stone London.',
+}
+# Service pages whose first content heading repeated the intro heading.
+SERVICE_H2 = {
+    'stone-care-maintenance-london': 'What Our Stone Care Covers',
+    'architects-designers-london': 'How We Work With Design Teams',
+    'commercial-hospitality-stone-london': 'One Team for the Full Stone Package',
+    'natural-stone-interior-design-london': 'What the Service Covers',
+    'marble-stone-installation-london': 'What We Install',
+}
 PROJECT_SERVICE_NOTE = {
     'one-only-hotel': 'Sourcing stone for a project outside the UK? See our <a href="/services/natural-stone-export">natural stone export service</a>, supplied from our own quarry and Istanbul factory.',
     'chenot-spa': 'Sourcing stone for a project outside the UK? See our <a href="/services/natural-stone-export">natural stone export service</a>, supplied from our own quarry and Istanbul factory.',
@@ -556,6 +587,8 @@ def service(x):
     path = '/services/' + slug
     used = {path}
     content = localize(clean_rich(x['Content']), 'service-' + slug)
+    if slug in SERVICE_H2:
+        content = re.sub(r'(<h2[^>]*>).*?(</h2>)', lambda m: m.group(1) + SERVICE_H2[slug] + m.group(2), content, count=1, flags=re.S)
     content = autolink(content, used, 4)
     content = linkcats(content, set(), 6)
     ftitle, faq = faq_html(x['FAQ'])
@@ -911,6 +944,8 @@ def pcard(q):
 
 
 def project(p):
+    if p['Slug'] in PROJECT_TITLE:
+        p['SEO Title'] = PROJECT_TITLE[p['Slug']]
     slug, name = p['Slug'], p['Project Name'] or p['Title']
     path = '/project/' + slug
     hero = proj_hero(p)
@@ -993,6 +1028,8 @@ def pcat_nav(cur):
 
 
 def project_category(c):
+    if c['Slug'] in PCAT_DESC:
+        c['SEO Description'] = PCAT_DESC[c['Slug']]
     slug = c['Slug']
     path = '/projects/' + slug
     ps = projects_of(slug)

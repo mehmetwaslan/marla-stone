@@ -106,6 +106,8 @@ def slab_calculator():
 <p>We do not plan finished pieces right up to the slab edge. The calculator keeps 10 cm unused on every side of each slab and allows 4 mm for every saw cut, then fits the largest pieces first and fills the gaps with the smaller ones. For veined stone it keeps every piece running the same way as the slab, so the veining stays in one direction.</p>
 <p>The result is a first estimate for budgeting and slab selection. For an exact cut plan on real slabs, including joints, bookmatching and cut-outs, see our <a href="/services/stone-fabrication-london">stone fabrication service</a> or <a href="/contact">send us your drawings</a>. You can also browse <a href="/in-stock">slabs in stock</a> at our Great Amwell workshop.</p></div>
 {faq_html}
+<h2>Next steps</h2>
+<p>See the <a href="/in-stock">slabs we hold in stock</a> with sizes and prices, read our guide to <a href="/guides/buying-natural-stone-slabs-london">buying natural stone slabs in London</a>, or send us your drawing for an exact cut plan from our <a href="/services/stone-fabrication-london">stone fabrication</a> workshop.</p>
 </div>'''
     hero_html = P.hero('slab-calculator-hero.webp', 'slab-calculator-hero', 'Rosa Portogallo marble slab with a stone cutting plan marked out for worktop and vanity pieces, used for the Marla Stone slab calculator.', 'Stone Slab Calculator', 'How many marble, quartzite or granite slabs you need, with a cutting plan for each slab.')
     main = f'{hero_html}<main>{P.crumbs(("Slab calculator", path))}<style>{CALC_CSS}</style>{body}</main><script>{CALC_JS}</script>'

@@ -710,3 +710,10 @@ nav.pill a.navstock i{font-style:normal;color:#2e9e5b;font-size:10px}
 nav.pill a.navstock:hover,nav.pill a.navstock:focus-visible{background:#fff!important;color:#1a1a1a!important;opacity:1!important}
 
 .svc-reply{flex-basis:100%;text-align:center;margin:4px 0 0;font-size:14px;color:var(--link)}
+
+/* Warm brown architectural glass bar (hero link strips) */
+.ct-strip,.ct-strip.mstrip{background:rgba(146,112,78,.26);backdrop-filter:blur(11px) saturate(105%);-webkit-backdrop-filter:blur(11px) saturate(105%);border-top:1px solid rgba(246,236,218,.48);border-bottom:1px solid rgba(246,236,218,.48);box-shadow:0 8px 26px rgba(31,22,13,.13)}
+.ct-strip a{color:#f8f1e5;text-shadow:0 1px 3px rgba(28,18,10,.5)}
+.ct-strip a+a:before{background:rgba(248,237,222,.42)}
+.ct-strip a:hover{background:rgba(239,221,193,.18);color:#fff}
+.ct-strip small{color:rgba(248,241,229,.8)}

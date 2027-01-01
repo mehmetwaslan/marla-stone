@@ -1,0 +1,7 @@
+# Marla Stone robots.txt
+# All crawlers are welcome: search engines, AI search and AI training bots alike.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.marlastone.co.uk/sitemap.xml

@@ -520,12 +520,12 @@ def quarry():
 # ---------------------------------------------------------------- Dubai / UAE / Gulf supply
 def gulf():
     """Claims on this page were checked on 1 Jan 2027: quarry and stones (orenostone.com, company profile), Istanbul capacity and
-    project figures (our own project pages), Gulf projects (Mem). No Dubai office, no Izmir factory, no performance claims."""
+    project figures (our own project pages), Gulf projects (Mem). No Dubai office, no Izmir, no performance claims."""
     path = '/natural-stone-supplier-dubai-uae'
     title = 'Natural Stone Supplier Dubai & UAE | Marble & Quartzite | Marla Stone'
     desc = 'Marble, quartzite and travertine for villas and hotels in Dubai, Abu Dhabi and Doha: fabricated in Istanbul, delivered FOB or CIF to Gulf ports, installed on site.'
     qa = [('Do you have an office or showroom in Dubai?', 'No. We fabricate in Istanbul, ship to Gulf ports and install on site. Slabs are selected from photographs, video and samples, and clients who want to see the stone in person are welcome at our Istanbul factory.'),
-          ('Can you supply marble slabs to Dubai by container?', 'Yes. We supply slabs by the bundle or by the container, FOB Istanbul or Izmir, or CIF Jebel Ali, selected and photographed before loading.'),
+          ('Can you supply marble slabs to Dubai by container?', 'Yes. We supply slabs by the bundle or by the container, FOB Istanbul, or CIF Jebel Ali, selected and photographed before loading.'),
           ('Do you install, or only supply?', 'Both. Our own team installs in Dubai, Abu Dhabi and Doha, or we supply cut-to-size stone as numbered pieces with installation drawings for your contractor.'),
           ('What is the minimum order?', 'For Gulf projects we work from around 100 m² of stone. A villa package of bathrooms, kitchen and floors normally travels as a single consignment.'),
           ('How long does delivery to Jebel Ali take?', 'Sea freight from Istanbul to Jebel Ali typically takes three to five weeks port to port, depending on carrier and routing. Fabrication time depends on the scope, and we confirm a programme in writing before you commit.'),
@@ -546,7 +546,7 @@ def gulf():
 <p>Every piece is fabricated in Türkiye before it travels. Our Istanbul factory in Beykoz runs bridge saws, CNC waterjet and CNC cutting machines, for integrated sinks, mitred edges and matched panels as well as flooring and cladding at volume. Pieces are checked against the approved drawings, numbered and crated by room or area.</p>
 <p>Our own quarry in Safranbolu produces <a href="/material/deep-green">Deep Green Diabase</a>, Grinette, Oreno Latte and Safran Rouge. For every other stone we buy at source, from Carrara to the quartzite quarries of Brazil and the travertine of Denizli.</p>
 <h2>Delivery: FOB or CIF</h2>
-<ul><li><b>FOB Istanbul or Izmir.</b> We load at the port and your forwarder takes over from there.</li>
+<ul><li><b>FOB Istanbul.</b> We load at the port and your forwarder takes over from there.</li>
 <li><b>CIF Jebel Ali (Dubai), Khalifa Port (Abu Dhabi) or Hamad Port (Doha).</b> We arrange freight and insurance to your port.</li></ul>
 <p>Stone travels in seaworthy crates with a packing list matched to the installation drawings. Sea freight from Istanbul to Jebel Ali typically takes three to five weeks port to port, depending on carrier and routing. For Gulf projects we work from around 100 m² of stone.</p>
 <h2>Installation on Site</h2>

@@ -144,7 +144,7 @@ MAT = [m for m in load('material-list.csv') if '/material/' + m['Slug'] not in R
 CATS = {c['Slug']: c for c in load('materials.csv')}
 BY = {m['Slug']: m for m in MAT}
 SUPPLY = ('Available for international project supply. Slabs and cut-to-size pieces are fabricated in our Istanbul factory '
-          'and delivered to the UK, Europe and the Gulf. Finishes to order include polished, honed, brushed, leathered, '
+          'and delivered to the UK, Europe and Gulf cities such as Dubai, Abu Dhabi and Doha. Finishes to order include polished, honed, brushed, leathered, '
           'sandblasted and bush-hammered.')
 SUPPLY_Q = ('Supplied as Çimstone factory slabs, then templated, cut, edged and fitted by our own team in London.')
 
@@ -342,7 +342,7 @@ def material(m):
     facts = [('Colour', m['Colour']), ('Veining / Movement', m['Veining / Movement']), ('Origin', m['Origin']),
              ('Finish Options', m['Finish Options']), ('Slab Size', cat.get('Slab Format', '')),
              ('Supply &amp; Export', None)]
-    spec = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, (E(v).rstrip('.') + ('. <a href="/tools/slab-calculator">Calculate how many slabs you need</a>' if k == 'Slab Size' else '')) if v is not None else '%s <a href="%s" rel="noopener">Ask on WhatsApp</a>' % (E(SUPPLY_Q if m['Material Category'] == 'quartz' else SUPPLY).replace('the Gulf', 'the <a href="/natural-stone-supplier-dubai-uae">Gulf</a>'), wa))
+    spec = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, (E(v).rstrip('.') + ('. <a href="/tools/slab-calculator">Calculate how many slabs you need</a>' if k == 'Slab Size' else '')) if v is not None else '%s <a href="%s" rel="noopener">Ask on WhatsApp</a>' % (E(SUPPLY_Q if m['Material Category'] == 'quartz' else SUPPLY).replace('Dubai, Abu Dhabi and Doha', '<a href="/natural-stone-supplier-dubai-uae">Dubai, Abu Dhabi and Doha</a>'), wa))
                    for k, v in facts if v is None or v.strip())
     st = INSTOCK.get(slug)
     stock = ('<a class="stock" href="/in-stock/%s"><i></i>In UK stock: %s. <u>View the slabs</u></a>' % (st['Slug'], E(st['Quantity']))) if st else ''

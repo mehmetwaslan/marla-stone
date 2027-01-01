@@ -517,6 +517,65 @@ def quarry():
     return path
 
 
+# ---------------------------------------------------------------- Dubai / UAE / Gulf supply
+def gulf():
+    """Claims on this page were checked on 1 Jan 2027: quarry and stones (orenostone.com, company profile), Istanbul capacity and
+    project figures (our own project pages), Gulf projects (Mem). No Dubai office, no Izmir factory, no performance claims."""
+    path = '/natural-stone-supplier-dubai-uae'
+    title = 'Natural Stone Supplier Dubai & UAE | Marble & Quartzite | Marla Stone'
+    desc = 'Marble, quartzite and travertine for villas and hotels in Dubai, Abu Dhabi and Doha: fabricated in Istanbul, delivered FOB or CIF to Gulf ports, installed on site.'
+    qa = [('Do you have an office or showroom in Dubai?', 'No. We fabricate in Istanbul, ship to Gulf ports and install on site. Slabs are selected from photographs, video and samples, and clients who want to see the stone in person are welcome at our Istanbul factory.'),
+          ('Can you supply marble slabs to Dubai by container?', 'Yes. We supply slabs by the bundle or by the container, FOB Istanbul or Izmir, or CIF Jebel Ali, selected and photographed before loading.'),
+          ('Do you install, or only supply?', 'Both. Our own team installs in Dubai, Abu Dhabi and Doha, or we supply cut-to-size stone as numbered pieces with installation drawings for your contractor.'),
+          ('What is the minimum order?', 'For Gulf projects we work from around 100 m² of stone. A villa package of bathrooms, kitchen and floors normally travels as a single consignment.'),
+          ('How long does delivery to Jebel Ali take?', 'Sea freight from Istanbul to Jebel Ali typically takes three to five weeks port to port, depending on carrier and routing. Fabrication time depends on the scope, and we confirm a programme in writing before you commit.'),
+          ('Which stones do you supply to the Gulf?', 'Any stone in our <a href="/all-materials">library of more than 400 stones</a>: <a href="/materials/marble">marble</a>, <a href="/materials/quartzite">quartzite</a>, <a href="/materials/travertine">travertine</a>, <a href="/materials/onyx">onyx</a> and <a href="/materials/granite">granite</a>, as well as the four stones from <a href="/our-quarry">our own quarry</a>.')]
+    _, fq_ld = faq('Questions', qa)
+    body = f"""<h1>Natural Stone for Dubai, Abu Dhabi and Doha: Supplied, Fabricated and Installed</h1>
+<p>Marla Stone supplies natural stone to Dubai and the wider Gulf from our own quarry and factories in Türkiye. We supply marble, quartzite and travertine as slabs and cut-to-size stone for private villas, hotels and commercial projects in the UAE and Qatar, fabricate every piece in Istanbul, deliver FOB or CIF to Gulf ports, and install on site with our own team.</p>
+<p>We do not have a showroom in Dubai. What we have is the whole chain in one group: <a href="/our-quarry">our own quarry in Safranbolu</a>, a factory in Istanbul with 182,400 m² of certified annual cutting capacity, a library of more than 400 stones, and 25+ years of experience as part of Tasca Stone Group.</p>
+<h2>What We Supply to the Gulf</h2>
+<ul><li><b>Slabs.</b> Marble, quartzite, travertine, onyx and granite slabs from <a href="/all-materials">our stone library</a>, chosen slab by slab from photographs and measurements before shipping, by the bundle or by the container.</li>
+<li><b>Cut-to-size stone.</b> Flooring, wall cladding, stairs, vanity tops, bath surrounds and pool coping, cut and finished in Istanbul to your drawings, then numbered and crated by room or area.</li>
+<li><b>Bespoke stone furniture.</b> Integrated sinks, solid-block baths, kitchen islands, dining tables and reception desks, made in our own workshops. See our <a href="/services/bespoke-stone-furniture-london">bespoke stone furniture</a>.</li>
+<li><b>Hotel and spa packages.</b> Guest bathrooms, lobbies, hammams, pool areas and public spaces, supplied and installed as one package to the developer's programme.</li></ul>
+<h2>Villas and Hotels We Have Delivered</h2>
+<p>Our group has delivered private villas in Dubai, Abu Dhabi and Doha. Villa clients do not publish their homes, so we do not name them here; references can be discussed privately where a client agrees.</p>
+<p>At developer scale, the group delivered around 75,000 m² of stonework at <a href="/project/emaar-square">EMAAR Square in Istanbul</a>. Hotel and spa work includes <a href="/project/peninsula-hotel">The Peninsula Istanbul</a>, the <a href="/project/divan-hotel">Divan Hotel</a>, and 4,300 m² at the <a href="/project/chenot-spa">Chenot Spa in Portonovi, Montenegro</a>, with vein-cut Marmara Equator marble and Roman travertine across the spa.</p>
+<h2>Fabrication in Istanbul</h2>
+<p>Every piece is fabricated in Türkiye before it travels. Our Istanbul factory in Beykoz runs bridge saws, CNC waterjet and CNC cutting machines, for integrated sinks, mitred edges and matched panels as well as flooring and cladding at volume. Pieces are checked against the approved drawings, numbered and crated by room or area.</p>
+<p>Our own quarry in Safranbolu produces <a href="/material/deep-green">Deep Green Diabase</a>, Grinette, Oreno Latte and Safran Rouge. For every other stone we buy at source, from Carrara to the quartzite quarries of Brazil and the travertine of Denizli.</p>
+<h2>Delivery: FOB or CIF</h2>
+<ul><li><b>FOB Istanbul or Izmir.</b> We load at the port and your forwarder takes over from there.</li>
+<li><b>CIF Jebel Ali (Dubai), Khalifa Port (Abu Dhabi) or Hamad Port (Doha).</b> We arrange freight and insurance to your port.</li></ul>
+<p>Stone travels in seaworthy crates with a packing list matched to the installation drawings. Sea freight from Istanbul to Jebel Ali typically takes three to five weeks port to port, depending on carrier and routing. For Gulf projects we work from around 100 m² of stone.</p>
+<h2>Installation on Site</h2>
+<p>Our own installation team travels to the Gulf for stone installation in Dubai, Abu Dhabi and Doha: setting out, fixing, grouting and final finishing, working alongside your main contractor. Because the same company measured and fabricated the stone, one party is responsible for the fit.</p>
+<p>For villas the usual scope is bathrooms, kitchens, majlis and entrance halls, staircases and pool surrounds. For hotels we take complete areas, such as a spa, a lobby or a floor of guest bathrooms. If your contractor prefers to fix the stone, we supply numbered pieces with installation drawings.</p>
+<h2>Choosing Stone for Gulf Villas and Hotels</h2>
+<p><a href="/materials/quartzite">Quartzite</a> is what most villa clients ask us for in kitchens, in the white and gold families, and we tell you plainly which stones sold as quartzite are in fact dolomitic marble. <a href="/materials/marble">Marble</a> is the usual choice for bathrooms, entrance halls and majlis rooms; vein-cut <a href="/material/marmara-equator">Marmara Equator</a>, the striped Turkish marble long used in hammams, suits the pared-back bathrooms now common in Gulf villas. <a href="/materials/travertine">Travertine</a> is most often specified outdoors, for pool surrounds, terraces and courtyards, and for hotel spas and hammams.</p>
+<h2>How a Gulf Project Runs</h2>
+<ol><li><b>Drawings and stone selection.</b> Send plans or a scope; we propose stones from the library with slab photographs, and send samples where needed.</li>
+<li><b>Quotation.</b> One price for supply, fabrication, delivery on your chosen terms, and installation if required.</li>
+<li><b>Fabrication.</b> Cutting and finishing in Istanbul, with photographs for your approval before packing.</li>
+<li><b>Shipping.</b> FOB or CIF to Jebel Ali, Khalifa Port or Hamad Port, with full packing lists.</li>
+<li><b>Installation.</b> Our team on site until handover, or supply only with installation drawings.</li></ol>
+<p>More on how we export: <a href="/services/natural-stone-export">natural stone supply and export</a>.</p>
+<h2>Questions</h2>{''.join('<h3>%s</h3><p>%s</p>' % (E(q), a) for q, a in qa)}"""
+    main = f"""<div class="hero short"></div><main>{crumbs(('Services', '/services'), ('Dubai and UAE', path))}<div class="article-wrap one"><article class="prose legal">{body}</article></div>
+<section class="help"><h3>Planning a project in Dubai, Abu Dhabi or Doha?</h3><p>Send us the drawings or a simple scope and we will come back with stone options and a delivered price. Mem Aslan, Founder and Architectural Designer, Marla Stone London, part of Tasca Stone Group.</p>
+<div class="cta"><a class="btn solid" href="{WA}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div><a class="more" href="/all-materials">Browse the stone library</a></section></main>"""
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": "Natural stone supply, fabrication and installation for Dubai and the UAE",
+           "serviceType": "Natural stone supply, fabrication and installation", "description": desc, "url": SITE + path,
+           "areaServed": [{"@type": "Country", "name": "United Arab Emirates"}, {"@type": "Country", "name": "Qatar"},
+                          {"@type": "City", "name": "Dubai"}, {"@type": "City", "name": "Abu Dhabi"}, {"@type": "City", "name": "Doha"}],
+           "provider": {"@type": "Organization", "@id": SITE + "/#business", "name": "Marla Stone London", "url": SITE + "/"}}
+    write(path, shell(path, title, desc, main, cur='/services', og_image=SITE + '/assets/marla-stone-logo-box.png',
+                      ld=[crumb_ld(('Services', '/services'), ('Dubai and UAE', path)), svc, fq_ld]))
+    return path
+
+
+
 # ---------------------------------------------------------------- about
 def about():
     """Rebuilt from measurements of the live page (1440 px), 3 Dec 2026."""
@@ -756,7 +815,7 @@ Sitemap: %s/sitemap.xml
 
 def run():
     import home as H
-    out = [H.build(__import__(__name__)), materials_index(), all_materials(), projects_index(), services_index(), guides_index(), stock_index(), quarry(), about(), contact(), privacy()]
+    out = [H.build(__import__(__name__)), materials_index(), all_materials(), projects_index(), services_index(), guides_index(), stock_index(), quarry(), gulf(), about(), contact(), privacy()]
     out += [stock_page(r) for r in STOCK]
     import tools_pages
     out.append(tools_pages.slab_calculator())

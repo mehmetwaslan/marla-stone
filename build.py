@@ -598,6 +598,7 @@ def more_guides(slug):
 
 # Extra line in the bottom help box of selected service pages
 SERVICE_HELP_NOTE = {
+    'natural-stone-export': 'Project in the Gulf? See <a href="/natural-stone-supplier-dubai-uae">natural stone supply for Dubai, Abu Dhabi and Doha</a>: FOB or CIF delivery and installation on site.',
     'marble-stone-installation-london': 'Already bought your stone elsewhere? We also cut and install customer-supplied slabs. Send photos of the slabs, your drawings and your postcode.',
     'stone-fabrication-london': 'Already bought your stone elsewhere? We also cut and install customer-supplied slabs. Send photos of the slabs, your drawings and your postcode.',
 }

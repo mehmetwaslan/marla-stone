@@ -304,7 +304,9 @@ def all_materials():
 {filt}<div class="cards" id="mgrid">{cards}</div></section>
 {help_box('Need help choosing the right material?', 'Share your drawings, reference images or material direction and we can advise on slabs, finishes, book-matching, suitability and fabrication details for your London project.', ('/in-stock', 'Slabs in stock now'))}</main>'''
     write(path, shell(path, title, desc, main, cur='/materials', og_image=pic_url(FR + 'tXTKVMB81KvCuZMG6egtjyH7OU.png', 'natural-stone-slabs-london'),
-                      ld=[crumb_ld(('Materials', '/materials'), ('All materials', path)), {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + path}]))
+                      ld=[crumb_ld(('Materials', '/materials'), ('All materials', path)), {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + path,
+                           "mainEntity": {"@type": "ItemList", "numberOfItems": len(ms), "itemListElement": [
+                               {"@type": "ListItem", "position": i + 1, "name": m['Title'], "url": SITE + '/material/' + m['Slug']} for i, m in enumerate(ms)]}}]))
     return path
 
 

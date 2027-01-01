@@ -559,7 +559,7 @@ def gulf():
 <li><b>Fabrication.</b> Cutting and finishing in Istanbul, with photographs for your approval before packing.</li>
 <li><b>Shipping.</b> FOB or CIF to Jebel Ali, Khalifa Port or Hamad Port, with full packing lists.</li>
 <li><b>Installation.</b> Our team on site until handover, or supply only with installation drawings.</li></ol>
-<p>More on how we export: <a href="/services/natural-stone-export">natural stone supply and export</a>. Choosing stone for a kitchen: <a href="/guides/quartzite-for-dubai-villas">quartzite for Dubai villas</a>.</p>
+<p>More on how we export: <a href="/services/natural-stone-export">natural stone supply and export</a>. Choosing stone for a kitchen: <a href="/guides/quartzite-for-dubai-villas">quartzite for Dubai villas</a>. Hotel packages: <a href="/guides/natural-stone-hotels-spas-gulf">natural stone for hotels and spas in the Gulf</a>.</p>
 <h2>Questions</h2>{''.join('<h3>%s</h3><p>%s</p>' % (E(q), a) for q, a in qa)}"""
     hname = 'natural-stone-supplier-dubai-marina-skyline'
     h = hero('marla-dubai-marina-hero.jpg', hname, 'Dubai Marina skyline from above in daylight, where Marla Stone supplies and installs marble, quartzite and travertine for villas and hotels.', 'Natural Stone Supplier for Dubai, Abu Dhabi and Doha', 'Marble, quartzite and travertine: supplied, fabricated in Istanbul and installed on site.')

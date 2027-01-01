@@ -342,7 +342,7 @@ def material(m):
     facts = [('Colour', m['Colour']), ('Veining / Movement', m['Veining / Movement']), ('Origin', m['Origin']),
              ('Finish Options', m['Finish Options']), ('Slab Size', cat.get('Slab Format', '')),
              ('Supply &amp; Export', None)]
-    spec = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, (E(v).rstrip('.') + ('. <a href="/tools/slab-calculator">Calculate how many slabs you need</a>' if k == 'Slab Size' else '')) if v is not None else '%s <a href="%s" rel="noopener">Ask on WhatsApp</a>' % (E(SUPPLY_Q if m['Material Category'] == 'quartz' else SUPPLY), wa))
+    spec = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (k, (E(v).rstrip('.') + ('. <a href="/tools/slab-calculator">Calculate how many slabs you need</a>' if k == 'Slab Size' else '')) if v is not None else '%s <a href="%s" rel="noopener">Ask on WhatsApp</a>' % (E(SUPPLY_Q if m['Material Category'] == 'quartz' else SUPPLY).replace('the Gulf', 'the <a href="/natural-stone-supplier-dubai-uae">Gulf</a>'), wa))
                    for k, v in facts if v is None or v.strip())
     st = INSTOCK.get(slug)
     stock = ('<a class="stock" href="/in-stock/%s"><i></i>In UK stock: %s. <u>View the slabs</u></a>' % (st['Slug'], E(st['Quantity']))) if st else ''
@@ -636,8 +636,11 @@ SERVICE_H2 = {
     'marble-stone-installation-london': 'What We Install',
 }
 PROJECT_SERVICE_NOTE = {
+    'emaar-square': 'Planning a hotel, spa or villa project in the Gulf? See <a href="/natural-stone-supplier-dubai-uae">natural stone supply for Dubai, Abu Dhabi and Doha</a>.',
+    'peninsula-hotel': 'Planning a hotel, spa or villa project in the Gulf? See <a href="/natural-stone-supplier-dubai-uae">natural stone supply for Dubai, Abu Dhabi and Doha</a>.',
+    'divan-hotel': 'Planning a hotel, spa or villa project in the Gulf? See <a href="/natural-stone-supplier-dubai-uae">natural stone supply for Dubai, Abu Dhabi and Doha</a>.',
     'one-only-hotel': 'Sourcing stone for a project outside the UK? See our <a href="/services/natural-stone-export">natural stone export service</a>, supplied from our own quarry and Istanbul factory.',
-    'chenot-spa': 'Sourcing stone for a project outside the UK? See our <a href="/services/natural-stone-export">natural stone export service</a>, supplied from our own quarry and Istanbul factory.',
+    'chenot-spa': 'Sourcing stone for a project outside the UK? See our <a href="/services/natural-stone-export">natural stone export service</a> and <a href="/natural-stone-supplier-dubai-uae">supply for Dubai and the UAE</a>, from our own quarry and Istanbul factory.',
     'timothy-oulton-surfaces-showroom': 'Specifying stone for a scheme? See <a href="/services/architects-designers-london">how we work with architects and designers</a>, from slab selection to installation.',
 }
 

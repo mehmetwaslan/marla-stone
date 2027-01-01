@@ -94,7 +94,17 @@ def _tc(m):
     return '<div class="hero-copy"><h1>%s</h1>' % ' '.join(w)
 
 
+
 def shell(path, title, desc, main, cur='', og_image='', ld=()):
+    """Page shell; plain WhatsApp links get a prefilled message naming the page, so enquiries show where they came from."""
+    html = _shell(path, title, desc, main, cur=cur, og_image=og_image, ld=ld)
+    label = 'home' if path == '/' else re.sub(r'\s+', ' ', title.split('|')[0]).strip()
+    msg = 'Hello, I am writing from the Marla Stone website (%s page).' % label
+    from urllib.parse import quote
+    return html.replace('href="%s"' % WA, 'href="%s?text=%s"' % (WA, quote(msg, safe='')))
+
+
+def _shell(path, title, desc, main, cur='', og_image='', ld=()):
     fpre = '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bodoni-moda-latin-400-normal.woff2" crossorigin>' if 'class="hero ' in main or 'class="hero"' in main else ''
     main = re.sub(r'<div class="hero-copy"><h1>((?:[^<a-z&]|&amp;)*[A-Z](?:[^<a-z&]|&amp;)*)</h1>', _tc, main)
     nav = ''.join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == cur else '', n) for u, n in NAV)
@@ -1090,3 +1100,4 @@ if __name__ == '__main__':
     if not only:
         import feeds
         print(sum(feeds.build().values()), 'Pinterest feed items')
+

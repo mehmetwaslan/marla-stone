@@ -2,6 +2,31 @@
 import build as B
 from build import E, SITE, write, shell
 
+# Shorter home-page alt texts: stone and subject, location only where it is a real project.
+HOME_ALT = {
+    "Rosa Portogallo pink marble bathroom with marble wall cladding, niche and double vanity in a London townhouse": "Rosa Portogallo pink marble bathroom with wall cladding, niche and double vanity",
+    "Crema Marfil marble staircase and flooring in a London entrance hall": "Crema Marfil marble staircase and entrance hall flooring",
+    "Calacatta marble flooring with Verde Guatemala inlay border in a luxury London interior": "Calacatta marble flooring with Verde Guatemala inlay border",
+    "Calacatta Viola marble fireplace with bold veining in a bright London living room with matching stone coffee table": "Calacatta Viola marble fireplace with matching stone coffee table",
+    "Calacatta Viola marble kitchen island with bold purple veining and waterfall edge in a modern London kitchen": "Calacatta Viola marble kitchen island with purple veining and waterfall edge",
+    "Curved staircase clad in Statuario marble with white stone steps and decorative wrought iron railing in a London residence": "Curved Statuario marble staircase with wrought iron railing",
+    "Travertine marble bathroom with bookmatched feature wall and integrated bathtub in a luxury London interior": "Travertine bathroom with bookmatched feature wall and integrated bath",
+    "Verde Guatemala marble bathroom with large-format stone flooring, raised platform, freestanding bath and matching vanity top in a London home": "Verde Guatemala marble bathroom with stone flooring, freestanding bath and vanity top",
+    "Bespoke Rosso Alicante marble fireplace surround with carved natural stone detail for a luxury London interior": "Bespoke Rosso Alicante marble fireplace surround with carved detail",
+    "Polished Deep Green marble with white veining, quarried by our group and supplied, fabricated and installed in London": "Polished Deep Green marble with white veining, from our group’s own quarry",
+    "Silver Wave, Black Imperial, Tundra Grey and Thassos marble floor medallion at Private Residence Totteridge in London": "Marble floor medallion in Silver Wave, Black Imperial, Tundra Grey and Thassos, Totteridge, London",
+    "Bianco Carrara C and Alexandrette Black marble feature wall and flooring at Timothy Oulton Surfaces showroom in Chelsea, London": "Bianco Carrara and Alexandrette Black marble feature wall at Timothy Oulton Surfaces, Chelsea, London",
+    "Statuario marble staircase with a Verde Guatemala border, installed with a wrought iron balustrade in a London residence": "Statuario marble staircase with Verde Guatemala border and wrought iron balustrade",
+    "Travertine bathroom with full-height stone wall cladding for a luxury London interior.": "Travertine bathroom with full-height stone wall cladding",
+    "Vein-cut Grey Onyx backlit feature wall with black marble basin, London powder room": "Vein-cut Grey Onyx backlit feature wall with black marble basin in a powder room",
+    "Polished Crema Marfil marble flooring with Rosso Levanto inlay border for a hotel lobby and commercial hospitality interior in London": "Polished Crema Marfil marble hotel lobby flooring with Rosso Levanto inlay border",
+    "Classic bathroom with Thassos White and Emperador Light waterjet marble mosaic flooring, marble vanity top and bronze fittings in a London home": "Thassos White and Emperador Light waterjet marble mosaic bathroom floor with marble vanity top",
+    "Spa and wellness jacuzzi with bespoke cut-to-size Crema Marfil marble cladding, Rosso Verona inlay detailing and mosaic tile lining in a London interior": "Spa jacuzzi clad in cut-to-size Crema Marfil marble with Rosso Verona inlay and mosaic lining",
+    "Calacatta marble slab being cut to size with CNC stone cutting machinery in a London stone fabrication workshop": "Calacatta marble slab being cut to size on CNC machinery in our fabrication workshop",
+    "Taj Mahal quartzite kitchen island with a waterfall edge in a London home, from our quartzite kitchen worktops guide.": "Taj Mahal quartzite kitchen island with a waterfall edge, from our quartzite worktops guide",
+    "Burdur Beige marble powder room vanity with integrated basin in a London home.": "Burdur Beige marble powder room vanity with integrated basin"
+}
+
 FR = 'https://framerusercontent.com/images/'
 
 
@@ -98,7 +123,7 @@ def build(P):
 <style>.hm-news>div{{animation-duration:92s}}.hm-news a{{flex:none;color:inherit;text-decoration:none}}.hm-news span{{display:block}}.hm-hero .hm-news{{background:linear-gradient(rgba(246,235,216,.15),rgba(246,235,216,.15)),url(https://travertineuk.co.uk/assets/brand/home-travertine-band.webp) center 54%/cover no-repeat #efe6d6;color:#38291e}}.hm-news b{{background:#55402e;color:#fff7ea}}</style><div class="hm-news"><div><a href="https://travertineuk.co.uk/" target="_blank" rel="noopener" aria-label="Travertine UK is now open: natural travertine tiles, slabs and mosaics, supplied to order. Visit travertineuk.co.uk"><span><b>New</b> Travertine UK is now open — natural travertine tiles, slabs and mosaics, supplied to order <i>travertineuk.co.uk →</i></span></a><a href="https://marlagarden.co.uk/" target="_blank" rel="noopener" aria-label="Marla Garden is now open: wrought iron conservatories, orangeries and garden structures. Visit marlagarden.co.uk"><span><b>New</b> Marla Garden is now open — wrought iron conservatories, orangeries and garden structures, made to measure <i>marlagarden.co.uk →</i></span></a><a href="https://travertineuk.co.uk/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span><b>New</b> Travertine UK is now open — natural travertine tiles, slabs and mosaics, supplied to order <i>travertineuk.co.uk →</i></span></a><a href="https://marlagarden.co.uk/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span><b>New</b> Marla Garden is now open — wrought iron conservatories, orangeries and garden structures, made to measure <i>marlagarden.co.uk →</i></span></a><a href="https://travertineuk.co.uk/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span><b>New</b> Travertine UK is now open — natural travertine tiles, slabs and mosaics, supplied to order <i>travertineuk.co.uk →</i></span></a><a href="https://marlagarden.co.uk/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span><b>New</b> Marla Garden is now open — wrought iron conservatories, orangeries and garden structures, made to measure <i>marlagarden.co.uk →</i></span></a><a href="https://travertineuk.co.uk/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span><b>New</b> Travertine UK is now open — natural travertine tiles, slabs and mosaics, supplied to order <i>travertineuk.co.uk →</i></span></a><a href="https://marlagarden.co.uk/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span><b>New</b> Marla Garden is now open — wrought iron conservatories, orangeries and garden structures, made to measure <i>marlagarden.co.uk →</i></span></a></div></div></div>
 <main class="hm">
 <div class="hm-band">{pic('4G7ehNKhVHuncDZwVOpNu8BKQ.jpg', 'deep-green-diabase-polished-surface', 'Polished Deep Green marble with white veining, quarried by our group and supplied, fabricated and installed in London', '100vw')}<div><h1>NATURAL STONE SUPPLIER, FABRICATOR &amp; INSTALLER IN LONDON</h1>
-<p>20+ years of stone expertise — supplied, fabricated and installed for hotels, residences and commercial interiors worldwide.</p></div></div>
+<p>25+ years of stone expertise — supplied, fabricated and installed for hotels, residences and commercial interiors worldwide.</p></div></div>
 <section class="hm-feat v2"><div class="hm-h2"><h2>Featured Natural Stone Projects</h2><p>See our completed natural stone projects — bespoke marble bathrooms, kitchen worktops, feature walls and travertine flooring crafted and installed for refined homes, showrooms and commercial interiors across London and beyond.</p></div>
 <div class="hm-projs">{''.join(proj(s) for s in feat)}</div><p class="sv-links c pjb"><a class="sv-all" href="/projects">All projects <span aria-hidden="true">→</span></a></p></section>
 <section class="hm-serv v2"><div class="sv-head"><div><h2>Bespoke Natural Stone Services</h2><p>Supply, fabrication and installation under one roof, from a single worktop to a full hotel fit-out. Planning to use marble in your project? Read our guide to <a href="/guides/specialist-natural-stone-installation-london">marble installation in London</a>.</p></div></div>
@@ -128,5 +153,7 @@ def build(P):
 <section class="hm-guides v2"><h2>Natural Stone Guide for London Interiors</h2>
 <p class="sub">Practical guidance on selecting, designing and installing natural stone in London interiors, from marble bathrooms to feature walls.</p><p class="sv-links c"><a class="sv-all" href="/guides">All natural stone guides <span aria-hidden="true">→</span></a></p><div class="g">{gt}</div></section></main>'''
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "Marla Stone London", "url": SITE + "/"}
+    for _old, _new in HOME_ALT.items():
+        main = main.replace('alt="%s"' % E(_old), 'alt="%s"' % E(_new))
     write('/', shell('/', title, desc, main, cur='/', og_image=B.pic_url(FR + '2SolvVCvJ8ZWbsJFNppto0tdJDI.webp', 'home-hero-tundra-grey-marble-staircase-regents-crescent'), ld=[site, BUSINESS]))
     return '/'

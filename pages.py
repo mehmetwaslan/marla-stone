@@ -519,7 +519,7 @@ def quarry():
 def about():
     """Rebuilt from measurements of the live page (1440 px), 3 Dec 2026."""
     path = '/about-us'
-    title = 'About Marla Stone London | Natural Stone Atelier, 20+ Years'
+    title = 'About Marla Stone London | Natural Stone Atelier, 25+ Years'
     desc = 'London natural stone atelier with 25+ years of experience: sourcing, fabricating and installing marble, onyx, travertine and quartzite for homes and hotels.'
     atelier = [('Designed and Detailed In-House', 'Every project at Marla Stone is designed and detailed by our in-house architectural designers. The work begins with the stone itself — slab selection, vein direction, book-matching and joint planning are resolved on the drawing before the first cut is made, so the finished marble, travertine or quartzite surface looks intentional rather than assembled.'),
                ('A Working Stone Library in London', 'Our curated <a href="/all-materials">stone library</a> brings together hundreds of natural stones — Calacatta and Carrara marbles, Roman travertines, onyx, quartzite, limestone and granite — as a working selection tool for clients, architects and interior designers. It is built from more than 25 years of knowing how each material behaves in real interiors: which marbles suit a <a href="/services/natural-stone-worktops-london">kitchen worktop</a>, which travertines belong in a <a href="/services/bathroom-stone-projects-london">bathroom or spa</a>, which stones carry a staircase or a feature wall. For supply-only orders of travertine tiles, slabs and mosaics, without fabrication or installation, our sister brand <a href="https://travertineuk.co.uk/">Travertine UK</a> takes material enquiries directly.'),

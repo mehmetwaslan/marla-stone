@@ -543,9 +543,58 @@ def faq_html(htm):
 
 # Guides that a service page links to in a "Further Reading" row (guides with few internal links)
 SERVICE_GUIDES = {
-    'marble-flooring-london': ['natural-stone-flooring-london', 'indoor-outdoor-natural-stone-guide-london'],
+    'marble-flooring-london': ['natural-stone-flooring-london', 'indoor-outdoor-natural-stone-guide-london', 'natural-stone-staircases-london'],
     'garden-paving-exterior-stone-london': ['natural-stone-garden-paving-steps-london', 'indoor-outdoor-natural-stone-guide-london'],
+    'bespoke-stone-furniture-london': ['bespoke-stone-furniture-integrated-sinks-london', 'made-to-measure-bespoke-stone-london', 'marble-fireplaces-london'],
+    'marble-vanity-tops-london': ['bespoke-stone-furniture-integrated-sinks-london', 'made-to-measure-bespoke-stone-london'],
+    'marble-dining-tables-london': ['made-to-measure-bespoke-stone-london', 'calacatta-statuario-carrara-marble-london'],
+    'kitchen-worktops-london': ['quartzite-kitchen-worktops-london', 'quartz-worktops-vs-natural-stone-london', 'calacatta-statuario-carrara-marble-london'],
+    'natural-stone-worktops-london': ['quartzite-kitchen-worktops-london', 'quartz-worktops-vs-natural-stone-london'],
+    'bathroom-stone-projects-london': ['travertine-interiors-london', 'bookmatched-marble-walls-london', 'backlit-onyx-feature-walls-london'],
+    'marble-stone-installation-london': ['bookmatched-marble-walls-london', 'natural-stone-staircases-london', 'marble-fireplaces-london'],
+    'commercial-hospitality-stone-london': ['backlit-onyx-feature-walls-london', 'natural-stone-staircases-london'],
+    'natural-stone-interior-design-london': ['travertine-interiors-london', 'backlit-onyx-feature-walls-london', 'bookmatched-marble-walls-london'],
+    'stone-fabrication-london': ['made-to-measure-bespoke-stone-london', 'bookmatched-marble-walls-london'],
+    'materials-slab-selection-london': ['calacatta-statuario-carrara-marble-london', 'quartz-worktops-vs-natural-stone-london', 'travertine-interiors-london'],
+    'architects-designers-london': ['made-to-measure-bespoke-stone-london', 'natural-stone-staircases-london'],
 }
+# Guides that a material category page links to in the same "Further Reading" row
+CAT_GUIDES = {
+    'travertine': ['travertine-interiors-london', 'natural-stone-flooring-london'],
+    'onyx': ['backlit-onyx-feature-walls-london'],
+    'backlit-stones': ['backlit-onyx-feature-walls-london', 'bookmatched-marble-walls-london'],
+    'semi-precious': ['backlit-onyx-feature-walls-london'],
+    'quartz': ['quartz-worktops-vs-natural-stone-london'],
+    'quartzite': ['quartzite-kitchen-worktops-london', 'quartz-worktops-vs-natural-stone-london'],
+    'quartzite-worktops': ['quartzite-kitchen-worktops-london', 'quartz-worktops-vs-natural-stone-london'],
+    'marble': ['calacatta-statuario-carrara-marble-london', 'bookmatched-marble-walls-london', 'marble-fireplaces-london'],
+    'italian-marble': ['calacatta-statuario-carrara-marble-london', 'bookmatched-marble-walls-london'],
+    'calacatta-marble': ['calacatta-statuario-carrara-marble-london', 'bookmatched-marble-walls-london'],
+    'white-marble': ['calacatta-statuario-carrara-marble-london'],
+    'marble-slabs': ['bookmatched-marble-walls-london', 'made-to-measure-bespoke-stone-london'],
+    'marble-tiles': ['natural-stone-flooring-london', 'natural-stone-staircases-london'],
+    'marble-worktops': ['quartz-worktops-vs-natural-stone-london', 'made-to-measure-bespoke-stone-london'],
+    'granite-worktops': ['quartz-worktops-vs-natural-stone-london', 'made-to-measure-bespoke-stone-london'],
+    'limestone': ['natural-stone-flooring-london', 'natural-stone-garden-paving-steps-london', 'natural-stone-staircases-london'],
+    'granite': ['indoor-outdoor-natural-stone-guide-london', 'natural-stone-garden-paving-steps-london'],
+    'black-marble': ['marble-fireplaces-london'],
+    'green-marble': ['marble-fireplaces-london'],
+}
+_MORE = {}
+
+
+def more_guides(slug):
+    """Three 'More Guides' per guide page, spread so every guide is linked from others (same category first)."""
+    if not _MORE:
+        got = {g['Slug']: 0 for g in GUIDES}
+        for g in GUIDES:
+            cands = [o for o in GUIDES if o['Slug'] != g['Slug']]
+            cands.sort(key=lambda o: (got[o['Slug']], o['Category etq'] != g['Category etq']))
+            pick = cands[:3]
+            for o in pick:
+                got[o['Slug']] += 1
+            _MORE[g['Slug']] = pick
+    return _MORE[slug]
 
 # Extra line in the bottom help box of selected service pages
 SERVICE_HELP_NOTE = {
@@ -607,7 +656,7 @@ def service(x):
     wa = '%s?text=%s' % (WA, E('Hello, I would like to ask about ' + x['Title'] + '.').replace(' ', '%20'))
     side = clean_rich(x['Sidebar'])
     gby = {g['Slug']: g for g in GUIDES}
-    reads = [gby[s] for s in SERVICE_GUIDES.get(slug, ()) if s in gby]
+    reads = [gby[s] for s in SERVICE_GUIDES.get(slug, ()) if s in gby and ('/guides/%s"' % s) not in content]
     further = ('<section class="related"><div class="rel-head"><h2>Further Reading</h2><div class="rel-text"><p>%s</p></div></div></section>'
                % ' · '.join('<a href="/guides/%s">%s</a>' % (g['Slug'], E(g['Short Title'] or g['Title'])) for g in reads)) if reads else ''
     main = f"""<div class="hero tall svc">{picture(x['Image'], 'service-' + slug, x['Hero Image Alt Text'] or x['Image:alt'] or x['Title'], '100vw', eager=True)}
@@ -676,7 +725,7 @@ def guide(g):
             '<li><a href="#%s">%s</a></li>' % (i, re.sub(r'<[^>]+>', '', h)) for i, h in zip(ids, heads))
     same = [o for o in GUIDES if o['Slug'] != slug and o['Category etq'] == g['Category etq']]
     rest = [o for o in GUIDES if o['Slug'] != slug and o not in same]
-    more = ''.join(gcard(o) for o in (same + rest)[:3])
+    more = ''.join(gcard(o) for o in more_guides(slug))
     date = g['Date'][:10]
     upd = LASTMOD.get(path, [None, date])[1] or date
     upd = max(upd, date)
@@ -865,6 +914,11 @@ def category(c):
         grid = '<section class="related catgrid mcs"><div class="rel-head"><h2><small>Our Materials</small>%s</h2><div class="rel-text"><p>%s</p></div></div>%s<div class="cards" id="mgrid">%s</div></section>' % (
             E(c['Stock Section Title'] or label + ' Materials'), E(c['Stock Section Description']), filt, ''.join(mcard_full(m) for m in ms))
     crumb = '<a href="/materials/%s">%s</a><span>&gt;</span>' % (main_slug, E(label)) if not (is_main or cross) else ''
+    _gby = {g['Slug']: g for g in GUIDES}
+    _ctext = ' '.join(str(v) for v in c.values())
+    _reads = [_gby[x] for x in CAT_GUIDES.get(slug, ()) if x in _gby and ('/guides/%s"' % x) not in _ctext]
+    cat_further = ('<section class="related"><div class="rel-head"><h2>Further Reading</h2><div class="rel-text"><p>%s</p></div></div></section>'
+                   % ' · '.join('<a href="/guides/%s">%s</a>' % (g['Slug'], E(g['Short Title'] or g['Title'])) for g in _reads)) if _reads else ''
     main = f"""<div class="hero tall cat">{picture(c['Image'], HERO_NAME.get(slug, 'category-' + slug), c['Hero Image Alt Text'] or c['Image:alt'] or c['H1'], '100vw', eager=True)}
 <div class="hero-copy"><h1>{E(c['H1'] or c['Title'].title())}</h1><p>{E(c['Hero Subtitle'])}</p></div></div>
 <main><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>&gt;</span><a href="/materials">Materials</a><span>&gt;</span>{crumb}<b>{E(c['Title'].title())}</b></nav>
@@ -876,7 +930,7 @@ def category(c):
 {('<section class="faq panel"><h2>%s</h2>%s</section>' % (E(ftitle or c['Title'].title() + ' FAQs'), faq)) if faq else ''}
 <section class="help"><h3>{E(c['Bottom CTA Title'] or 'Need help choosing the right material?')}</h3><p>{E(c['Bottom CTA Text'])}</p>
 <div class="cta"><a class="btn solid" href="{WA}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div>
-<a class="more" href="/all-materials">Browse all materials</a></section></main>"""
+<a class="more" href="/all-materials">Browse all materials</a></section>{cat_further}</main>"""
     items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Materials", "item": SITE + "/materials"}]
     if not (is_main or cross):
         items.append({"@type": "ListItem", "position": 3, "name": label, "item": SITE + "/materials/" + main_slug})

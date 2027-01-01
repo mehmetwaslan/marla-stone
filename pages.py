@@ -531,8 +531,7 @@ def gulf():
           ('How long does delivery to Jebel Ali take?', 'Sea freight from Istanbul to Jebel Ali typically takes three to five weeks port to port, depending on carrier and routing. Fabrication time depends on the scope, and we confirm a programme in writing before you commit.'),
           ('Which stones do you supply to the Gulf?', 'Any stone in our <a href="/all-materials">library of more than 400 stones</a>: <a href="/materials/marble">marble</a>, <a href="/materials/quartzite">quartzite</a>, <a href="/materials/travertine">travertine</a>, <a href="/materials/onyx">onyx</a> and <a href="/materials/granite">granite</a>, as well as the four stones from <a href="/our-quarry">our own quarry</a>.')]
     _, fq_ld = faq('Questions', qa)
-    body = f"""<h1>Natural Stone for Dubai, Abu Dhabi and Doha: Supplied, Fabricated and Installed</h1>
-<p>Marla Stone supplies natural stone to Dubai and the wider Gulf from our own quarry and factories in Türkiye. We supply marble, quartzite and travertine as slabs and cut-to-size stone for private villas, hotels and commercial projects in the UAE and Qatar, fabricate every piece in Istanbul, deliver FOB or CIF to Gulf ports, and install on site with our own team.</p>
+    body = f"""<p>Marla Stone supplies natural stone to Dubai and the wider Gulf from our own quarry and factories in Türkiye. We supply marble, quartzite and travertine as slabs and cut-to-size stone for private villas, hotels and commercial projects in the UAE and Qatar, fabricate every piece in Istanbul, deliver FOB or CIF to Gulf ports, and install on site with our own team.</p>
 <p>We do not have a showroom in Dubai. What we have is the whole chain in one group: <a href="/our-quarry">our own quarry in Safranbolu</a>, a factory in Istanbul with 182,400 m² of certified annual cutting capacity, a library of more than 400 stones, and 25+ years of experience as part of Tasca Stone Group.</p>
 <h2>What We Supply to the Gulf</h2>
 <ul><li><b>Slabs.</b> Marble, quartzite, travertine, onyx and granite slabs from <a href="/all-materials">our stone library</a>, chosen slab by slab from photographs and measurements before shipping, by the bundle or by the container.</li>
@@ -562,7 +561,9 @@ def gulf():
 <li><b>Installation.</b> Our team on site until handover, or supply only with installation drawings.</li></ol>
 <p>More on how we export: <a href="/services/natural-stone-export">natural stone supply and export</a>.</p>
 <h2>Questions</h2>{''.join('<h3>%s</h3><p>%s</p>' % (E(q), a) for q, a in qa)}"""
-    main = f"""<div class="hero short"></div><main>{crumbs(('Services', '/services'), ('Dubai and UAE', path))}<div class="article-wrap one"><article class="prose legal">{body}</article></div>
+    hname = 'natural-stone-supplier-dubai-marina-skyline'
+    h = hero('marla-dubai-marina-hero.jpg', hname, 'Dubai Marina skyline from above in daylight, where Marla Stone supplies and installs marble, quartzite and travertine for villas and hotels.', 'Natural Stone Supplier for Dubai, Abu Dhabi and Doha', 'Marble, quartzite and travertine: supplied, fabricated in Istanbul and installed on site.')
+    main = f"""{h}<main>{crumbs(('Services', '/services'), ('Dubai and UAE', path))}<div class="article-wrap one"><article class="prose legal">{body}</article></div>
 <section class="help"><h3>Planning a project in Dubai, Abu Dhabi or Doha?</h3><p>Send us the drawings or a simple scope and we will come back with stone options and a delivered price. Mem Aslan, Founder and Architectural Designer, Marla Stone London, part of Tasca Stone Group.</p>
 <div class="cta"><a class="btn solid" href="{WA}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div><a class="more" href="/all-materials">Browse the stone library</a></section></main>"""
     svc = {"@context": "https://schema.org", "@type": "Service", "name": "Natural stone supply, fabrication and installation for Dubai and the UAE",
@@ -570,7 +571,7 @@ def gulf():
            "areaServed": [{"@type": "Country", "name": "United Arab Emirates"}, {"@type": "Country", "name": "Qatar"},
                           {"@type": "City", "name": "Dubai"}, {"@type": "City", "name": "Abu Dhabi"}, {"@type": "City", "name": "Doha"}],
            "provider": {"@type": "Organization", "@id": SITE + "/#business", "name": "Marla Stone London", "url": SITE + "/"}}
-    write(path, shell(path, title, desc, main, cur='/services', og_image=SITE + '/assets/marla-stone-logo-box.png',
+    write(path, shell(path, title, desc, main, cur='/services', og_image=pic_url(FR + 'marla-dubai-marina-hero.jpg', hname),
                       ld=[crumb_ld(('Services', '/services'), ('Dubai and UAE', path)), svc, fq_ld]))
     return path
 

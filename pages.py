@@ -561,8 +561,8 @@ def gulf():
 <li><b>Installation.</b> Our team on site until handover, or supply only with installation drawings.</li></ol>
 <p>More on how we export: <a href="/services/natural-stone-export">natural stone supply and export</a>.</p>
 <h2>Questions</h2>{''.join('<h3>%s</h3><p>%s</p>' % (E(q), a) for q, a in qa)}"""
-    hname = 'natural-stone-supplier-dubai-marina-skyline'
-    h = hero('marla-dubai-marina-hero.jpg', hname, 'Dubai Marina skyline from above in daylight, where Marla Stone supplies and installs marble, quartzite and travertine for villas and hotels.', 'Natural Stone Supplier for Dubai, Abu Dhabi and Doha', 'Marble, quartzite and travertine: supplied, fabricated in Istanbul and installed on site.')
+    hname = 'natural-stone-supplier-dubai-marina-dusk-aerial'
+    h = hero('marla-dubai-marina-dusk-hero.jpg', hname, 'Aerial view of Dubai Marina towers lit up at dusk, where Marla Stone supplies and installs marble, quartzite and travertine for villas and hotels.', 'Natural Stone Supplier for Dubai, Abu Dhabi and Doha', 'Marble, quartzite and travertine: supplied, fabricated in Istanbul and installed on site.')
     main = f"""{h}<main>{crumbs(('Services', '/services'), ('Dubai and UAE', path))}<div class="article-wrap one"><article class="prose legal">{body}</article></div>
 <section class="help"><h3>Planning a project in Dubai, Abu Dhabi or Doha?</h3><p>Send us the drawings or a simple scope and we will come back with stone options and a delivered price. Mem Aslan, Founder and Architectural Designer, Marla Stone London, part of Tasca Stone Group.</p>
 <div class="cta"><a class="btn solid" href="{WA}" rel="noopener">Ask on WhatsApp</a><a class="btn" href="/contact">Start the conversation</a></div><a class="more" href="/all-materials">Browse the stone library</a></section></main>"""
@@ -571,7 +571,7 @@ def gulf():
            "areaServed": [{"@type": "Country", "name": "United Arab Emirates"}, {"@type": "Country", "name": "Qatar"},
                           {"@type": "City", "name": "Dubai"}, {"@type": "City", "name": "Abu Dhabi"}, {"@type": "City", "name": "Doha"}],
            "provider": {"@type": "Organization", "@id": SITE + "/#business", "name": "Marla Stone London", "url": SITE + "/"}}
-    write(path, shell(path, title, desc, main, cur='/services', og_image=pic_url(FR + 'marla-dubai-marina-hero.jpg', hname),
+    write(path, shell(path, title, desc, main, cur='/services', og_image=pic_url(FR + 'marla-dubai-marina-dusk-hero.jpg', hname),
                       ld=[crumb_ld(('Services', '/services'), ('Dubai and UAE', path)), svc, fq_ld]))
     return path
 
